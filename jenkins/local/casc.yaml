@@ -37,4 +37,7 @@ jobs:
           }
         }
         orphanedItemStrategy { discardOldItems { numToKeep(10) } }
+        // Local stand-in for a GitHub webhook: scan the repository every minute
+        // and build any branch that has new commits.
+        triggers { periodicFolderTrigger { interval('1m') } }
       }

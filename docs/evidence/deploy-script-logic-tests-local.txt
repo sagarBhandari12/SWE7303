@@ -1,0 +1,7 @@
+# Deploy/rollback script logic tests with a STUB AWS CLI (not real AWS) - 2026-11-26 19:51 GMT
+tests/scripts/test_deploy_scripts.py::test_s01_successful_deploy_registers_new_image_and_returns_previous_revision PASSED [ 20%]
+tests/scripts/test_deploy_scripts.py::test_s02_deploy_fails_when_ecs_rolled_back_automatically PASSED [ 40%]
+tests/scripts/test_deploy_scripts.py::test_s03_rollback_without_target_goes_to_previous_revision PASSED [ 60%]
+tests/scripts/test_deploy_scripts.py::test_s04_rollback_to_explicit_task_definition PASSED [ 80%]
+tests/scripts/test_deploy_scripts.py::test_s05_changed_services_selects_only_touched_service PASSED [100%]
+============================== 5 passed in 1.05s ===============================

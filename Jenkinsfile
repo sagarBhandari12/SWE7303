@@ -58,6 +58,13 @@ pipeline {
             steps {
                 script {
                     def base = params.FORCE_ALL_SERVICES ? '' : (env.GIT_PREVIOUS_SUCCESSFUL_COMMIT ?: '')
+                    if (!base && !params.FORCE_ALL_SERVICES && env.BRANCH_NAME != 'main') {
+                        // First build of a feature branch: compare with where it left main,
+                        // otherwise every service would be rebuilt unnecessarily.
+                        base = sh(returnStdout: true, script: '''
+                            git fetch -q --no-tags origin +refs/heads/main:refs/remotes/origin/main &&
+                            git merge-base HEAD origin/main || true''').trim()
+                    }
                     def out = sh(returnStdout: true, script: "scripts/changed_services.sh '${base}'").trim()
                     changed = out ? out.split('\\s+') as List : []
                     echo "Services selected for this build: ${changed ?: 'none'}"
@@ -71,7 +78,7 @@ pipeline {
                 script {
                     // One parallel branch per changed service; each runs in its own
                     // throw-away container, so dependencies never leak between services.
-                    parallel changed.collectEntries { svc -> [(svc): {
+                    def branches = changed.collectEntries { svc -> [(svc): {
                         if (svc == 'frontend') {
                             sh 'docker run --rm -v "$WORKSPACE/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro" nginxinc/nginx-unprivileged:1.29-alpine nginx -t'
                             return
@@ -90,9 +97,22 @@ pipeline {
                             }
                         }
                     }] }
+                    // Deploy/rollback script logic is tested on every build against a
+                    // stub AWS CLI (tests/scripts/fake_aws.py) - no AWS access needed.
+                    branches['deploy-scripts'] = {
+                        docker.image('python:3.12-slim').inside('-u root') {
+                            sh '''
+                                apt-get update -qq && apt-get install -y -qq jq git >/dev/null
+                                pip install --quiet --root-user-action=ignore pytest
+                                git config --global --add safe.directory '*'
+                                python -m pytest -p no:cacheprovider tests/scripts --junitxml=tests/scripts-junit.xml
+                            '''
+                        }
+                    }
+                    parallel branches
                 }
             }
-            post { always { junit allowEmptyResults: true, testResults: 'services/*/reports/junit.xml' } }
+            post { always { junit allowEmptyResults: true, testResults: 'services/*/reports/junit.xml,tests/scripts-junit.xml' } }
         }
 
         stage('Build images') {

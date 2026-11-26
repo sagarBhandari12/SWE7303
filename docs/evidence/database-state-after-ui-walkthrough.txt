@@ -1,0 +1,51 @@
+# Database evidence: rows written by the services via the UI walkthrough - 2026-11-26 19:50 GMT
+# (password hashes deliberately excluded; e-mails are generated test addresses)
+
+## users_db: SELECT id, email, role, created_at FROM users ORDER BY id
+ id |            email             |  role   |          created_at           
+----+------------------------------+---------+-------------------------------
+  1 | adviser-c5c735@example.ac.uk | staff   | 2026-11-26 19:50:07.429896+00
+  2 | student-c5c735@example.ac.uk | student | 2026-11-26 19:50:12.327953+00
+(2 rows)
+
+
+## bookings_db: SELECT id, staff_id, start_time, location, is_booked FROM slots ORDER BY id
+ id | staff_id |       start_time       |               location               | is_booked 
+----+----------+------------------------+--------------------------------------+-----------
+  1 |        1 | 2026-11-28 10:00:00+00 | Student Services, Room 2.14 [c5c735] | t
+  2 |        1 | 2026-11-28 11:00:00+00 | Careers Hub, Desk 3 [c5c735]         | f
+  3 |        1 | 2026-11-28 12:00:00+00 | Wellbeing Centre, Room 1 [c5c735]    | f
+(3 rows)
+
+
+## bookings_db: SELECT id, slot_id, student_id, status, created_at, updated_at FROM bookings ORDER BY id
+ id | slot_id | student_id |  status   |          created_at           |          updated_at           
+----+---------+------------+-----------+-------------------------------+-------------------------------
+  1 |       1 |          2 | completed | 2026-11-26 19:50:13.470404+00 | 2026-11-26 19:50:20.254888+00
+  2 |       3 |          2 | cancelled | 2026-11-26 19:50:15.985203+00 | 2026-11-26 19:50:17.011788+00
+(2 rows)
+
+
+## notifications_db: SELECT id, user_id, message, is_read FROM notifications ORDER BY id
+ id | user_id |            message             | is_read 
+----+---------+--------------------------------+---------
+  1 |       2 | Booking 1 confirmed for slot 2 | f
+  2 |       2 | Booking 1 updated              | f
+  3 |       2 | Booking 2 confirmed for slot 3 | f
+  4 |       2 | Booking 2 cancelled            | f
+  5 |       2 | Booking 1 marked completed     | f
+(5 rows)
+
+
+       Name       | Owner  | Encoding | Locale Provider |  Collate   |   Ctype    | ICU Locale | ICU Rules | Access privileges 
+ bookings_db      | campus | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ notifications_db | campus | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ users_db         | campus | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+## Databases (one per service): SELECT datname FROM pg_database
+     datname      
+------------------
+ bookings_db
+ notifications_db
+ users_db
+(3 rows)
+

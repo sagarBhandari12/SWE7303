@@ -1,0 +1,14 @@
+# docker images (campus/*) - 2026-11-26 19:50 GMT
+REPOSITORY                         TAG                               SIZE      CREATED
+campus/notification-service        local                             238MB     2 minutes ago
+campus/user-service                local                             238MB     2 minutes ago
+campus/booking-service             local                             239MB     2 minutes ago
+campus/frontend                    local                             76.5MB    2 minutes ago
+campus/notification-service        racefix                           238MB     3 minutes ago
+campus/user-service                racefix                           238MB     3 minutes ago
+campus/booking-service             racefix                           239MB     3 minutes ago
+campus/booking-service             3c83548d0ad0                      239MB     5 minutes ago
+campus/notification-service        3c83548d0ad0                      238MB     5 minutes ago
+campus/user-service                3c83548d0ad0                      238MB     5 minutes ago
+campus/frontend                    3c83548d0ad0                      76.5MB    5 minutes ago
+campus/frontend                    racefix                           76.5MB    16 hours ago

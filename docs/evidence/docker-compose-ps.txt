@@ -1,0 +1,8 @@
+# docker compose ps - 2026-11-26 19:50 GMT
+SERVICE                IMAGE                               STATUS                    PORTS
+booking-service        campus/booking-service:local        Up 38 seconds (healthy)   8000/tcp
+frontend               campus/frontend:local               Up 43 seconds (healthy)   8080/tcp
+gateway                nginx:1.29-alpine                   Up 32 seconds             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+notification-service   campus/notification-service:local   Up 38 seconds (healthy)   8000/tcp
+postgres               postgres:16-alpine                  Up 43 seconds (healthy)   5432/tcp
+user-service           campus/user-service:local           Up 38 seconds (healthy)   8000/tcp
