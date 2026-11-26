@@ -1,0 +1,752 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/caches/git-6530f9eb448d96e7552a3c3a29b6cd2b/.git # timeout=10
+Setting origin to /repo
+ > git config remote.origin.url /repo # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/main
+Seen 1 remote branch
+Obtained Jenkinsfile from 7fc043c40b905a733dc20db86b5aa2d2598b1457
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository /repo
+ > git init /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main # timeout=10
+Fetching upstream changes from /repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url /repo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 7fc043c40b905a733dc20db86b5aa2d2598b1457 (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 7fc043c40b905a733dc20db86b5aa2d2598b1457 # timeout=10
+Commit message: "notification-service: add ?unread_only filter (test N08)"
+ > git rev-list --no-walk f2d3e7c4f779097935981ce17432b2a031f87780 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-11-26T19:55:19.199Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout & version)
+[Pipeline] checkout
+[2026-11-26T19:55:19.307Z] Selected Git installation does not exist. Using Default
+[2026-11-26T19:55:19.308Z] The recommended git tool is: NONE
+[2026-11-26T19:55:19.308Z] No credentials specified
+[2026-11-26T19:55:19.308Z]  > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/.git # timeout=10
+[2026-11-26T19:55:19.310Z] Fetching changes from the remote Git repository
+[2026-11-26T19:55:19.313Z]  > git config remote.origin.url /repo # timeout=10
+[2026-11-26T19:55:19.317Z] Fetching without tags
+[2026-11-26T19:55:19.317Z] Fetching upstream changes from /repo
+[2026-11-26T19:55:19.317Z]  > git --version # timeout=10
+[2026-11-26T19:55:19.319Z]  > git --version # 'git version 2.47.3'
+[2026-11-26T19:55:19.319Z]  > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-11-26T19:55:19.335Z] Checking out Revision 7fc043c40b905a733dc20db86b5aa2d2598b1457 (main)
+[2026-11-26T19:55:19.335Z]  > git config core.sparsecheckout # timeout=10
+[2026-11-26T19:55:19.338Z]  > git checkout -f 7fc043c40b905a733dc20db86b5aa2d2598b1457 # timeout=10
+[2026-11-26T19:55:19.434Z] Commit message: "notification-service: add ?unread_only filter (test N08)"
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-11-26T19:55:19.757Z] + git rev-parse --short=12 HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Detect changed services)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-11-26T19:55:20.396Z] + scripts/changed_services.sh f2d3e7c4f779097935981ce17432b2a031f87780
+[Pipeline] echo
+[2026-11-26T19:55:20.453Z] Services selected for this build: [notification-service]
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Lint, SAST & unit tests)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] parallel
+[Pipeline] { (Branch: notification-service)
+[Pipeline] { (Branch: deploy-scripts)
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[2026-11-26T19:55:21.194Z] + docker inspect -f . python:3.12-slim
+[2026-11-26T19:55:21.194Z] .
+[2026-11-26T19:55:21.194Z] + docker inspect -f . python:3.12-slim
+[2026-11-26T19:55:21.194Z] .
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] withDockerContainer
+[2026-11-26T19:55:21.474Z] Jenkins seems to be running inside container 325a92dfce39370b8c6cc974880bc1359e142009b9947a1ac929970157ea6966
+[2026-11-26T19:55:21.497Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main --volumes-from 325a92dfce39370b8c6cc974880bc1359e142009b9947a1ac929970157ea6966 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-11-26T19:55:21.623Z] $ docker top 483882f1b6e83183dc0a6b028f876328d7c279def62ae87d04a301d89aad59a5 -eo pid,comm
+[Pipeline] {
+[Pipeline] withDockerContainer
+[2026-11-26T19:55:21.678Z] Jenkins seems to be running inside container 325a92dfce39370b8c6cc974880bc1359e142009b9947a1ac929970157ea6966
+[2026-11-26T19:55:21.699Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main --volumes-from 325a92dfce39370b8c6cc974880bc1359e142009b9947a1ac929970157ea6966 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-11-26T19:55:21.820Z] $ docker top df15f82674783ed9c2a67509336ce73fb01e21ea7276981dbad1727e14d525c6 -eo pid,comm
+[Pipeline] {
+[Pipeline] dir
+[2026-11-26T19:55:21.931Z] Running in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/services/notification-service
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[2026-11-26T19:55:22.192Z] + apt-get update -qq
+[2026-11-26T19:55:22.259Z] + pip install --quiet --no-cache-dir --root-user-action=ignore -r requirements-dev.txt pip-audit
+[2026-11-26T19:55:24.069Z] + apt-get install -y -qq jq git
+[2026-11-26T19:55:25.429Z] debconf: unable to initialize frontend: Dialog
+[2026-11-26T19:55:25.429Z] debconf: (TERM is not set, so the dialog frontend is not usable.)
+[2026-11-26T19:55:25.429Z] debconf: falling back to frontend: Readline
+[2026-11-26T19:55:25.429Z] debconf: unable to initialize frontend: Readline
+[2026-11-26T19:55:25.429Z] debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 52.)
+[2026-11-26T19:55:25.429Z] debconf: falling back to frontend: Teletype
+[2026-11-26T19:55:25.429Z] debconf: unable to initialize frontend: Teletype
+[2026-11-26T19:55:25.429Z] debconf: (This frontend requires a controlling tty.)
+[2026-11-26T19:55:25.429Z] debconf: falling back to frontend: Noninteractive
+[2026-11-26T19:55:28.669Z] + pip install --quiet --root-user-action=ignore pytest
+[2026-11-26T19:55:31.159Z] 
+[2026-11-26T19:55:31.159Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-11-26T19:55:31.159Z] [notice] To update, run: pip install --upgrade pip
+[2026-11-26T19:55:31.159Z] + git config --global --add safe.directory *
+[2026-11-26T19:55:31.159Z] + python -m pytest -p no:cacheprovider tests/scripts --junitxml=tests/scripts-junit.xml
+[2026-11-26T19:55:31.159Z] ============================= test session starts ==============================
+[2026-11-26T19:55:31.159Z] platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+[2026-11-26T19:55:31.159Z] rootdir: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main
+[2026-11-26T19:55:31.159Z] configfile: pytest.ini
+[2026-11-26T19:55:31.159Z] collected 5 items
+[2026-11-26T19:55:31.159Z] 
+[2026-11-26T19:55:31.414Z] tests/scripts/test_deploy_scripts.py .....                               [100%]
+[2026-11-26T19:55:31.414Z] 
+[2026-11-26T19:55:31.414Z] - generated xml file: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/tests/scripts-junit.xml -
+[2026-11-26T19:55:31.414Z] ============================== 5 passed in 0.44s ===============================
+[Pipeline] }
+[2026-11-26T19:55:31.477Z] $ docker stop --time=1 df15f82674783ed9c2a67509336ce73fb01e21ea7276981dbad1727e14d525c6
+[2026-11-26T19:55:32.866Z] $ docker rm -f --volumes df15f82674783ed9c2a67509336ce73fb01e21ea7276981dbad1727e14d525c6
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[2026-11-26T19:55:34.387Z] 
+[2026-11-26T19:55:34.387Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-11-26T19:55:34.387Z] [notice] To update, run: pip install --upgrade pip
+[2026-11-26T19:55:34.387Z] + ruff check --config ../../ruff.toml .
+[2026-11-26T19:55:34.387Z] All checks passed!
+[2026-11-26T19:55:34.387Z] + bandit -q -r app -ll
+[2026-11-26T19:55:34.387Z] + pip-audit -r requirements.txt
+[2026-11-26T19:55:40.891Z] No known vulnerabilities found
+[2026-11-26T19:55:40.891Z] + python -m pytest -p no:cacheprovider --junitxml=reports/junit.xml --cov=app --cov-report=term --cov-report=xml:reports/coverage.xml --cov-fail-under=80
+[2026-11-26T19:55:42.775Z] ============================= test session starts ==============================
+[2026-11-26T19:55:42.775Z] platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+[2026-11-26T19:55:42.775Z] rootdir: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main
+[2026-11-26T19:55:42.775Z] configfile: pytest.ini
+[2026-11-26T19:55:42.775Z] plugins: platformdirs-4.14.8, anyio-4.16.0, cov-7.1.0
+[2026-11-26T19:55:42.775Z] collected 8 items
+[2026-11-26T19:55:42.775Z] 
+[2026-11-26T19:55:42.775Z] tests/test_notifications.py ........                                     [100%]
+[2026-11-26T19:55:42.775Z] 
+[2026-11-26T19:55:42.775Z] =============================== warnings summary ===============================
+[2026-11-26T19:55:42.775Z] ../../../../../../../../../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+[2026-11-26T19:55:42.775Z]   /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+[2026-11-26T19:55:42.775Z]     from starlette.testclient import TestClient as TestClient  # noqa
+[2026-11-26T19:55:42.775Z] 
+[2026-11-26T19:55:42.775Z] -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[2026-11-26T19:55:42.775Z] - generated xml file: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/services/notification-service/reports/junit.xml -
+[2026-11-26T19:55:42.775Z] ================================ tests coverage ================================
+[2026-11-26T19:55:42.775Z] _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+[2026-11-26T19:55:42.775Z] 
+[2026-11-26T19:55:42.775Z] Name                    Stmts   Miss  Cover
+[2026-11-26T19:55:42.775Z] -------------------------------------------
+[2026-11-26T19:55:42.775Z] app/__init__.py             0      0   100%
+[2026-11-26T19:55:42.775Z] app/config.py               7      0   100%
+[2026-11-26T19:55:42.775Z] app/db.py                  22      4    82%
+[2026-11-26T19:55:42.775Z] app/logging_config.py      20      0   100%
+[2026-11-26T19:55:42.775Z] app/main.py                67      3    96%
+[2026-11-26T19:55:42.775Z] app/models.py              11      0   100%
+[2026-11-26T19:55:42.775Z] app/schemas.py             12      0   100%
+[2026-11-26T19:55:42.775Z] app/security.py            18      5    72%
+[2026-11-26T19:55:42.775Z] -------------------------------------------
+[2026-11-26T19:55:42.775Z] TOTAL                     157     12    92%
+[2026-11-26T19:55:42.775Z] Coverage XML written to file reports/coverage.xml
+[2026-11-26T19:55:42.775Z] Required test coverage of 80% reached. Total coverage: 92.36%
+[2026-11-26T19:55:42.775Z] ========================= 8 passed, 1 warning in 0.31s =========================
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[2026-11-26T19:55:43.155Z] $ docker stop --time=1 483882f1b6e83183dc0a6b028f876328d7c279def62ae87d04a301d89aad59a5
+[2026-11-26T19:55:44.335Z] $ docker rm -f --volumes 483882f1b6e83183dc0a6b028f876328d7c279def62ae87d04a301d89aad59a5
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // script
+Post stage
+[Pipeline] junit
+[2026-11-26T19:55:44.735Z] Recording test results
+[2026-11-26T19:55:44.749Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build images)
+[Pipeline] sh
+[2026-11-26T19:55:45.207Z] + APP_VERSION=7fc043c40b90 docker compose build
+[2026-11-26T19:55:45.207Z] time="2026-11-26T19:55:45Z" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+[2026-11-26T19:55:45.207Z]  Image campus/frontend:7fc043c40b90 Building 
+[2026-11-26T19:55:45.207Z]  Image campus/notification-service:7fc043c40b90 Building 
+[2026-11-26T19:55:45.207Z]  Image campus/user-service:7fc043c40b90 Building 
+[2026-11-26T19:55:45.207Z]  Image campus/booking-service:7fc043c40b90 Building 
+[2026-11-26T19:55:45.207Z]  Image campus/frontend:7fc043c40b90 Building 
+[2026-11-26T19:55:45.207Z]  Image campus/user-service:7fc043c40b90 Building 
+[2026-11-26T19:55:45.207Z]  Image campus/booking-service:7fc043c40b90 Building 
+[2026-11-26T19:55:45.207Z] Sending build context to Docker daemon  3.855kB[2026-11-26T19:55:45.207Z] 
+[2026-11-26T19:55:45.207Z]  Image campus/notification-service:7fc043c40b90 Building 
+[2026-11-26T19:55:45.207Z] Step 1/9 : FROM nginxinc/nginx-unprivileged:1.29-alpine
+[2026-11-26T19:55:45.207Z]  ---> 4cc4fa956199
+[2026-11-26T19:55:45.207Z] Step 2/9 : USER root
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> 447b1dabb0ce
+[2026-11-26T19:55:45.207Z] Step 3/9 : RUN apk upgrade --no-cache
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> 6f17a2e6c1aa
+[2026-11-26T19:55:45.207Z] Step 4/9 : USER 101
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> c69e056aa8c5
+[2026-11-26T19:55:45.207Z] Step 5/9 : COPY nginx.conf /etc/nginx/conf.d/default.conf
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> 0aff49344e40
+[2026-11-26T19:55:45.207Z] Step 6/9 : COPY public/ /usr/share/nginx/html/
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> 3300fe514e53
+[2026-11-26T19:55:45.207Z] Step 7/9 : EXPOSE 8080
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> 976acbd681bc
+[2026-11-26T19:55:45.207Z] Step 8/9 : HEALTHCHECK --interval=15s --timeout=3s CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> 551879ac181e
+[2026-11-26T19:55:45.207Z] Step 9/9 : LABEL com.docker.compose.image.builder=classic
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> f057652bff60
+[2026-11-26T19:55:45.207Z] Successfully built f057652bff60
+[2026-11-26T19:55:45.207Z] Sending build context to Docker daemon  6.116kB[2026-11-26T19:55:45.207Z] 
+[2026-11-26T19:55:45.207Z] Sending build context to Docker daemon  7.153kB[2026-11-26T19:55:45.207Z] 
+[2026-11-26T19:55:45.207Z] Successfully tagged campus/frontend:7fc043c40b90
+[2026-11-26T19:55:45.207Z]  Image campus/frontend:7fc043c40b90 Built 
+[2026-11-26T19:55:45.207Z]  Image campus/frontend:7fc043c40b90 Built 
+[2026-11-26T19:55:45.207Z] Step 1/17 : FROM python:3.12-slim AS builder
+[2026-11-26T19:55:45.207Z]  ---> f5ebb705d755
+[2026-11-26T19:55:45.207Z] Step 2/17 : WORKDIR /build
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> d8532b80373a
+[2026-11-26T19:55:45.207Z] Step 3/17 : COPY requirements.txt .
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> d123fc8bfd96
+[2026-11-26T19:55:45.207Z] Step 4/17 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> 0a9aba821b45
+[2026-11-26T19:55:45.207Z] Step 5/17 : FROM python:3.12-slim AS runtime
+[2026-11-26T19:55:45.207Z]  ---> f5ebb705d755
+[2026-11-26T19:55:45.207Z] Step 6/17 : ARG APP_VERSION=dev
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> b0a82239a146
+[2026-11-26T19:55:45.207Z] Step 7/17 : ENV APP_VERSION=${APP_VERSION}     PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+[2026-11-26T19:55:45.207Z] Step 1/17 : FROM python:3.12-slim AS builder
+[2026-11-26T19:55:45.207Z]  ---> f5ebb705d755
+[2026-11-26T19:55:45.207Z] Step 2/17 : WORKDIR /build
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> d8532b80373a
+[2026-11-26T19:55:45.207Z] Step 3/17 : COPY requirements.txt .
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> c4db706f4b24
+[2026-11-26T19:55:45.207Z] Step 4/17 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> d93a0428d702
+[2026-11-26T19:55:45.207Z] Step 5/17 : FROM python:3.12-slim AS runtime
+[2026-11-26T19:55:45.207Z]  ---> f5ebb705d755
+[2026-11-26T19:55:45.207Z] Step 6/17 : ARG APP_VERSION=dev
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> b0a82239a146
+[2026-11-26T19:55:45.207Z] Step 7/17 : ENV APP_VERSION=${APP_VERSION}     PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+[2026-11-26T19:55:45.207Z] Sending build context to Docker daemon  14.87kB[2026-11-26T19:55:45.207Z] 
+[2026-11-26T19:55:45.207Z] Step 1/17 : FROM python:3.12-slim AS builder
+[2026-11-26T19:55:45.207Z]  ---> f5ebb705d755
+[2026-11-26T19:55:45.207Z] Step 2/17 : WORKDIR /build
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> d8532b80373a
+[2026-11-26T19:55:45.207Z] Step 3/17 : COPY requirements.txt .
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> 566543286d7e
+[2026-11-26T19:55:45.207Z] Step 4/17 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> edf8b22ad651
+[2026-11-26T19:55:45.207Z] Step 5/17 : FROM python:3.12-slim AS runtime
+[2026-11-26T19:55:45.207Z]  ---> f5ebb705d755
+[2026-11-26T19:55:45.207Z] Step 6/17 : ARG APP_VERSION=dev
+[2026-11-26T19:55:45.207Z]  ---> Using cache
+[2026-11-26T19:55:45.207Z]  ---> b0a82239a146
+[2026-11-26T19:55:45.207Z] Step 7/17 : ENV APP_VERSION=${APP_VERSION}     PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+[2026-11-26T19:55:45.207Z]  ---> Running in 259df61e4ecc
+[2026-11-26T19:55:45.207Z]  ---> Running in 2917c41f7084
+[2026-11-26T19:55:45.207Z]  ---> Running in 963158a26305
+[2026-11-26T19:55:45.207Z]  ---> Removed intermediate container 259df61e4ecc
+[2026-11-26T19:55:45.207Z]  ---> bf979aff6e13
+[2026-11-26T19:55:45.207Z] Step 8/17 : LABEL org.opencontainers.image.revision=${APP_VERSION}
+[2026-11-26T19:55:45.207Z]  ---> Removed intermediate container 2917c41f7084
+[2026-11-26T19:55:45.207Z]  ---> 4d4226f0adb5
+[2026-11-26T19:55:45.207Z] Step 8/17 : LABEL org.opencontainers.image.revision=${APP_VERSION}
+[2026-11-26T19:55:45.207Z]  ---> Removed intermediate container 963158a26305
+[2026-11-26T19:55:45.207Z]  ---> b29c27a0db04
+[2026-11-26T19:55:45.207Z] Step 8/17 : LABEL org.opencontainers.image.revision=${APP_VERSION}
+[2026-11-26T19:55:45.207Z]  ---> Running in 6f0e75b1203e
+[2026-11-26T19:55:45.207Z]  ---> Running in 65c36a601af1
+[2026-11-26T19:55:45.207Z]  ---> Running in d2d28942ce7f
+[2026-11-26T19:55:45.207Z]  ---> Removed intermediate container 6f0e75b1203e
+[2026-11-26T19:55:45.207Z]  ---> c1ec2f06d3b9
+[2026-11-26T19:55:45.207Z] Step 9/17 : RUN apt-get update && apt-get upgrade -y --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && useradd --create-home --uid 10001 appuser
+[2026-11-26T19:55:45.207Z]  ---> Removed intermediate container 65c36a601af1
+[2026-11-26T19:55:45.207Z]  ---> 6fb177acb865
+[2026-11-26T19:55:45.207Z] Step 9/17 : RUN apt-get update && apt-get upgrade -y --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && useradd --create-home --uid 10001 appuser
+[2026-11-26T19:55:45.207Z]  ---> Removed intermediate container d2d28942ce7f
+[2026-11-26T19:55:45.207Z]  ---> 639cde43dd5d
+[2026-11-26T19:55:45.207Z] Step 9/17 : RUN apt-get update && apt-get upgrade -y --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && useradd --create-home --uid 10001 appuser
+[2026-11-26T19:55:45.207Z]  ---> Running in 06a249921b91
+[2026-11-26T19:55:45.207Z]  ---> Running in d669eb21f452
+[2026-11-26T19:55:45.207Z]  ---> Running in 598f6e4e25fb
+[2026-11-26T19:55:45.469Z] Hit:1 http://deb.debian.org/debian trixie InRelease
+[2026-11-26T19:55:45.469Z] Hit:1 http://deb.debian.org/debian trixie InRelease
+[2026-11-26T19:55:45.469Z] Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+[2026-11-26T19:55:45.469Z] Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+[2026-11-26T19:55:45.469Z] Hit:1 http://deb.debian.org/debian trixie InRelease
+[2026-11-26T19:55:45.469Z] Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+[2026-11-26T19:55:45.469Z] Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+[2026-11-26T19:55:45.469Z] Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+[2026-11-26T19:55:45.469Z] Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+[2026-11-26T19:55:45.469Z] Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+[2026-11-26T19:55:45.469Z] Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+[2026-11-26T19:55:45.469Z] Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+[2026-11-26T19:55:46.025Z] Get:5 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+[2026-11-26T19:55:46.025Z] Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [312 kB]
+[2026-11-26T19:55:46.281Z] Get:5 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+[2026-11-26T19:55:46.281Z] Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [312 kB]
+[2026-11-26T19:55:46.281Z] Get:5 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+[2026-11-26T19:55:46.281Z] Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [312 kB]
+[2026-11-26T19:55:46.836Z] Fetched 10.0 MB in 1s (6898 kB/s)
+[2026-11-26T19:55:47.088Z] Reading package lists...Fetched 10.0 MB in 2s (5860 kB/s)
+[2026-11-26T19:55:47.088Z] Reading package lists...Fetched 10.0 MB in 2s (5685 kB/s)
+[2026-11-26T19:55:47.342Z] Reading package lists...
+[2026-11-26T19:55:47.593Z] Reading package lists...
+[2026-11-26T19:55:47.593Z] Reading package lists...
+[2026-11-26T19:55:47.846Z] Reading package lists...
+[2026-11-26T19:55:47.846Z] Building dependency tree...
+[2026-11-26T19:55:47.846Z] Reading state information...
+[2026-11-26T19:55:48.103Z] Calculating upgrade...
+[2026-11-26T19:55:48.103Z] 
+[2026-11-26T19:55:48.103Z] Building dependency tree...
+[2026-11-26T19:55:48.103Z] Building dependency tree...The following packages will be upgraded:
+[2026-11-26T19:55:48.103Z]   libzstd1 login.defs passwd
+[2026-11-26T19:55:48.103Z] 
+[2026-11-26T19:55:48.103Z] Reading state information...
+[2026-11-26T19:55:48.356Z] Calculating upgrade...
+[2026-11-26T19:55:48.356Z] Reading state information...
+[2026-11-26T19:55:48.356Z] 
+[2026-11-26T19:55:48.356Z] 3 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+[2026-11-26T19:55:48.356Z] Need to get 1659 kB of archives.
+[2026-11-26T19:55:48.356Z] After this operation, 0 B of additional disk space will be used.
+[2026-11-26T19:55:48.356Z] Get:1 http://deb.debian.org/debian-security trixie-security/main arm64 login.defs all 1:4.17.4-2+deb13u1 [186 kB]
+[2026-11-26T19:55:48.356Z] Get:2 http://deb.debian.org/debian-security trixie-security/main arm64 passwd arm64 1:4.17.4-2+deb13u1 [1207 kB]
+[2026-11-26T19:55:48.356Z] Calculating upgrade...Get:3 http://deb.debian.org/debian-security trixie-security/main arm64 libzstd1 arm64 1.5.7+dfsg-1+deb13u1 [266 kB]
+[2026-11-26T19:55:48.356Z] 
+[2026-11-26T19:55:48.356Z] The following packages will be upgraded:
+[2026-11-26T19:55:48.356Z]   libzstd1 login.defs passwd
+[2026-11-26T19:55:48.356Z] [91mdebconf: unable to initialize frontend: Dialog
+[2026-11-26T19:55:48.356Z] debconf: (TERM is not set, so the dialog frontend is not usable.)
+[2026-11-26T19:55:48.356Z] debconf: falling back to frontend: Readline
+[2026-11-26T19:55:48.356Z] [0m[91mdebconf: unable to initialize frontend: Readline
+[2026-11-26T19:55:48.356Z] debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 3.)
+[2026-11-26T19:55:48.356Z] debconf: falling back to frontend: Teletype
+[2026-11-26T19:55:48.356Z] [0m[91mdebconf: unable to initialize frontend: Teletype
+[2026-11-26T19:55:48.356Z] debconf: (This frontend requires a controlling tty.)
+[2026-11-26T19:55:48.356Z] debconf: falling back to frontend: Noninteractive
+[2026-11-26T19:55:48.356Z] [0m3 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+[2026-11-26T19:55:48.356Z] Need to get 1659 kB of archives.
+[2026-11-26T19:55:48.356Z] After this operation, 0 B of additional disk space will be used.
+[2026-11-26T19:55:48.356Z] Get:1 http://deb.debian.org/debian-security trixie-security/main arm64 login.defs all 1:4.17.4-2+deb13u1 [186 kB]
+[2026-11-26T19:55:48.356Z] Get:2 http://deb.debian.org/debian-security trixie-security/main arm64 passwd arm64 1:4.17.4-2+deb13u1 [1207 kB]
+[2026-11-26T19:55:48.356Z] The following packages will be upgraded:
+[2026-11-26T19:55:48.356Z]   libzstd1 login.defs passwd
+[2026-11-26T19:55:48.356Z] Get:3 http://deb.debian.org/debian-security trixie-security/main arm64 libzstd1 arm64 1.5.7+dfsg-1+deb13u1 [266 kB]
+[2026-11-26T19:55:48.607Z] 3 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+[2026-11-26T19:55:48.607Z] Need to get 1659 kB of archives.
+[2026-11-26T19:55:48.607Z] After this operation, 0 B of additional disk space will be used.
+[2026-11-26T19:55:48.607Z] Get:1 http://deb.debian.org/debian-security trixie-security/main arm64 login.defs all 1:4.17.4-2+deb13u1 [186 kB]
+[2026-11-26T19:55:48.607Z] Get:2 http://deb.debian.org/debian-security trixie-security/main arm64 passwd arm64 1:4.17.4-2+deb13u1 [1207 kB]
+[2026-11-26T19:55:48.607Z] Get:3 http://deb.debian.org/debian-security trixie-security/main arm64 libzstd1 arm64 1.5.7+dfsg-1+deb13u1 [266 kB]
+[2026-11-26T19:55:48.607Z] [91mdebconf: unable to initialize frontend: Dialog
+[2026-11-26T19:55:48.607Z] debconf: (TERM is not set, so the dialog frontend is not usable.)
+[2026-11-26T19:55:48.607Z] debconf: falling back to frontend: Readline
+[2026-11-26T19:55:48.607Z] [0m[91mdebconf: unable to initialize frontend: Readline
+[2026-11-26T19:55:48.607Z] debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 3.)
+[2026-11-26T19:55:48.607Z] debconf: falling back to frontend: Teletype
+[2026-11-26T19:55:48.607Z] [0m[91mdebconf: unable to initialize frontend: Teletype
+[2026-11-26T19:55:48.607Z] debconf: (This frontend requires a controlling tty.)
+[2026-11-26T19:55:48.607Z] debconf: falling back to frontend: Noninteractive
+[2026-11-26T19:55:48.607Z] [0m[91mdebconf: unable to initialize frontend: Dialog
+[2026-11-26T19:55:48.607Z] debconf: (TERM is not set, so the dialog frontend is not usable.)
+[2026-11-26T19:55:48.607Z] debconf: falling back to frontend: Readline
+[2026-11-26T19:55:48.607Z] [0m[91mdebconf: unable to initialize frontend: Readline
+[2026-11-26T19:55:48.607Z] debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 3.)
+[2026-11-26T19:55:48.607Z] debconf: falling back to frontend: Teletype
+[2026-11-26T19:55:48.607Z] [0m[91mdebconf: unable to initialize frontend: Teletype
+[2026-11-26T19:55:48.607Z] debconf: (This frontend requires a controlling tty.)
+[2026-11-26T19:55:48.607Z] debconf: falling back to frontend: Noninteractive
+[2026-11-26T19:55:48.859Z] [0mFetched 1659 kB in 0s (11.2 MB/s)
+[2026-11-26T19:55:48.859Z] (Reading database ... [2026-11-26T19:55:48.859Z] (Reading database ... 5%[2026-11-26T19:55:48.859Z] (Reading database ... 10%[2026-11-26T19:55:48.859Z] (Reading database ... 15%[2026-11-26T19:55:48.859Z] (Reading database ... 20%[2026-11-26T19:55:48.859Z] (Reading database ... 25%[2026-11-26T19:55:48.859Z] (Reading database ... 30%[2026-11-26T19:55:48.859Z] (Reading database ... 35%[2026-11-26T19:55:48.859Z] (Reading database ... 40%[2026-11-26T19:55:48.859Z] (Reading database ... 45%[2026-11-26T19:55:48.859Z] (Reading database ... 50%[2026-11-26T19:55:48.859Z] (Reading database ... 55%[2026-11-26T19:55:48.859Z] (Reading database ... 60%[2026-11-26T19:55:48.859Z] (Reading database ... 65%[2026-11-26T19:55:48.859Z] (Reading database ... 70%[2026-11-26T19:55:48.859Z] (Reading database ... 75%[2026-11-26T19:55:48.859Z] (Reading database ... 80%[2026-11-26T19:55:48.859Z] (Reading database ... 85%[2026-11-26T19:55:48.859Z] (Reading database ... 90%[2026-11-26T19:55:48.859Z] (Reading database ... 95%[2026-11-26T19:55:48.859Z] (Reading database ... 100%[2026-11-26T19:55:48.859Z] (Reading database ... 5654 files and directories currently installed.)
+[2026-11-26T19:55:48.859Z] Preparing to unpack .../login.defs_1%3a4.17.4-2+deb13u1_all.deb ...
+[2026-11-26T19:55:48.859Z] Unpacking login.defs (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
+[2026-11-26T19:55:48.859Z] Setting up login.defs (1:4.17.4-2+deb13u1) ...
+[2026-11-26T19:55:48.859Z] (Reading database ... [2026-11-26T19:55:48.859Z] (Reading database ... 5%[2026-11-26T19:55:48.859Z] (Reading database ... 10%[2026-11-26T19:55:48.859Z] (Reading database ... 15%[2026-11-26T19:55:48.859Z] (Reading database ... 20%[2026-11-26T19:55:48.859Z] (Reading database ... 25%[2026-11-26T19:55:48.859Z] (Reading database ... 30%[2026-11-26T19:55:48.859Z] (Reading database ... 35%[2026-11-26T19:55:48.859Z] (Reading database ... 40%[2026-11-26T19:55:48.859Z] (Reading database ... 45%[2026-11-26T19:55:48.859Z] (Reading database ... 50%[2026-11-26T19:55:48.859Z] (Reading database ... 55%[2026-11-26T19:55:48.859Z] (Reading database ... 60%[2026-11-26T19:55:48.859Z] (Reading database ... 65%[2026-11-26T19:55:48.859Z] (Reading database ... 70%[2026-11-26T19:55:48.859Z] (Reading database ... 75%[2026-11-26T19:55:48.859Z] (Reading database ... 80%[2026-11-26T19:55:48.859Z] (Reading database ... 85%[2026-11-26T19:55:48.859Z] (Reading database ... 90%[2026-11-26T19:55:48.859Z] (Reading database ... 95%[2026-11-26T19:55:48.859Z] (Reading database ... 100%[2026-11-26T19:55:48.859Z] (Reading database ... 5654 files and directories currently installed.)
+[2026-11-26T19:55:48.859Z] Preparing to unpack .../passwd_1%3a4.17.4-2+deb13u1_arm64.deb ...
+[2026-11-26T19:55:48.859Z] Unpacking passwd (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
+[2026-11-26T19:55:49.111Z] Setting up passwd (1:4.17.4-2+deb13u1) ...
+[2026-11-26T19:55:49.111Z] Fetched 1659 kB in 0s (21.0 MB/s)
+[2026-11-26T19:55:49.111Z] (Reading database ... [2026-11-26T19:55:49.111Z] (Reading database ... 5%[2026-11-26T19:55:49.111Z] (Reading database ... 10%[2026-11-26T19:55:49.111Z] (Reading database ... 15%[2026-11-26T19:55:49.111Z] (Reading database ... 20%[2026-11-26T19:55:49.111Z] (Reading database ... 25%[2026-11-26T19:55:49.111Z] (Reading database ... 30%[2026-11-26T19:55:49.111Z] (Reading database ... 35%[2026-11-26T19:55:49.111Z] (Reading database ... 40%[2026-11-26T19:55:49.111Z] (Reading database ... 45%[2026-11-26T19:55:49.111Z] (Reading database ... 50%[2026-11-26T19:55:49.111Z] (Reading database ... 55%[2026-11-26T19:55:49.111Z] (Reading database ... 60%[2026-11-26T19:55:49.111Z] (Reading database ... 65%[2026-11-26T19:55:49.111Z] (Reading database ... 70%[2026-11-26T19:55:49.111Z] (Reading database ... 75%[2026-11-26T19:55:49.111Z] (Reading database ... 80%[2026-11-26T19:55:49.111Z] (Reading database ... 85%[2026-11-26T19:55:49.111Z] (Reading database ... 90%[2026-11-26T19:55:49.111Z] (Reading database ... 95%[2026-11-26T19:55:49.111Z] (Reading database ... 100%[2026-11-26T19:55:49.111Z] (Reading database ... 5654 files and directories currently installed.)
+[2026-11-26T19:55:49.111Z] Preparing to unpack .../libzstd1_1.5.7+dfsg-1+deb13u1_arm64.deb ...
+[2026-11-26T19:55:49.111Z] (Reading database ... [2026-11-26T19:55:49.111Z] (Reading database ... 5%[2026-11-26T19:55:49.111Z] (Reading database ... 10%[2026-11-26T19:55:49.111Z] (Reading database ... 15%[2026-11-26T19:55:49.111Z] (Reading database ... 20%[2026-11-26T19:55:49.111Z] (Reading database ... 25%[2026-11-26T19:55:49.111Z] (Reading database ... 30%[2026-11-26T19:55:49.111Z] (Reading database ... 35%[2026-11-26T19:55:49.111Z] (Reading database ... 40%[2026-11-26T19:55:49.111Z] (Reading database ... 45%[2026-11-26T19:55:49.111Z] (Reading database ... 50%[2026-11-26T19:55:49.111Z] (Reading database ... 55%[2026-11-26T19:55:49.111Z] (Reading database ... 60%[2026-11-26T19:55:49.111Z] (Reading database ... 65%[2026-11-26T19:55:49.111Z] (Reading database ... 70%[2026-11-26T19:55:49.111Z] (Reading database ... 75%[2026-11-26T19:55:49.111Z] Unpacking libzstd1:arm64 (1.5.7+dfsg-1+deb13u1) over (1.5.7+dfsg-1) ...
+[2026-11-26T19:55:49.111Z] (Reading database ... 80%[2026-11-26T19:55:49.111Z] (Reading database ... 85%[2026-11-26T19:55:49.111Z] (Reading database ... 90%[2026-11-26T19:55:49.111Z] (Reading database ... 95%[2026-11-26T19:55:49.111Z] (Reading database ... 100%[2026-11-26T19:55:49.111Z] (Reading database ... 5654 files and directories currently installed.)
+[2026-11-26T19:55:49.111Z] Preparing to unpack .../login.defs_1%3a4.17.4-2+deb13u1_all.deb ...
+[2026-11-26T19:55:49.111Z] Unpacking login.defs (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
+[2026-11-26T19:55:49.111Z] Setting up login.defs (1:4.17.4-2+deb13u1) ...
+[2026-11-26T19:55:49.111Z] Setting up libzstd1:arm64 (1.5.7+dfsg-1+deb13u1) ...
+[2026-11-26T19:55:49.111Z] Processing triggers for libc-bin (2.41-12+deb13u5) ...
+[2026-11-26T19:55:49.111Z] (Reading database ... [2026-11-26T19:55:49.111Z] (Reading database ... 5%[2026-11-26T19:55:49.111Z] (Reading database ... 10%[2026-11-26T19:55:49.111Z] (Reading database ... 15%[2026-11-26T19:55:49.111Z] (Reading database ... 20%[2026-11-26T19:55:49.111Z] (Reading database ... 25%[2026-11-26T19:55:49.111Z] (Reading database ... 30%[2026-11-26T19:55:49.111Z] (Reading database ... 35%[2026-11-26T19:55:49.111Z] (Reading database ... 40%[2026-11-26T19:55:49.111Z] (Reading database ... 45%[2026-11-26T19:55:49.111Z] (Reading database ... 50%[2026-11-26T19:55:49.111Z] (Reading database ... 55%[2026-11-26T19:55:49.111Z] (Reading database ... 60%[2026-11-26T19:55:49.111Z] (Reading database ... 65%[2026-11-26T19:55:49.111Z] (Reading database ... 70%[2026-11-26T19:55:49.111Z] (Reading database ... 75%[2026-11-26T19:55:49.111Z] (Reading database ... 80%[2026-11-26T19:55:49.111Z] (Reading database ... 85%[2026-11-26T19:55:49.111Z] (Reading database ... 90%[2026-11-26T19:55:49.111Z] (Reading database ... 95%[2026-11-26T19:55:49.111Z] (Reading database ... 100%[2026-11-26T19:55:49.111Z] (Reading database ... 5654 files and directories currently installed.)
+[2026-11-26T19:55:49.111Z] Preparing to unpack .../passwd_1%3a4.17.4-2+deb13u1_arm64.deb ...
+[2026-11-26T19:55:49.111Z] Unpacking passwd (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
+[2026-11-26T19:55:49.111Z] Fetched 1659 kB in 0s (20.7 MB/s)
+[2026-11-26T19:55:49.111Z] (Reading database ... [2026-11-26T19:55:49.111Z] (Reading database ... 5%[2026-11-26T19:55:49.111Z] (Reading database ... 10%[2026-11-26T19:55:49.111Z] (Reading database ... 15%[2026-11-26T19:55:49.111Z] (Reading database ... 20%[2026-11-26T19:55:49.111Z] (Reading database ... 25%[2026-11-26T19:55:49.111Z] (Reading database ... 30%[2026-11-26T19:55:49.111Z] (Reading database ... 35%[2026-11-26T19:55:49.111Z] (Reading database ... 40%[2026-11-26T19:55:49.111Z] (Reading database ... 45%[2026-11-26T19:55:49.111Z] (Reading database ... 50%[2026-11-26T19:55:49.111Z] (Reading database ... 55%[2026-11-26T19:55:49.111Z] (Reading database ... 60%[2026-11-26T19:55:49.111Z] (Reading database ... 65%[2026-11-26T19:55:49.111Z] (Reading database ... 70%[2026-11-26T19:55:49.111Z] (Reading database ... 75%[2026-11-26T19:55:49.111Z] (Reading database ... 80%[2026-11-26T19:55:49.111Z] (Reading database ... 85%[2026-11-26T19:55:49.111Z] (Reading database ... 90%[2026-11-26T19:55:49.111Z] (Reading database ... 95%[2026-11-26T19:55:49.111Z] (Reading database ... 100%[2026-11-26T19:55:49.111Z] (Reading database ... 5654 files and directories currently installed.)
+[2026-11-26T19:55:49.111Z] Preparing to unpack .../login.defs_1%3a4.17.4-2+deb13u1_all.deb ...
+[2026-11-26T19:55:49.111Z] Setting up passwd (1:4.17.4-2+deb13u1) ...
+[2026-11-26T19:55:49.111Z] Unpacking login.defs (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
+[2026-11-26T19:55:49.363Z] Setting up login.defs (1:4.17.4-2+deb13u1) ...
+[2026-11-26T19:55:49.363Z] (Reading database ... [2026-11-26T19:55:49.363Z] (Reading database ... 5%[2026-11-26T19:55:49.363Z] (Reading database ... 10%[2026-11-26T19:55:49.363Z] (Reading database ... 15%[2026-11-26T19:55:49.363Z] (Reading database ... 20%[2026-11-26T19:55:49.363Z] (Reading database ... 25%[2026-11-26T19:55:49.363Z] (Reading database ... 30%[2026-11-26T19:55:49.363Z] (Reading database ... 35%[2026-11-26T19:55:49.363Z] (Reading database ... 40%[2026-11-26T19:55:49.363Z] (Reading database ... 45%[2026-11-26T19:55:49.363Z] (Reading database ... 50%[2026-11-26T19:55:49.363Z] (Reading database ... 55%[2026-11-26T19:55:49.363Z] (Reading database ... 60%[2026-11-26T19:55:49.363Z] (Reading database ... 65%[2026-11-26T19:55:49.363Z] (Reading database ... 70%[2026-11-26T19:55:49.363Z] (Reading database ... 75%[2026-11-26T19:55:49.363Z] (Reading database ... 80%[2026-11-26T19:55:49.363Z] (Reading database ... 85%[2026-11-26T19:55:49.363Z] (Reading database ... 90%[2026-11-26T19:55:49.363Z] (Reading database ... 95%[2026-11-26T19:55:49.363Z] (Reading database ... 100%[2026-11-26T19:55:49.363Z] (Reading database ... 5654 files and directories currently installed.)
+[2026-11-26T19:55:49.363Z] Preparing to unpack .../libzstd1_1.5.7+dfsg-1+deb13u1_arm64.deb ...
+[2026-11-26T19:55:49.363Z] Unpacking libzstd1:arm64 (1.5.7+dfsg-1+deb13u1) over (1.5.7+dfsg-1) ...
+[2026-11-26T19:55:49.363Z] (Reading database ... [2026-11-26T19:55:49.363Z] (Reading database ... 5%[2026-11-26T19:55:49.363Z] (Reading database ... 10%[2026-11-26T19:55:49.363Z] (Reading database ... 15%[2026-11-26T19:55:49.363Z] (Reading database ... 20%[2026-11-26T19:55:49.363Z] (Reading database ... 25%[2026-11-26T19:55:49.363Z] (Reading database ... 30%[2026-11-26T19:55:49.363Z] (Reading database ... 35%[2026-11-26T19:55:49.363Z] (Reading database ... 40%[2026-11-26T19:55:49.363Z] (Reading database ... 45%[2026-11-26T19:55:49.363Z] (Reading database ... 50%[2026-11-26T19:55:49.363Z] (Reading database ... 55%[2026-11-26T19:55:49.363Z] (Reading database ... 60%[2026-11-26T19:55:49.363Z] (Reading database ... 65%[2026-11-26T19:55:49.363Z] (Reading database ... 70%[2026-11-26T19:55:49.363Z] (Reading database ... 75%[2026-11-26T19:55:49.363Z] (Reading database ... 80%[2026-11-26T19:55:49.363Z] (Reading database ... 85%[2026-11-26T19:55:49.363Z] (Reading database ... 90%[2026-11-26T19:55:49.363Z] (Reading database ... 95%[2026-11-26T19:55:49.363Z] (Reading database ... 100%[2026-11-26T19:55:49.363Z] (Reading database ... 5654 files and directories currently installed.)
+[2026-11-26T19:55:49.363Z] Preparing to unpack .../passwd_1%3a4.17.4-2+deb13u1_arm64.deb ...
+[2026-11-26T19:55:49.363Z] Unpacking passwd (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
+[2026-11-26T19:55:49.363Z] Setting up libzstd1:arm64 (1.5.7+dfsg-1+deb13u1) ...
+[2026-11-26T19:55:49.363Z] Processing triggers for libc-bin (2.41-12+deb13u5) ...
+[2026-11-26T19:55:49.363Z]  ---> Removed intermediate container 598f6e4e25fb
+[2026-11-26T19:55:49.363Z]  ---> 9425aea67556
+[2026-11-26T19:55:49.363Z] Step 10/17 : WORKDIR /srv
+[2026-11-26T19:55:49.363Z]  ---> Running in 72210d76fd9d
+[2026-11-26T19:55:49.363Z]  ---> Removed intermediate container 72210d76fd9d
+[2026-11-26T19:55:49.363Z]  ---> b886ddff7570
+[2026-11-26T19:55:49.363Z] Step 11/17 : COPY --from=builder /install /usr/local
+[2026-11-26T19:55:49.363Z] Setting up passwd (1:4.17.4-2+deb13u1) ...
+[2026-11-26T19:55:49.363Z] (Reading database ... [2026-11-26T19:55:49.363Z] (Reading database ... 5%[2026-11-26T19:55:49.363Z] (Reading database ... 10%[2026-11-26T19:55:49.363Z] (Reading database ... 15%[2026-11-26T19:55:49.363Z] (Reading database ... 20%[2026-11-26T19:55:49.363Z] (Reading database ... 25%[2026-11-26T19:55:49.363Z] (Reading database ... 30%[2026-11-26T19:55:49.363Z] (Reading database ... 35%[2026-11-26T19:55:49.363Z] (Reading database ... 40%[2026-11-26T19:55:49.363Z] (Reading database ... 45%[2026-11-26T19:55:49.363Z] (Reading database ... 50%[2026-11-26T19:55:49.363Z] (Reading database ... 55%[2026-11-26T19:55:49.363Z] (Reading database ... 60%[2026-11-26T19:55:49.363Z] (Reading database ... 65%[2026-11-26T19:55:49.363Z] (Reading database ... 70%[2026-11-26T19:55:49.363Z] (Reading database ... 75%[2026-11-26T19:55:49.363Z] (Reading database ... 80%[2026-11-26T19:55:49.363Z] (Reading database ... 85%[2026-11-26T19:55:49.363Z] (Reading database ... 90%[2026-11-26T19:55:49.363Z] (Reading database ... 95%[2026-11-26T19:55:49.363Z] (Reading database ... 100%[2026-11-26T19:55:49.363Z] (Reading database ... 5654 files and directories currently installed.)
+[2026-11-26T19:55:49.363Z] Preparing to unpack .../libzstd1_1.5.7+dfsg-1+deb13u1_arm64.deb ...
+[2026-11-26T19:55:49.363Z] Unpacking libzstd1:arm64 (1.5.7+dfsg-1+deb13u1) over (1.5.7+dfsg-1) ...
+[2026-11-26T19:55:49.363Z] Setting up libzstd1:arm64 (1.5.7+dfsg-1+deb13u1) ...
+[2026-11-26T19:55:49.363Z] Processing triggers for libc-bin (2.41-12+deb13u5) ...
+[2026-11-26T19:55:49.615Z]  ---> Removed intermediate container d669eb21f452
+[2026-11-26T19:55:49.615Z]  ---> f6c630fad8f3
+[2026-11-26T19:55:49.615Z] Step 10/17 : WORKDIR /srv
+[2026-11-26T19:55:49.615Z]  ---> Running in 85dd94b10623
+[2026-11-26T19:55:49.615Z]  ---> Removed intermediate container 85dd94b10623
+[2026-11-26T19:55:49.615Z]  ---> 042a4b138ede
+[2026-11-26T19:55:49.615Z] Step 11/17 : COPY --from=builder /install /usr/local
+[2026-11-26T19:55:49.615Z]  ---> Removed intermediate container 06a249921b91
+[2026-11-26T19:55:49.615Z]  ---> 021b11833116
+[2026-11-26T19:55:49.615Z] Step 10/17 : WORKDIR /srv
+[2026-11-26T19:55:49.615Z]  ---> Running in a8f6d203f3c9
+[2026-11-26T19:55:49.615Z]  ---> Removed intermediate container a8f6d203f3c9
+[2026-11-26T19:55:49.615Z]  ---> 6a13af1fa273
+[2026-11-26T19:55:49.615Z] Step 11/17 : COPY --from=builder /install /usr/local
+[2026-11-26T19:55:51.482Z]  ---> ac10723e2888
+[2026-11-26T19:55:51.482Z] Step 12/17 : COPY app ./app
+[2026-11-26T19:55:51.482Z]  ---> 50a1c041c0c8
+[2026-11-26T19:55:51.482Z] Step 13/17 : USER appuser
+[2026-11-26T19:55:51.482Z]  ---> 114f911cc43b
+[2026-11-26T19:55:51.482Z] Step 12/17 : COPY app ./app
+[2026-11-26T19:55:51.482Z]  ---> Running in 9579b5d49ddf
+[2026-11-26T19:55:51.482Z]  ---> cdb5fcfc2c42
+[2026-11-26T19:55:51.482Z] Step 12/17 : COPY app ./app
+[2026-11-26T19:55:51.482Z]  ---> Removed intermediate container 9579b5d49ddf
+[2026-11-26T19:55:51.482Z]  ---> c87bfbf1db5f
+[2026-11-26T19:55:51.482Z] Step 14/17 : EXPOSE 8000
+[2026-11-26T19:55:51.482Z]  ---> 6e120a07a31f
+[2026-11-26T19:55:51.482Z] Step 13/17 : USER appuser
+[2026-11-26T19:55:51.482Z]  ---> 98fe2cdb76c2
+[2026-11-26T19:55:51.482Z] Step 13/17 : USER appuser
+[2026-11-26T19:55:51.482Z]  ---> Running in 517580a7fae0
+[2026-11-26T19:55:51.482Z]  ---> Running in 22ed4aa1127d
+[2026-11-26T19:55:51.482Z]  ---> Running in ab089acdeebf
+[2026-11-26T19:55:51.482Z]  ---> Removed intermediate container 22ed4aa1127d
+[2026-11-26T19:55:51.482Z]  ---> 8fe070811fa0
+[2026-11-26T19:55:51.482Z] Step 15/17 : HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3   CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)"
+[2026-11-26T19:55:51.482Z]  ---> Removed intermediate container ab089acdeebf
+[2026-11-26T19:55:51.482Z]  ---> ff052bc4e766
+[2026-11-26T19:55:51.482Z] Step 14/17 : EXPOSE 8000
+[2026-11-26T19:55:51.482Z]  ---> Removed intermediate container 517580a7fae0
+[2026-11-26T19:55:51.482Z]  ---> 2e9770e9846f
+[2026-11-26T19:55:51.482Z] Step 14/17 : EXPOSE 8000
+[2026-11-26T19:55:51.740Z]  ---> Running in 5f779eac772b
+[2026-11-26T19:55:51.740Z]  ---> Running in c84c2e66c95e
+[2026-11-26T19:55:51.740Z]  ---> Running in 9366a35c26ff
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container 9366a35c26ff
+[2026-11-26T19:55:51.740Z]  ---> 6da2ef1890ac
+[2026-11-26T19:55:51.740Z] Step 15/17 : HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3   CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)"
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container c84c2e66c95e
+[2026-11-26T19:55:51.740Z]  ---> 47b32d680157
+[2026-11-26T19:55:51.740Z] Step 15/17 : HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3   CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)"
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container 5f779eac772b
+[2026-11-26T19:55:51.740Z]  ---> 9e70c8310262
+[2026-11-26T19:55:51.740Z] Step 16/17 : CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--proxy-headers"]
+[2026-11-26T19:55:51.740Z]  ---> Running in c5de247fe974
+[2026-11-26T19:55:51.740Z]  ---> Running in e43eea40fc3f
+[2026-11-26T19:55:51.740Z]  ---> Running in 9a284b83a58b
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container c5de247fe974
+[2026-11-26T19:55:51.740Z]  ---> 73ac196e3234
+[2026-11-26T19:55:51.740Z] Step 16/17 : CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--proxy-headers"]
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container e43eea40fc3f
+[2026-11-26T19:55:51.740Z]  ---> 08692af7aaaa
+[2026-11-26T19:55:51.740Z] Step 16/17 : CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--proxy-headers"]
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container 9a284b83a58b
+[2026-11-26T19:55:51.740Z]  ---> 6379216d4799
+[2026-11-26T19:55:51.740Z] Step 17/17 : LABEL com.docker.compose.image.builder=classic
+[2026-11-26T19:55:51.740Z]  ---> Running in fda0d8c586eb
+[2026-11-26T19:55:51.740Z]  ---> Running in 53f416193f06
+[2026-11-26T19:55:51.740Z]  ---> Running in 54247018e6cd
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container 53f416193f06
+[2026-11-26T19:55:51.740Z]  ---> a3d9e7f9e19a
+[2026-11-26T19:55:51.740Z] Step 17/17 : LABEL com.docker.compose.image.builder=classic
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container fda0d8c586eb
+[2026-11-26T19:55:51.740Z]  ---> c08bced80639
+[2026-11-26T19:55:51.740Z] Step 17/17 : LABEL com.docker.compose.image.builder=classic
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container 54247018e6cd
+[2026-11-26T19:55:51.740Z]  ---> fdad1d7b58d4
+[2026-11-26T19:55:51.740Z] Successfully built fdad1d7b58d4
+[2026-11-26T19:55:51.740Z] Successfully tagged campus/notification-service:7fc043c40b90
+[2026-11-26T19:55:51.740Z]  Image campus/notification-service:7fc043c40b90 Built 
+[2026-11-26T19:55:51.740Z]  Image campus/notification-service:7fc043c40b90 Built 
+[2026-11-26T19:55:51.740Z]  ---> Running in 47d93153a1e1
+[2026-11-26T19:55:51.740Z]  ---> Running in 3997f397430a
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container 47d93153a1e1
+[2026-11-26T19:55:51.740Z]  ---> d146c312dd96
+[2026-11-26T19:55:51.740Z] Successfully built d146c312dd96
+[2026-11-26T19:55:51.740Z] Successfully tagged campus/booking-service:7fc043c40b90
+[2026-11-26T19:55:51.740Z]  Image campus/booking-service:7fc043c40b90 Built 
+[2026-11-26T19:55:51.740Z]  ---> Removed intermediate container 3997f397430a
+[2026-11-26T19:55:51.740Z]  Image campus/booking-service:7fc043c40b90 Built 
+[2026-11-26T19:55:51.740Z]  ---> 29d6ae079fad
+[2026-11-26T19:55:51.740Z] Successfully built 29d6ae079fad
+[2026-11-26T19:55:51.740Z] Successfully tagged campus/user-service:7fc043c40b90
+[2026-11-26T19:55:51.740Z]  Image campus/user-service:7fc043c40b90 Built 
+[2026-11-26T19:55:51.740Z]  Image campus/user-service:7fc043c40b90 Built 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image vulnerability scan)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-11-26T19:55:52.310Z] + docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache aquasec/trivy:0.58.1 image --quiet --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed campus/notification-service:7fc043c40b90
+[2026-11-26T19:55:55.548Z] 
+[2026-11-26T19:55:55.548Z] campus/notification-service:7fc043c40b90 (debian 13.8)
+[2026-11-26T19:55:55.548Z] ======================================================
+[2026-11-26T19:55:55.548Z] Total: 0 (HIGH: 0, CRITICAL: 0)
+[2026-11-26T19:55:55.548Z] 
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Integration tests)
+[Pipeline] sh
+[2026-11-26T19:55:56.337Z] + APP_VERSION=7fc043c40b90 docker compose up -d --wait
+[2026-11-26T19:55:56.337Z]  Network campus-ci-5_default Creating 
+[2026-11-26T19:55:56.337Z]  Volume campus-ci-5_pgdata Creating 
+[2026-11-26T19:55:56.337Z]  Volume campus-ci-5_pgdata Created 
+[2026-11-26T19:55:56.337Z]  Network campus-ci-5_default Created 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-postgres-1 Creating 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-frontend-1 Creating 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-frontend-1 Created 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-postgres-1 Created 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-user-service-1 Creating 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-booking-service-1 Creating 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-notification-service-1 Creating 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-booking-service-1 Created 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-user-service-1 Created 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-notification-service-1 Created 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-gateway-1 Creating 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-gateway-1 Created 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-frontend-1 Starting 
+[2026-11-26T19:55:56.337Z]  Container campus-ci-5-postgres-1 Starting 
+[2026-11-26T19:55:56.592Z]  Container campus-ci-5-frontend-1 Started 
+[2026-11-26T19:55:56.592Z]  Container campus-ci-5-postgres-1 Started 
+[2026-11-26T19:55:56.592Z]  Container campus-ci-5-postgres-1 Waiting 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-postgres-1 Healthy 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-user-service-1 Starting 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-notification-service-1 Starting 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-booking-service-1 Starting 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-user-service-1 Started 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-user-service-1 Waiting 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-notification-service-1 Started 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-notification-service-1 Waiting 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-booking-service-1 Started 
+[2026-11-26T19:56:03.108Z]  Container campus-ci-5-booking-service-1 Waiting 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-user-service-1 Healthy 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-notification-service-1 Healthy 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-booking-service-1 Healthy 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-gateway-1 Starting 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-gateway-1 Started 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-gateway-1 Waiting 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-postgres-1 Waiting 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-user-service-1 Waiting 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-booking-service-1 Waiting 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-notification-service-1 Waiting 
+[2026-11-26T19:56:08.334Z]  Container campus-ci-5-frontend-1 Waiting 
+[2026-11-26T19:56:08.589Z]  Container campus-ci-5-gateway-1 Healthy 
+[2026-11-26T19:56:08.589Z]  Container campus-ci-5-notification-service-1 Healthy 
+[2026-11-26T19:56:08.589Z]  Container campus-ci-5-booking-service-1 Healthy 
+[2026-11-26T19:56:08.589Z]  Container campus-ci-5-postgres-1 Healthy 
+[2026-11-26T19:56:08.589Z]  Container campus-ci-5-user-service-1 Healthy 
+[2026-11-26T19:56:12.737Z]  Container campus-ci-5-frontend-1 Healthy 
+[2026-11-26T19:56:12.737Z] + docker run --rm --network campus-ci-5_default -v /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/tests:/tests -v /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/pytest.ini:/pytest.ini:ro -w / -e BASE_URL=http://gateway:8080 -e EXPECTED_VERSION=7fc043c40b90 python:3.12-slim sh -c pip install --quiet --root-user-action=ignore pytest httpx && python -m pytest -p no:cacheprovider -c /pytest.ini /tests/integration -v --junitxml=/tests/integration-junit.xml
+[2026-11-26T19:56:16.878Z] 
+[2026-11-26T19:56:16.878Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-11-26T19:56:16.878Z] [notice] To update, run: pip install --upgrade pip
+[2026-11-26T19:56:16.878Z] ============================= test session starts ==============================
+[2026-11-26T19:56:16.878Z] platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+[2026-11-26T19:56:16.878Z] rootdir: /
+[2026-11-26T19:56:16.878Z] configfile: pytest.ini
+[2026-11-26T19:56:16.878Z] plugins: anyio-4.16.0
+[2026-11-26T19:56:16.878Z] collecting ... collected 7 items
+[2026-11-26T19:56:16.878Z] 
+[2026-11-26T19:56:16.878Z] tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/users/health] PASSED [ 14%]
+[2026-11-26T19:56:16.878Z] tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/bookings/health] PASSED [ 28%]
+[2026-11-26T19:56:16.878Z] tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/notifications/health] PASSED [ 42%]
+[2026-11-26T19:56:16.878Z] tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/] PASSED [ 57%]
+[2026-11-26T19:56:17.793Z] tests/integration/test_end_to_end.py::test_i02_full_booking_journey_across_three_services PASSED [ 71%]
+[2026-11-26T19:56:17.793Z] tests/integration/test_end_to_end.py::test_i03_notification_endpoint_not_writable_from_outside PASSED [ 85%]
+[2026-11-26T19:56:17.793Z] tests/integration/test_end_to_end.py::test_i04_version_reported_by_health_matches_build PASSED [100%]
+[2026-11-26T19:56:17.793Z] 
+[2026-11-26T19:56:17.793Z] --------------- generated xml file: /tests/integration-junit.xml ---------------
+[2026-11-26T19:56:17.793Z] ============================== 7 passed in 0.99s ===============================
+Post stage
+[Pipeline] junit
+[2026-11-26T19:56:18.068Z] Recording test results
+[2026-11-26T19:56:18.098Z] [Checks API] No suitable checks publisher found.
+[Pipeline] sh
+[2026-11-26T19:56:18.407Z] + docker compose logs --no-color
+[Pipeline] archiveArtifacts
+[2026-11-26T19:56:18.478Z] Archiving artifacts
+[Pipeline] sh
+[2026-11-26T19:56:18.798Z] + docker compose down -v --remove-orphans
+[2026-11-26T19:56:18.799Z]  Container campus-ci-5-gateway-1 Stopping 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-gateway-1 Stopped 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-gateway-1 Removing 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-gateway-1 Removed 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-frontend-1 Stopping 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-booking-service-1 Stopping 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-notification-service-1 Stopping 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-user-service-1 Stopping 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-frontend-1 Stopped 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-frontend-1 Removing 
+[2026-11-26T19:56:19.053Z]  Container campus-ci-5-frontend-1 Removed 
+[2026-11-26T19:56:19.606Z]  Container campus-ci-5-notification-service-1 Stopped 
+[2026-11-26T19:56:19.606Z]  Container campus-ci-5-notification-service-1 Removing 
+[2026-11-26T19:56:19.606Z]  Container campus-ci-5-notification-service-1 Removed 
+[2026-11-26T19:56:19.606Z]  Container campus-ci-5-user-service-1 Stopped 
+[2026-11-26T19:56:19.606Z]  Container campus-ci-5-user-service-1 Removing 
+[2026-11-26T19:56:19.606Z]  Container campus-ci-5-user-service-1 Removed 
+[2026-11-26T19:56:19.859Z]  Container campus-ci-5-booking-service-1 Stopped 
+[2026-11-26T19:56:19.859Z]  Container campus-ci-5-booking-service-1 Removing 
+[2026-11-26T19:56:19.859Z]  Container campus-ci-5-booking-service-1 Removed 
+[2026-11-26T19:56:19.859Z]  Container campus-ci-5-postgres-1 Stopping 
+[2026-11-26T19:56:19.859Z]  Container campus-ci-5-postgres-1 Stopped 
+[2026-11-26T19:56:19.859Z]  Container campus-ci-5-postgres-1 Removing 
+[2026-11-26T19:56:19.859Z]  Container campus-ci-5-postgres-1 Removed 
+[2026-11-26T19:56:19.859Z]  Volume campus-ci-5_pgdata Removing 
+[2026-11-26T19:56:19.859Z]  Network campus-ci-5_default Removing 
+[2026-11-26T19:56:19.859Z]  Volume campus-ci-5_pgdata Removed 
+[2026-11-26T19:56:20.112Z]  Network campus-ci-5_default Removed 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to Amazon ECR)
+Stage "Push to Amazon ECR" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approve production deployment)
+Stage "Approve production deployment" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to ECS (rolling))
+Stage "Deploy to ECS (rolling)" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Post-deployment smoke tests)
+Stage "Post-deployment smoke tests" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-11-26T19:56:21.383Z] + docker compose down -v --remove-orphans
+[Pipeline] cleanWs
+[2026-11-26T19:56:21.454Z] [WS-CLEANUP] Deleting project workspace...
+[2026-11-26T19:56:21.454Z] [WS-CLEANUP] Deferred wipeout is used...
+[2026-11-26T19:56:21.459Z] [WS-CLEANUP] done
+[Pipeline] echo
+[2026-11-26T19:56:21.566Z] Build 7fc043c40b90 passed for: [notification-service]. Deploy stages ran: false
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

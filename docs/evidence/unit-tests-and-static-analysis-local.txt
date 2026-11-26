@@ -1,4 +1,4 @@
-# Unit test & static analysis evidence - generated 2026-11-26T03:37:26Z on the local workstation (not Jenkins)
+# Unit tests, coverage and static analysis - 2026-11-26 19:58 GMT - local workstation (the same suites run in Jenkins builds 3-5)
 
 ## user-service
 ============================= test session starts ==============================
@@ -22,34 +22,38 @@ Name                    Stmts   Miss  Cover
 -------------------------------------------
 app/__init__.py             0      0   100%
 app/config.py               8      0   100%
-app/db.py                  13      0   100%
+app/db.py                  22      4    82%
 app/logging_config.py      20      0   100%
 app/main.py                85      8    91%
 app/models.py              12      0   100%
 app/schemas.py             22      0   100%
 app/security.py            29      0   100%
 -------------------------------------------
-TOTAL                     189      8    96%
-============================== 9 passed in 0.15s ===============================
+TOTAL                     198     12    94%
+============================== 9 passed in 0.25s ===============================
 
 ## booking-service
 ============================= test session starts ==============================
 configfile: pytest.ini
-collecting ... collected 13 items
+collecting ... collected 17 items
 
-tests/test_bookings.py::test_b01_health_reports_ok PASSED                [  7%]
-tests/test_bookings.py::test_b02_staff_creates_slot_and_it_is_listed PASSED [ 15%]
-tests/test_bookings.py::test_b03_student_cannot_create_slot PASSED       [ 23%]
-tests/test_bookings.py::test_b04_slot_end_before_start_rejected PASSED   [ 30%]
-tests/test_bookings.py::test_b05_student_books_slot_and_notification_sent PASSED [ 38%]
-tests/test_bookings.py::test_b06_double_booking_rejected PASSED          [ 46%]
-tests/test_bookings.py::test_b07_reschedule_moves_booking_and_frees_old_slot PASSED [ 53%]
-tests/test_bookings.py::test_b08_cancel_releases_slot PASSED             [ 61%]
-tests/test_bookings.py::test_b09_student_cannot_access_another_students_booking PASSED [ 69%]
-tests/test_bookings.py::test_b10_booking_succeeds_when_notification_service_is_down PASSED [ 76%]
-tests/test_bookings.py::test_b11_requests_without_token_rejected PASSED  [ 84%]
-tests/test_bookings.py::test_b12_booking_unknown_slot_returns_404 PASSED [ 92%]
-tests/test_bookings.py::test_b13_staff_lists_bookings_on_their_slots PASSED [100%]
+tests/test_bookings.py::test_b01_health_reports_ok PASSED                [  5%]
+tests/test_bookings.py::test_b02_staff_creates_slot_and_it_is_listed PASSED [ 11%]
+tests/test_bookings.py::test_b03_student_cannot_create_slot PASSED       [ 17%]
+tests/test_bookings.py::test_b04_slot_end_before_start_rejected PASSED   [ 23%]
+tests/test_bookings.py::test_b05_student_books_slot_and_notification_sent PASSED [ 29%]
+tests/test_bookings.py::test_b06_double_booking_rejected PASSED          [ 35%]
+tests/test_bookings.py::test_b07_reschedule_moves_booking_and_frees_old_slot PASSED [ 41%]
+tests/test_bookings.py::test_b08_cancel_releases_slot PASSED             [ 47%]
+tests/test_bookings.py::test_b09_student_cannot_access_another_students_booking PASSED [ 52%]
+tests/test_bookings.py::test_b10_booking_succeeds_when_notification_service_is_down PASSED [ 58%]
+tests/test_bookings.py::test_b11_requests_without_token_rejected PASSED  [ 64%]
+tests/test_bookings.py::test_b12_booking_unknown_slot_returns_404 PASSED [ 70%]
+tests/test_bookings.py::test_b13_staff_lists_bookings_on_their_slots PASSED [ 76%]
+tests/test_bookings.py::test_b14_staff_marks_booking_completed PASSED    [ 82%]
+tests/test_bookings.py::test_b15_status_rules_enforced PASSED            [ 88%]
+tests/test_bookings.py::test_b16_staff_from_another_slot_cannot_change_status PASSED [ 94%]
+tests/test_bookings.py::test_b17_slot_owner_can_read_booking_details PASSED [100%]
 
 ================================ tests coverage ================================
 _______________ coverage: platform darwin, python 3.13.5-final-0 _______________
@@ -58,29 +62,30 @@ Name                    Stmts   Miss  Cover
 -------------------------------------------
 app/__init__.py             0      0   100%
 app/config.py               9      0   100%
-app/db.py                  13      0   100%
+app/db.py                  22      4    82%
 app/logging_config.py      20      0   100%
-app/main.py               117     13    89%
+app/main.py               143     15    90%
 app/models.py              23      0   100%
 app/notifier.py            12      2    83%
-app/schemas.py             34      0   100%
+app/schemas.py             37      0   100%
 app/security.py            18      2    89%
 -------------------------------------------
-TOTAL                     246     17    93%
-============================== 13 passed in 0.26s ==============================
+TOTAL                     284     23    92%
+============================== 17 passed in 0.85s ==============================
 
 ## notification-service
 ============================= test session starts ==============================
 configfile: pytest.ini
-collecting ... collected 7 items
+collecting ... collected 8 items
 
-tests/test_notifications.py::test_n01_health_reports_ok PASSED           [ 14%]
-tests/test_notifications.py::test_n02_internal_caller_creates_notification PASSED [ 28%]
-tests/test_notifications.py::test_n03_external_caller_without_key_rejected PASSED [ 42%]
-tests/test_notifications.py::test_n04_user_sees_only_own_notifications PASSED [ 57%]
-tests/test_notifications.py::test_n05_mark_read_and_delete PASSED        [ 71%]
-tests/test_notifications.py::test_n06_empty_message_rejected PASSED      [ 85%]
-tests/test_notifications.py::test_n07_listing_requires_valid_token PASSED [100%]
+tests/test_notifications.py::test_n01_health_reports_ok PASSED           [ 12%]
+tests/test_notifications.py::test_n02_internal_caller_creates_notification PASSED [ 25%]
+tests/test_notifications.py::test_n03_external_caller_without_key_rejected PASSED [ 37%]
+tests/test_notifications.py::test_n04_user_sees_only_own_notifications PASSED [ 50%]
+tests/test_notifications.py::test_n05_mark_read_and_delete PASSED        [ 62%]
+tests/test_notifications.py::test_n06_empty_message_rejected PASSED      [ 75%]
+tests/test_notifications.py::test_n07_listing_requires_valid_token PASSED [ 87%]
+tests/test_notifications.py::test_n08_unread_only_filter PASSED          [100%]
 
 ================================ tests coverage ================================
 _______________ coverage: platform darwin, python 3.13.5-final-0 _______________
@@ -89,15 +94,15 @@ Name                    Stmts   Miss  Cover
 -------------------------------------------
 app/__init__.py             0      0   100%
 app/config.py               7      0   100%
-app/db.py                  13      0   100%
+app/db.py                  22      4    82%
 app/logging_config.py      20      0   100%
-app/main.py                65      3    95%
+app/main.py                67      3    96%
 app/models.py              11      0   100%
 app/schemas.py             12      0   100%
 app/security.py            18      5    72%
 -------------------------------------------
-TOTAL                     146      8    95%
-============================== 7 passed in 0.11s ===============================
+TOTAL                     157     12    92%
+============================== 8 passed in 0.21s ===============================
 
 ## ruff
 All checks passed!

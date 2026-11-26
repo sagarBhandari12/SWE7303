@@ -37,3 +37,15 @@ says **Student** only when the student personally did or confirmed that action.
 |---|---|---|---|---|
 | 19:40 | Student | Issued the autonomous execution prompt, which explicitly authorises meaningful Git commits and asks for approval before GitHub publishing or billable AWS work | Claude Code | **Approval:** local commits. Publishing and AWS still need approval |
 | 19:40 | AI | Checked capabilities: Git ✓, gh CLI ✓ (signed in), Docker ✓ (arm64), AWS CLI ✗ (not installed, no credentials), Jenkins ✗ | shell | See `PENDING_EVIDENCE.md` |
+| 19:40 | AI | gitleaks secret scan of the working tree: **no leaks found** | gitleaks 8.21.2 (container) | `docs/evidence/gitleaks-scan-local.txt` |
+| 19:40 | AI | Initial commit `18c11a6`: a single honest import of the session-1 work (no back-dated history) | git | — |
+| 19:41 | AI | Built the local lab Jenkins 2.580.3 (JCasC, multibranch job, Docker-outside-of-Docker), bound to 127.0.0.1:8090. Pipeline adapted: Trivy in a container, AWS stages gated by `DEPLOY_ENABLED`, CI Compose override. Terraform switched to Fargate ARM64 to match the arm64 build host | Docker, Jenkins | `jenkins/local/`, commit `ed416cc` |
+| 19:43 | AI | Retrieved London prices from the AWS Price List API and wrote the cost estimate | curl, python | `docs/AWS_COST_ESTIMATE.md` |
+| 19:43 | AI | **Jenkins build #1 FAILED** at ruff I001: import sorting differed because ruff was run from a different working directory. Fixed with `known-first-party` | Jenkins | `docs/evidence/jenkins-build-1-FAILED-ruff-isort.log`, commit `3c83548` |
+| 19:45 | AI | **Jenkins build #2 FAILED** at integration tests: user-service crashed on an empty database (two uvicorn workers ran CREATE TABLE concurrently, UniqueViolation). Fixed with a PostgreSQL advisory lock; verified on 3 fresh stacks | Jenkins, Docker | `jenkins-build-2-FAILED-schema-race.log`, commit `727097c` |
+| 19:46 | AI | Added appointment status management (staff mark completed or no-show) plus tests B14–B17 | FastAPI, pytest | commit `727097c` |
+| 19:48 | AI | Frontend: appointment details, reschedule, cancel, staff outcomes, slot withdrawal | JS | commit `c160c7c` |
+| 19:49 | AI | Reset the **local** demo database (test data only) and captured the UI walkthrough screenshots EV-A01..A08 with real Chrome | Playwright + Chrome | `docs/evidence/screenshots/` |
+| 19:50 | AI | Recorded database rows, `docker compose ps` and `docker images` | psql, docker | `database-state-after-ui-walkthrough.txt` etc. |
+| 19:51 | AI | **Jenkins build #3 SUCCESS**: first green CI (4 services, 33 unit tests, 0 HIGH/CRITICAL, 7 integration tests). AWS stages skipped (not authorised) | Jenkins | `jenkins-build-3-SUCCESS.log`, EV-J01..J07 |
+| 19:52 | AI | Deploy/rollback script logic tests with a **stub** AWS CLI: 5/5 passed. Added to the pipeline. Feature branches now use merge-base change detection; Jenkins scans the repository every minute | pytest, bash, jq | `deploy-script-logic-tests-local.txt`, commit `f2d3e7c` |

@@ -1,0 +1,328 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/caches/git-6530f9eb448d96e7552a3c3a29b6cd2b/.git # timeout=10
+Setting origin to /repo
+ > git config remote.origin.url /repo # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/demo/failing-unit-test
+Seen branch in repository origin/main
+Seen 2 remote branches
+Obtained Jenkinsfile from 27b707c38f5c47455c9c8f592dcb0d5764973fdc
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository /repo
+ > git init /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test # timeout=10
+Fetching upstream changes from /repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url /repo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 27b707c38f5c47455c9c8f592dcb0d5764973fdc (demo/failing-unit-test)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 27b707c38f5c47455c9c8f592dcb0d5764973fdc # timeout=10
+Commit message: "DEMO (do not merge): remove double-booking check to show the pipeline blocks a regression"
+First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-11-26T19:57:19.438Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout & version)
+[Pipeline] checkout
+[2026-11-26T19:57:19.561Z] Selected Git installation does not exist. Using Default
+[2026-11-26T19:57:19.561Z] The recommended git tool is: NONE
+[2026-11-26T19:57:19.561Z] No credentials specified
+[2026-11-26T19:57:19.561Z]  > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test/.git # timeout=10
+[2026-11-26T19:57:19.564Z] Fetching changes from the remote Git repository
+[2026-11-26T19:57:19.569Z]  > git config remote.origin.url /repo # timeout=10
+[2026-11-26T19:57:19.573Z] Fetching without tags
+[2026-11-26T19:57:19.573Z] Fetching upstream changes from /repo
+[2026-11-26T19:57:19.573Z]  > git --version # timeout=10
+[2026-11-26T19:57:19.576Z]  > git --version # 'git version 2.47.3'
+[2026-11-26T19:57:19.576Z]  > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-11-26T19:57:19.599Z] Checking out Revision 27b707c38f5c47455c9c8f592dcb0d5764973fdc (demo/failing-unit-test)
+[2026-11-26T19:57:19.599Z]  > git config core.sparsecheckout # timeout=10
+[2026-11-26T19:57:19.602Z]  > git checkout -f 27b707c38f5c47455c9c8f592dcb0d5764973fdc # timeout=10
+[2026-11-26T19:57:19.699Z] Commit message: "DEMO (do not merge): remove double-booking check to show the pipeline blocks a regression"
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-11-26T19:57:20.029Z] + git rev-parse --short=12 HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Detect changed services)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-11-26T19:57:20.719Z] + git fetch -q --no-tags origin +refs/heads/main:refs/remotes/origin/main
+[2026-11-26T19:57:20.719Z] + git merge-base HEAD origin/main
+[Pipeline] sh
+[2026-11-26T19:57:21.042Z] + scripts/changed_services.sh 7fc043c40b905a733dc20db86b5aa2d2598b1457
+[Pipeline] echo
+[2026-11-26T19:57:21.105Z] Services selected for this build: [booking-service]
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Lint, SAST & unit tests)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] parallel
+[Pipeline] { (Branch: booking-service)
+[Pipeline] { (Branch: deploy-scripts)
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[2026-11-26T19:57:21.885Z] + docker inspect -f . python:3.12-slim
+[2026-11-26T19:57:21.885Z] .
+[2026-11-26T19:57:21.893Z] + docker inspect -f . python:3.12-slim
+[2026-11-26T19:57:21.893Z] .
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] withDockerContainer
+[2026-11-26T19:57:22.181Z] Jenkins seems to be running inside container 325a92dfce39370b8c6cc974880bc1359e142009b9947a1ac929970157ea6966
+[2026-11-26T19:57:22.207Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test --volumes-from 325a92dfce39370b8c6cc974880bc1359e142009b9947a1ac929970157ea6966 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-11-26T19:57:22.366Z] $ docker top 1a4dcdafc75ffe4fa119c42fd4e0c00066a0665ed1ef17616d27ef8600a90d4c -eo pid,comm
+[Pipeline] {
+[Pipeline] withDockerContainer
+[2026-11-26T19:57:22.431Z] Jenkins seems to be running inside container 325a92dfce39370b8c6cc974880bc1359e142009b9947a1ac929970157ea6966
+[2026-11-26T19:57:22.457Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test --volumes-from 325a92dfce39370b8c6cc974880bc1359e142009b9947a1ac929970157ea6966 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-11-26T19:57:22.631Z] $ docker top 1cdf31d42f719d597e78c4dbd7cc54d7eefc868a37e83cda41ef54fcfd2ff4d9 -eo pid,comm
+[Pipeline] {
+[Pipeline] dir
+[2026-11-26T19:57:22.736Z] Running in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test/services/booking-service
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[2026-11-26T19:57:23.000Z] + apt-get update -qq
+[2026-11-26T19:57:23.078Z] + pip install --quiet --no-cache-dir --root-user-action=ignore -r requirements-dev.txt pip-audit
+[2026-11-26T19:57:24.869Z] + apt-get install -y -qq jq git
+[2026-11-26T19:57:27.367Z] debconf: unable to initialize frontend: Dialog
+[2026-11-26T19:57:27.367Z] debconf: (TERM is not set, so the dialog frontend is not usable.)
+[2026-11-26T19:57:27.367Z] debconf: falling back to frontend: Readline
+[2026-11-26T19:57:27.367Z] debconf: unable to initialize frontend: Readline
+[2026-11-26T19:57:27.367Z] debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 52.)
+[2026-11-26T19:57:27.367Z] debconf: falling back to frontend: Teletype
+[2026-11-26T19:57:27.367Z] debconf: unable to initialize frontend: Teletype
+[2026-11-26T19:57:27.367Z] debconf: (This frontend requires a controlling tty.)
+[2026-11-26T19:57:27.367Z] debconf: falling back to frontend: Noninteractive
+[2026-11-26T19:57:30.606Z] + pip install --quiet --root-user-action=ignore pytest
+[2026-11-26T19:57:33.105Z] 
+[2026-11-26T19:57:33.105Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-11-26T19:57:33.105Z] [notice] To update, run: pip install --upgrade pip
+[2026-11-26T19:57:33.105Z] + git config --global --add safe.directory *
+[2026-11-26T19:57:33.105Z] + python -m pytest -p no:cacheprovider tests/scripts --junitxml=tests/scripts-junit.xml
+[2026-11-26T19:57:33.356Z] ============================= test session starts ==============================
+[2026-11-26T19:57:33.356Z] platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+[2026-11-26T19:57:33.356Z] rootdir: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test
+[2026-11-26T19:57:33.356Z] configfile: pytest.ini
+[2026-11-26T19:57:33.356Z] collected 5 items
+[2026-11-26T19:57:33.356Z] 
+[2026-11-26T19:57:33.860Z] tests/scripts/test_deploy_scripts.py .....                               [100%]
+[2026-11-26T19:57:33.860Z] 
+[2026-11-26T19:57:33.860Z] - generated xml file: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test/tests/scripts-junit.xml -
+[2026-11-26T19:57:33.860Z] ============================== 5 passed in 0.53s ===============================
+[Pipeline] }
+[2026-11-26T19:57:33.919Z] $ docker stop --time=1 1cdf31d42f719d597e78c4dbd7cc54d7eefc868a37e83cda41ef54fcfd2ff4d9
+[2026-11-26T19:57:35.545Z] $ docker rm -f --volumes 1cdf31d42f719d597e78c4dbd7cc54d7eefc868a37e83cda41ef54fcfd2ff4d9
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[2026-11-26T19:57:37.860Z] 
+[2026-11-26T19:57:37.860Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-11-26T19:57:37.860Z] [notice] To update, run: pip install --upgrade pip
+[2026-11-26T19:57:37.860Z] + ruff check --config ../../ruff.toml .
+[2026-11-26T19:57:37.861Z] All checks passed!
+[2026-11-26T19:57:37.861Z] + bandit -q -r app -ll
+[2026-11-26T19:57:37.861Z] + pip-audit -r requirements.txt
+[2026-11-26T19:57:44.361Z] No known vulnerabilities found
+[2026-11-26T19:57:44.361Z] + python -m pytest -p no:cacheprovider --junitxml=reports/junit.xml --cov=app --cov-report=term --cov-report=xml:reports/coverage.xml --cov-fail-under=80
+[2026-11-26T19:57:45.711Z] ============================= test session starts ==============================
+[2026-11-26T19:57:45.711Z] platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+[2026-11-26T19:57:45.711Z] rootdir: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test
+[2026-11-26T19:57:45.711Z] configfile: pytest.ini
+[2026-11-26T19:57:45.711Z] plugins: platformdirs-4.14.8, anyio-4.16.0, cov-7.1.0
+[2026-11-26T19:57:45.711Z] collected 17 items
+[2026-11-26T19:57:45.711Z] 
+[2026-11-26T19:57:46.468Z] tests/test_bookings.py .....F...........                                 [100%]
+[2026-11-26T19:57:46.468Z] 
+[2026-11-26T19:57:46.468Z] =================================== FAILURES ===================================
+[2026-11-26T19:57:46.468Z] _______________________ test_b06_double_booking_rejected _______________________
+[2026-11-26T19:57:46.468Z] 
+[2026-11-26T19:57:46.468Z] client = <starlette.testclient.TestClient object at 0xffffa9bdd730>
+[2026-11-26T19:57:46.468Z] sent = [(1, 'Booking 1 confirmed for slot 1'), (2, 'Booking 2 confirmed for slot 1')]
+[2026-11-26T19:57:46.468Z] 
+[2026-11-26T19:57:46.468Z]     def test_b06_double_booking_rejected(client, sent):
+[2026-11-26T19:57:46.468Z]         slot = make_slot(client)
+[2026-11-26T19:57:46.468Z]         assert client.post("/api/bookings", headers=STUDENT_A, json={"slot_id": slot["id"]}).status_code == 201
+[2026-11-26T19:57:46.468Z] >       assert client.post("/api/bookings", headers=STUDENT_B, json={"slot_id": slot["id"]}).status_code == 409
+[2026-11-26T19:57:46.468Z] E       AssertionError: assert 201 == 409
+[2026-11-26T19:57:46.468Z] E        +  where 201 = <Response [201 Created]>.status_code
+[2026-11-26T19:57:46.468Z] E        +    where <Response [201 Created]> = post('/api/bookings', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTU3MjMwNjUsImV4cCI6MTc5NTcyMzM2NX0.zcpmvth7PozKg7Z60eq5jdLn9PEfdIPUGi11odKLkp4'}, json={'slot_id': 1})
+[2026-11-26T19:57:46.468Z] E        +      where post = <starlette.testclient.TestClient object at 0xffffa9bdd730>.post
+[2026-11-26T19:57:46.468Z] 
+[2026-11-26T19:57:46.468Z] tests/test_bookings.py:45: AssertionError
+[2026-11-26T19:57:46.468Z] ---------------------------- Captured stdout setup -----------------------------
+[2026-11-26T19:57:46.468Z] {"timestamp": "2026-11-26T19:57:45.561472+00:00", "level": "INFO", "service": "booking-service", "version": "dev", "message": "service started"}
+[2026-11-26T19:57:46.468Z] ------------------------------ Captured log setup ------------------------------
+[2026-11-26T19:57:46.468Z] INFO     booking-service:main.py:22 service started
+[2026-11-26T19:57:46.468Z] ----------------------------- Captured stdout call -----------------------------
+[2026-11-26T19:57:46.468Z] {"timestamp": "2026-11-26T19:57:45.570154+00:00", "level": "INFO", "service": "booking-service", "version": "dev", "message": "request", "request_id": "2eae0784-56a0-4758-83f7-dcca4ccab729", "method": "POST", "path": "/api/slots", "status": 201, "duration_ms": 6.31}
+[2026-11-26T19:57:46.468Z] {"timestamp": "2026-11-26T19:57:45.578920+00:00", "level": "INFO", "service": "booking-service", "version": "dev", "message": "request", "request_id": "0735d3a9-0a38-4493-b42b-45fa3ca86202", "method": "POST", "path": "/api/bookings", "status": 201, "duration_ms": 5.64}
+[2026-11-26T19:57:46.468Z] {"timestamp": "2026-11-26T19:57:45.586455+00:00", "level": "INFO", "service": "booking-service", "version": "dev", "message": "request", "request_id": "6a8713ad-c24a-4192-8459-5fb3bd4f6601", "method": "POST", "path": "/api/bookings", "status": 201, "duration_ms": 5.04}
+[2026-11-26T19:57:46.468Z] ------------------------------ Captured log call -------------------------------
+[2026-11-26T19:57:46.468Z] INFO     booking-service:main.py:35 request
+[2026-11-26T19:57:46.468Z] INFO     booking-service:main.py:35 request
+[2026-11-26T19:57:46.468Z] INFO     booking-service:main.py:35 request
+[2026-11-26T19:57:46.468Z] =============================== warnings summary ===============================
+[2026-11-26T19:57:46.468Z] ../../../../../../../../../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+[2026-11-26T19:57:46.468Z]   /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+[2026-11-26T19:57:46.468Z]     from starlette.testclient import TestClient as TestClient  # noqa
+[2026-11-26T19:57:46.468Z] 
+[2026-11-26T19:57:46.468Z] -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[2026-11-26T19:57:46.468Z] - generated xml file: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/ointments_demo_failing-unit-test/services/booking-service/reports/junit.xml -
+[2026-11-26T19:57:46.468Z] ================================ tests coverage ================================
+[2026-11-26T19:57:46.468Z] _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+[2026-11-26T19:57:46.468Z] 
+[2026-11-26T19:57:46.468Z] Name                    Stmts   Miss  Cover
+[2026-11-26T19:57:46.468Z] -------------------------------------------
+[2026-11-26T19:57:46.468Z] app/__init__.py             0      0   100%
+[2026-11-26T19:57:46.468Z] app/config.py               9      0   100%
+[2026-11-26T19:57:46.468Z] app/db.py                  22      4    82%
+[2026-11-26T19:57:46.468Z] app/logging_config.py      20      0   100%
+[2026-11-26T19:57:46.468Z] app/main.py               143     16    89%
+[2026-11-26T19:57:46.468Z] app/models.py              23      0   100%
+[2026-11-26T19:57:46.468Z] app/notifier.py            12      2    83%
+[2026-11-26T19:57:46.468Z] app/schemas.py             37      0   100%
+[2026-11-26T19:57:46.468Z] app/security.py            18      2    89%
+[2026-11-26T19:57:46.468Z] -------------------------------------------
+[2026-11-26T19:57:46.468Z] TOTAL                     284     24    92%
+[2026-11-26T19:57:46.468Z] Coverage XML written to file reports/coverage.xml
+[2026-11-26T19:57:46.468Z] Required test coverage of 80% reached. Total coverage: 91.55%
+[2026-11-26T19:57:46.468Z] =========================== short test summary info ============================
+[2026-11-26T19:57:46.468Z] FAILED tests/test_bookings.py::test_b06_double_booking_rejected - AssertionError: assert 201 == 409
+[2026-11-26T19:57:46.468Z]  +  where 201 = <Response [201 Created]>.status_code
+[2026-11-26T19:57:46.468Z]  +    where <Response [201 Created]> = post('/api/bookings', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTU3MjMwNjUsImV4cCI6MTc5NTcyMzM2NX0.zcpmvth7PozKg7Z60eq5jdLn9PEfdIPUGi11odKLkp4'}, json={'slot_id': 1})
+[2026-11-26T19:57:46.468Z]  +      where post = <starlette.testclient.TestClient object at 0xffffa9bdd730>.post
+[2026-11-26T19:57:46.468Z] =================== 1 failed, 16 passed, 1 warning in 1.00s ====================
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[2026-11-26T19:57:46.875Z] $ docker stop --time=1 1a4dcdafc75ffe4fa119c42fd4e0c00066a0665ed1ef17616d27ef8600a90d4c
+[2026-11-26T19:57:48.079Z] $ docker rm -f --volumes 1a4dcdafc75ffe4fa119c42fd4e0c00066a0665ed1ef17616d27ef8600a90d4c
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[2026-11-26T19:57:48.317Z] Failed in branch booking-service
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // script
+Post stage
+[Pipeline] junit
+[2026-11-26T19:57:48.770Z] Recording test results
+[2026-11-26T19:57:48.798Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build images)
+Stage "Build images" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image vulnerability scan)
+Stage "Image vulnerability scan" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Integration tests)
+Stage "Integration tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to Amazon ECR)
+Stage "Push to Amazon ECR" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approve production deployment)
+Stage "Approve production deployment" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to ECS (rolling))
+Stage "Deploy to ECS (rolling)" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Post-deployment smoke tests)
+Stage "Post-deployment smoke tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-11-26T19:57:50.805Z] + docker compose down -v --remove-orphans
+[Pipeline] cleanWs
+[2026-11-26T19:57:50.873Z] [WS-CLEANUP] Deleting project workspace...
+[2026-11-26T19:57:50.874Z] [WS-CLEANUP] Deferred wipeout is used...
+[2026-11-26T19:57:50.878Z] [WS-CLEANUP] done
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-11-26T19:57:51.239Z] Build failed - see stage logs.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
