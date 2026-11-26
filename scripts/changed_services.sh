@@ -11,7 +11,7 @@ fi
 
 FILES=$(git diff --name-only "$BASE" HEAD)
 # Shared build inputs affect every service.
-if grep -qE '^(Jenkinsfile|docker-compose\.yml|ruff\.toml|scripts/|tests/integration/)' <<<"$FILES"; then
+if grep -qE '^(Jenkinsfile|docker-compose[^/]*\.yml|ruff\.toml|pytest\.ini|scripts/|tests/integration/)' <<<"$FILES"; then
   echo "$ALL" | tr ' ' '\n'; exit 0
 fi
 for svc in user-service booking-service notification-service; do

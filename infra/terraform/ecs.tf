@@ -43,7 +43,7 @@ resource "aws_ecs_task_definition" "svc" {
   task_role_arn            = aws_iam_role.task.arn
   runtime_platform {
     operating_system_family = "LINUX"
-    cpu_architecture        = "X86_64"
+    cpu_architecture        = "ARM64" # Graviton: matches the arm64 build host and costs less than x86
   }
 
   container_definitions = jsonencode([{

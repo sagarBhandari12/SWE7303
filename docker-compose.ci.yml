@@ -1,0 +1,5 @@
+# CI override: no host port, so parallel builds and a developer's local stack
+# (or Jenkins itself) never clash. Tests reach the gateway over the Compose network.
+services:
+  gateway:
+    ports: !reset []
