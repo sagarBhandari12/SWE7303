@@ -16,3 +16,4 @@ compose-logs.txt
 *.zip
 docs/report/SWE7303_Report_preview.pdf
 .DS_Store
+infra/terraform/demo.tfvars

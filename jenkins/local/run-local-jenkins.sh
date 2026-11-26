@@ -4,6 +4,8 @@
 # The Jenkins home is mounted at the SAME path inside the container so that
 # `docker run -v $WORKSPACE/...` from pipelines resolves on the host daemon.
 # The home path must not contain spaces.
+# AWS mode: DEPLOY_ENABLED=true ECR_REGISTRY=... ALB_URL=... AWS_PROFILE=... run-local-jenkins.sh
+# mounts ~/.aws so the pipeline uses the operator's short-lived SSO session (lab only).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
@@ -16,6 +18,9 @@ docker run -d --name swe7303-jenkins --restart unless-stopped \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$JH:$JH" -e JENKINS_HOME="$JH" \
   -v "$REPO:/repo:ro" \
+  ${DEPLOY_ENABLED:+-v "$HOME/.aws:/root/.aws"} \
+  -e DEPLOY_ENABLED="${DEPLOY_ENABLED:-false}" -e ECR_REGISTRY="${ECR_REGISTRY:-}" \
+  -e ALB_URL="${ALB_URL:-}" -e AWS_PROFILE="${AWS_PROFILE:-default}" \
   -e JAVA_OPTS="-Djenkins.install.runSetupWizard=false -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true" \
   swe7303/jenkins-local
 echo "Jenkins starting at http://localhost:8090 (JENKINS_HOME=$JH)"

@@ -440,7 +440,7 @@ lifecycle { ignore_changes = [task_definition, desired_count] }''',
       "Google Chrome; Table 12 maps all evidence to requirements, and `docs/evidence/EVIDENCE_REGISTER.md` "
       "lists every file. Figures 13 to 20 remain placeholders because they require GitHub publication or "
       "AWS access; no screenshot or cloud log has been fabricated."),
-("ph", "**GitHub repository:** [INSERT GITHUB REPOSITORY URL AFTER PUBLICATION]"),
+("ph", "**GitHub repository (private; access granted to the marker on request):** https://github.com/sp-santosh/campus-appointments"),
 ("evidence", None),
 
 # ===================================================== 10 GANTT

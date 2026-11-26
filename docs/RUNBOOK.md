@@ -30,7 +30,7 @@ jenkins/local/run-local-jenkins.sh             # http://localhost:8090, job "Cam
 3. `terraform init && terraform apply -target=aws_ecr_repository.svc`, which creates the registries first.
 4. Push one image per service. The easiest way is to set `DEPLOY_ENABLED=true`, `ECR_REGISTRY` and `ALB_URL` in Jenkins and run `main`.
    Set `image_tag` in tfvars to that Git SHA.
-5. `terraform apply`, then run `scripts/bootstrap_databases.sh` once.
+5. `terraform apply`. No database bootstrap is needed: each service creates its own database on first start.
 
 ## 4. Deploy (zero-downtime rolling update)
 

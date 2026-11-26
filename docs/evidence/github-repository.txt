@@ -1,0 +1,20 @@
+# GitHub repository evidence (via GitHub API, gh CLI) - 2026-11-26 20:09 GMT
+url: https://github.com/sp-santosh/campus-appointments
+visibility: PRIVATE
+default branch: main
+created: 2026-11-26T20:08:42Z
+files on main: 153
+
+## commits on main
+cd57dec  2026-11-26T20:08:41Z  Log student approvals for GitHub publication and AWS deploy-then-destroy
+a013bc4  2026-11-26T20:04:07Z  Redact test JWTs printed by pytest in a captured Jenkins log; record reviewed gitleaks findings
+0af77ee  2026-11-26T20:03:45Z  Docs: API reference, runbook, test report, evidence register; sync report with real implementation
+a7289db  2026-11-26T19:59:17Z  Evidence: include Bandit metrics
+8d8137f  2026-11-26T19:59:06Z  Evidence: automatic build 4, selective build 5, blocked regression on demo branch
+7fc043c  2026-11-26T19:54:17Z  notification-service: add ?unread_only filter (test N08)
+f2d3e7c  2026-11-26T19:52:29Z  Pipeline: test deploy/rollback scripts, smarter branch change detection
+c160c7c  2026-11-26T19:50:22Z  Frontend: show appointment details, reschedule, staff outcomes and slot withdrawal
+727097c  2026-11-26T19:48:03Z  Add appointment status management and fix schema-creation race
+3c83548  2026-11-26T19:44:19Z  Fix lint config so import sorting is identical in Jenkins and locally
+ed416cc  2026-11-26T19:42:09Z  Add local lab Jenkins (JCasC) and make the pipeline runnable on it
+18c11a6  2026-11-26T19:40:57Z  Import initial prototype built and verified on 26 Nov 2026 (session 1)

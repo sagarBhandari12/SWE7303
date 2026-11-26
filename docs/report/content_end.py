@@ -21,7 +21,7 @@ GENUINE = [
 
 # Still to be captured: (title, what it must show, where, requirement)
 EVIDENCE = [
-    ("GitHub repository", "Repository root and commit history", "github.com after publication", "Git source control"),
+    ("GitHub repository", "Repository page and commit history (repo is private: capture while signed in)", "https://github.com/sp-santosh/campus-appointments", "Git source control"),
     ("Amazon ECR", "Four repositories with Git-SHA tags and scan results", "AWS console > ECR", "Container registry"),
     ("ECS service and tasks", "campus-prod services with running tasks and deployment events", "AWS console > ECS", "Cloud deployment"),
     ("ALB target health", "Healthy targets per target group and path rules", "AWS console > EC2 > Target groups", "Load balancing, health checks"),

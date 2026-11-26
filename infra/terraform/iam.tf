@@ -28,8 +28,7 @@ resource "aws_iam_role_policy" "execution_secrets" {
     Statement = [{
       Effect = "Allow"
       Action = ["secretsmanager:GetSecretValue"]
-      Resource = concat([aws_secretsmanager_secret.jwt.arn, aws_secretsmanager_secret.internal.arn,
-        aws_secretsmanager_secret.db_password.arn],
+      Resource = concat([aws_secretsmanager_secret.jwt.arn, aws_secretsmanager_secret.internal.arn],
       [for s in aws_secretsmanager_secret.db_url : s.arn])
     }]
   })
@@ -66,6 +65,7 @@ resource "aws_iam_policy" "jenkins_deployer" {
 }
 
 resource "aws_iam_role_policy_attachment" "jenkins" {
+  count      = var.jenkins_role_name == "" ? 0 : 1
   role       = var.jenkins_role_name
   policy_arn = aws_iam_policy.jenkins_deployer.arn
 }

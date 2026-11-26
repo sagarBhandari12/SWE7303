@@ -17,7 +17,13 @@ jenkins:
           # Set to "true" only after AWS credentials, ECR_REGISTRY and
           # ALB_URL are configured; until then the ECR/deploy stages are skipped.
           - key: "DEPLOY_ENABLED"
-            value: "false"
+            value: "${DEPLOY_ENABLED:-false}"
+          - key: "ECR_REGISTRY"
+            value: "${ECR_REGISTRY:-}"
+          - key: "ALB_URL"
+            value: "${ALB_URL:-}"
+          - key: "AWS_PROFILE"
+            value: "${AWS_PROFILE:-default}"
 unclassified:
   location:
     url: "http://localhost:8090/"

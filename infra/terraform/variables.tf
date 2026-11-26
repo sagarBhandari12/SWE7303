@@ -30,9 +30,28 @@ variable "alarm_email" {
   type        = string
 }
 
+variable "db_deletion_protection" {
+  description = "Keep true for real use; the demo profile sets false so terraform destroy works."
+  type        = bool
+  default     = true
+}
+
+variable "db_skip_final_snapshot" {
+  description = "Demo profile: true, so destroying leaves no billable snapshot behind."
+  type        = bool
+  default     = false
+}
+
+variable "ecr_force_delete" {
+  description = "Demo profile: true, so destroy also removes repositories that still hold images."
+  type        = bool
+  default     = false
+}
+
 variable "jenkins_role_name" {
-  description = "Name of the IAM role attached to the Jenkins EC2 instance."
+  description = "IAM role of a Jenkins EC2 instance to attach the deployer policy to; empty = do not attach (lab Jenkins uses the operator's SSO session)."
   type        = string
+  default     = ""
 }
 
 locals {

@@ -34,9 +34,3 @@ resource "aws_secretsmanager_secret_version" "db_url" {
   secret_string = "postgresql+psycopg://campus_admin:${random_password.db.result}@${aws_db_instance.main.address}:5432/${each.value.db}"
 }
 
-# Used only by the one-off database bootstrap task (scripts/bootstrap_databases.sh).
-resource "aws_secretsmanager_secret" "db_password" { name = "${local.name}/db-password" }
-resource "aws_secretsmanager_secret_version" "db_password" {
-  secret_id     = aws_secretsmanager_secret.db_password.id
-  secret_string = random_password.db.result
-}

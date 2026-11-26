@@ -4,6 +4,7 @@ resource "aws_ecr_repository" "svc" {
   for_each             = local.services
   name                 = "campus/${each.key}"
   image_tag_mutability = "IMMUTABLE"
+  force_delete         = var.ecr_force_delete
   image_scanning_configuration { scan_on_push = true } # second scan, after Trivy in Jenkins
   encryption_configuration { encryption_type = "AES256" }
 }

@@ -1,0 +1,9 @@
+# Low-cost DEMO profile for evidence capture: copy to demo.tfvars (git-ignored).
+# terraform apply -var-file=demo.tfvars ... and ALWAYS terraform destroy -var-file=demo.tfvars afterwards.
+image_tag              = "REPLACE_WITH_PUSHED_GIT_SHA"
+alarm_email            = "REPLACE_WITH_YOUR_EMAIL"
+desired_count          = 1     # one task per service (autoscaling floor follows this)
+db_multi_az            = false
+db_deletion_protection = false # so destroy succeeds
+db_skip_final_snapshot = true  # no leftover snapshot charges
+ecr_force_delete       = true  # destroy removes repositories even with images

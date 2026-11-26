@@ -159,28 +159,3 @@ resource "aws_appautoscaling_policy" "cpu" {
     predefined_metric_specification { predefined_metric_type = "ECSServiceAverageCPUUtilization" }
   }
 }
-
-# One-off task that creates bookings_db and notifications_db (users_db is
-# created by RDS itself). Run by scripts/bootstrap_databases.sh.
-resource "aws_ecs_task_definition" "db_bootstrap" {
-  family                   = "campus-db-bootstrap"
-  requires_compatibilities = ["FARGATE"]
-  network_mode             = "awsvpc"
-  cpu                      = 256
-  memory                   = 512
-  execution_role_arn       = aws_iam_role.execution.arn
-  container_definitions = jsonencode([{
-    name      = "psql"
-    image     = "postgres:16-alpine"
-    essential = true
-    environment = [{ name = "PGHOST", value = aws_db_instance.main.address },
-    { name = "PGUSER", value = "campus_admin" }, { name = "PGDATABASE", value = "users_db" }]
-    secrets = [{ name = "PGPASSWORD", valueFrom = aws_secretsmanager_secret.db_password.arn }]
-    command = ["sh", "-c", "psql -c 'CREATE DATABASE bookings_db' && psql -c 'CREATE DATABASE notifications_db'"]
-    logConfiguration = {
-      logDriver = "awslogs"
-      options = { "awslogs-group" = aws_cloudwatch_log_group.svc["user-service"].name,
-      "awslogs-region" = var.region, "awslogs-stream-prefix" = "db-bootstrap" }
-    }
-  }])
-}
