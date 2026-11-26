@@ -4,7 +4,8 @@ Updated 2026-11-26. Tick each item when done and record it in `PROJECT_EXECUTION
 
 ## 1. Decisions and approvals (blocking)
 
-- [ ] **GitHub publication:** approve creating a **private** repository and pushing to it. The `gh` CLI is signed in as a
+- [x] **GitHub publication:** approved 26 Nov; private repo https://github.com/sp-santosh/campus-appointments created and verified.
+- [ ] *(old note)* **GitHub publication:** approve creating a **private** repository and pushing to it. The `gh` CLI is signed in as a
       GitHub account. Confirm that is the account you want to use. The repository URL will show its username, so check
       the brief's anonymous-marking rule (College ID only) and ask your tutor how to share the link anonymously,
       for example by adding the tutor as a collaborator.
@@ -15,6 +16,21 @@ Updated 2026-11-26. Tick each item when done and record it in `PROJECT_EXECUTION
   2. Use an IAM identity that is allowed to create VPC, ECS, ECR, RDS, ELB, IAM roles, Secrets Manager and CloudWatch resources.
   3. Create an AWS Budget alert (for example $20) in the Billing console.
   4. Tell Claude which AWS profile and region to use.
+
+### AWS: approved "deploy, then destroy". Your steps, in **your own terminal** (never paste keys into chat)
+
+```bash
+brew install awscli
+aws configure sso --profile swe7303          # preferred (IAM Identity Center)
+# or, if your account has no SSO: aws configure --profile swe7303   (type the keys only into this prompt)
+aws sts get-caller-identity --profile swe7303
+```
+
+1. Use an identity allowed to create VPC, ECS, ECR, RDS, ELB, IAM roles, Secrets Manager, CloudWatch and SNS resources.
+   Switch it off or delete it after the project.
+2. In the AWS console go to Billing, then Budgets, and create a monthly cost budget of **$20** with an e-mail alert.
+3. Put your alarm e-mail in `infra/terraform/demo.tfvars` (git-ignored, already created).
+4. Tell Claude: "AWS ready, profile swe7303".
 
 ## 2. Evidence that only you can produce or confirm
 
