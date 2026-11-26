@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant J as Jenkins
+    participant ECR as Amazon ECR
+    participant ECS as ECS service scheduler
+    participant ALB as ALB target group
+    participant CW as CloudWatch alarm (5xx)
+    J->>ECR: push campus/booking-service:<git-sha>
+    J->>ECS: register task definition revision N+1 (new image only)
+    J->>ECS: update-service (min healthy 100 %, max 200 %)
+    ECS->>ALB: start 2 new tasks (v N+1) alongside 2 old tasks (v N)
+    ALB->>ALB: health checks GET /health (2 consecutive passes)
+    ALB-->>ECS: new targets healthy
+    ECS->>ALB: deregister old tasks (30 s connection draining)
+    ECS->>ECS: stop old tasks
+    CW-->>ECS: alarm state monitored during rollout and bake time
+    ECS-->>J: services-stable, rolloutState = COMPLETED
+    J->>ALB: smoke tests (pytest -m smoke)

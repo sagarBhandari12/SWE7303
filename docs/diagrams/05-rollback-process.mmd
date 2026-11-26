@@ -1,0 +1,16 @@
+flowchart TB
+    START["New deployment<br/>in progress"] --> C1{"Tasks reach RUNNING and<br/>pass ALB / container<br/>health checks?"}
+    C1 -->|no - failure threshold reached| CB["ECS deployment circuit breaker<br/>marks deployment FAILED"]
+    C1 -->|yes| C2{"5xx CloudWatch alarm<br/>enters ALARM during<br/>rollout or bake time?"}
+    C2 -->|yes| AL["ECS alarm-based detection<br/>marks deployment FAILED"]
+    C2 -->|no| C3{"Jenkins post-deployment<br/>smoke tests pass?"}
+    CB --> AUTO["ECS rolls back automatically to the<br/>last COMPLETED deployment"]
+    AL --> AUTO
+    AUTO --> JF["deploy_service.sh detects primary task<br/>definition is not the new one: build fails"]
+    C3 -->|no| PIPE["Jenkins post-failure step runs rollback_service.sh<br/>with the recorded previous task definition"]
+    C3 -->|yes| DONE["Release complete<br/>monitoring continues"]
+    DONE --> LATE{"Defect found later<br/>by users or alarms?"}
+    LATE -->|yes| MAN["Manual Jenkins rollback job<br/>select service and revision"]
+    JF --> NOTIFY["Team notified, incident reviewed"]
+    PIPE --> NOTIFY
+    MAN --> NOTIFY

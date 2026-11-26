@@ -1,0 +1,23 @@
+gantt
+    title Illustrative project schedule (Weeks 1-15, autumn 2026)
+    dateFormat YYYY-MM-DD
+    todayMarker off
+    axisFormat %d %b
+    section Planning
+    Requirements and planning          :req,  2026-08-31, 2w
+    Architecture design                :arch, after req, 3w
+    Group proposal preparation         :prop, 2026-09-21, 4w
+    Group proposal submitted (Week 7)  :milestone, m1, 2026-10-16, 0d
+    section Development
+    Microservice implementation        :dev,  after arch, 5w
+    Database development               :db,   after arch, 3w
+    Docker and Docker Compose          :dock, 2026-10-12, 3w
+    section DevOps
+    Jenkins pipeline                   :jen,  2026-10-19, 4w
+    Automated testing                  :test, 2026-10-19, 5w
+    AWS infrastructure and deployment  :aws,  2026-11-02, 4w
+    Monitoring, alarms and rollback    :mon,  2026-11-16, 2w
+    section Reporting
+    Report preparation                 :rep,  2026-11-09, 5w
+    Demonstration rehearsal            :demo, 2026-11-30, 1w
+    Final submission (Week 15)         :milestone, m2, 2026-12-11, 0d

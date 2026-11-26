@@ -1,0 +1,39 @@
+# Project execution log
+
+An audit trail of what was actually done, by whom, and with what result. Times are local (GMT).
+
+**Actor key:** **AI** = Claude (AI engineering agent, working through Claude Code on the student's
+workstation); **Student** = the student, acting in person; **Group** = another group member (only recorded once verified).
+
+The student's role in this project is to direct the work, review it and approve decisions. An entry
+says **Student** only when the student personally did or confirmed that action.
+
+---
+
+## 2026-11-26 03:19 – 03:55 · Session 1: prototype, local verification, report draft
+
+| Time | Actor | Task | Tools | Outcome / evidence |
+|---|---|---|---|---|
+| 03:19 | Student | Supplied the assessment brief, the format guide and a master prompt that asked for the Campus Appointment Scheduling Platform, AWS ECS/Fargate, Jenkins and Docker | Claude Code | Requirements set (**approval:** scenario and stack as proposed) |
+| 03:20 | AI | Read both documents, extracted the marking rubric and the UGM Harvard referencing rules | pandoc, curl | Notes held in the session |
+| 03:22 | AI | Verified 20 references (Crossref DOIs, Open Library ISBNs, documentation URLs fetched) | curl | Report Appendix I |
+| 03:25 | AI | Wrote user-, booking- and notification-service (FastAPI), with tests | editor | `services/*` |
+| 03:30 | AI | Created a Python venv, ran 28 unit tests: **all passed**; ruff flagged 11 issues and these were fixed | pytest, ruff | — |
+| 03:33 | AI | Wrote Dockerfiles, Compose, frontend, gateway and integration tests; `docker compose up --build` | Docker | 6 containers healthy |
+| 03:36 | AI | Integration tests **7/7 passed** (first run) | pytest, httpx | — |
+| 03:36 | AI | pip-audit **FAILED**: advisories in starlette 0.41.3 and pyjwt 2.10.1. All pins were upgraded and the tests re-run (29 passed) | pip-audit | `docs/evidence/pip-audit-initial-failure.txt` |
+| 03:39 | AI | After rebuilding, integration tests **FAILED** (4 × HTTP 404). Cause: NGINX gateway cached the old container IPs. Fix: Docker DNS resolver with variable `proxy_pass` | Docker, NGINX | `docs/evidence/integration-tests-failed-stale-dns.txt` |
+| 03:41 | AI | Trivy **FAILED**: 1 HIGH in each Python image (libzstd1) and 3 CRITICAL + 65 HIGH in nginx-unprivileged 1.27. Fix: `apt-get upgrade`, base image moved to 1.29 with `apk upgrade` | Trivy 0.58.1 (container) | `docs/evidence/trivy-scan-initial-failure.txt` |
+| 03:42 | AI | Re-ran: integration **7/7 passed**; Trivy **0 HIGH/CRITICAL** on all 4 images | pytest, Trivy | `integration-tests-local.txt`, `trivy-scan-local.txt` |
+| 03:44 | AI | Wrote Terraform; `terraform validate` **passed**; `fmt -check` clean | Terraform 1.9.8 (container) | `docs/evidence/terraform-validate-local.txt` |
+| 03:45 | AI | Rendered 6 Mermaid diagrams; re-laid out the architecture diagram for readability | mermaid-cli | `docs/diagrams/png/` |
+| 03:47 | AI | Smoke-tested the UI in a browser: registered a staff test user and the staff dashboard loaded | in-app browser | Not saved as a screenshot file |
+| 03:53 | AI | Generated `SWE7303_Report.docx` (3,889 words) | python-docx | `docs/report/` |
+| 03:53 | AI | Tried to automate Word to refresh the contents fields; **blocked** by the permission classifier (the script would have closed open documents) | osascript | Not retried |
+
+## 2026-11-26 19:40 onwards · Session 2: autonomous execution phase
+
+| Time | Actor | Task | Tools | Outcome / evidence |
+|---|---|---|---|---|
+| 19:40 | Student | Issued the autonomous execution prompt, which explicitly authorises meaningful Git commits and asks for approval before GitHub publishing or billable AWS work | Claude Code | **Approval:** local commits. Publishing and AWS still need approval |
+| 19:40 | AI | Checked capabilities: Git ✓, gh CLI ✓ (signed in), Docker ✓ (arm64), AWS CLI ✗ (not installed, no credentials), Jenkins ✗ | shell | See `PENDING_EVIDENCE.md` |

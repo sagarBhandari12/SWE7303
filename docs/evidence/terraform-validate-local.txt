@@ -1,0 +1,11 @@
+# terraform validate - 2026-11-26T03:44:20Z, hashicorp/terraform:1.9.8 container, init -backend=false (no AWS account used)
+Terraform v1.9.8
+on linux_arm64
++ provider registry.terraform.io/hashicorp/aws v5.100.0
++ provider registry.terraform.io/hashicorp/random v3.9.1
+
+Your version of Terraform is out of date! The latest version
+is 1.17.2. You can update by downloading from https://www.terraform.io/downloads.html
+Success! The configuration is valid.
+
+terraform fmt -check: no changes required

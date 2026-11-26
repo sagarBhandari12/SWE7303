@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+image_tag         = "REPLACE_WITH_FIRST_PUSHED_GIT_SHA"
+alarm_email       = "devops-team@example.ac.uk"
+jenkins_role_name = "jenkins-ec2-role"
+# db_multi_az     = true   # recommended for production; roughly doubles RDS cost

@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor S as Student (browser)
+    participant ALB as Application Load Balancer
+    participant US as user-service
+    participant BS as booking-service
+    participant NS as notification-service
+    participant DB as RDS PostgreSQL
+    S->>ALB: POST /api/auth/login
+    ALB->>US: forward (path rule /api/auth*)
+    US->>DB: verify PBKDF2 hash (users_db)
+    US-->>S: 200 JWT (sub, role, exp)
+    S->>ALB: POST /api/bookings {slot_id} + Bearer JWT
+    ALB->>BS: forward (path rule /api/bookings*)
+    BS->>BS: verify JWT signature and role
+    BS->>DB: UPDATE slots SET is_booked=true WHERE id=? AND is_booked=false
+    alt slot was free (1 row updated)
+        BS->>DB: INSERT booking (bookings_db)
+        BS->>NS: POST /api/notifications + X-Internal-Key (2 s timeout)
+        alt notification-service available
+            NS->>DB: INSERT notification (notifications_db)
+            NS-->>BS: 201 Created
+        else timeout or error
+            BS->>BS: log WARNING "notification failed" (CloudWatch metric filter)
+        end
+        BS-->>S: 201 booking confirmed
+    else slot already taken (0 rows)
+        BS-->>S: 409 Conflict
+    end

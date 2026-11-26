@@ -1,0 +1,83 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/claude-501/-Users-sp--claude-spares-spare-rS8CP5/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/venv/bin/python
+rootdir: /Users/sp/Documents/Assignments/Sagar/SWE7303 - sag/campus-appointments
+configfile: pytest.ini
+collecting ... collected 7 items
+
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/users/health] FAILED [ 14%]
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/bookings/health] FAILED [ 28%]
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/notifications/health] PASSED [ 42%]
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/] PASSED [ 57%]
+tests/integration/test_end_to_end.py::test_i02_full_booking_journey_across_three_services FAILED [ 71%]
+tests/integration/test_end_to_end.py::test_i03_notification_endpoint_not_writable_from_outside PASSED [ 85%]
+tests/integration/test_end_to_end.py::test_i04_version_reported_by_health_matches_build FAILED [100%]
+
+=================================== FAILURES ===================================
+______ test_i01_every_service_healthy_through_gateway[/api/users/health] _______
+
+path = '/api/users/health'
+
+    @pytest.mark.smoke
+    @pytest.mark.parametrize("path", ["/api/users/health", "/api/bookings/health",
+                                      "/api/notifications/health", "/"])
+    def test_i01_every_service_healthy_through_gateway(path):
+>       assert client.get(path).status_code == 200
+E       AssertionError: assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = get('/api/users/health')
+E        +      where get = <httpx.Client object at 0x10730be00>.get
+
+tests/integration/test_end_to_end.py:32: AssertionError
+_____ test_i01_every_service_healthy_through_gateway[/api/bookings/health] _____
+
+path = '/api/bookings/health'
+
+    @pytest.mark.smoke
+    @pytest.mark.parametrize("path", ["/api/users/health", "/api/bookings/health",
+                                      "/api/notifications/health", "/"])
+    def test_i01_every_service_healthy_through_gateway(path):
+>       assert client.get(path).status_code == 200
+E       AssertionError: assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = get('/api/bookings/health')
+E        +      where get = <httpx.Client object at 0x10730be00>.get
+
+tests/integration/test_end_to_end.py:32: AssertionError
+_____________ test_i02_full_booking_journey_across_three_services ______________
+
+    def test_i02_full_booking_journey_across_three_services():
+>       staff, student = _user("staff"), _user("student")
+                         ^^^^^^^^^^^^^^
+
+tests/integration/test_end_to_end.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+role = 'staff'
+
+    def _user(role: str) -> dict:
+        email = f"{role}-{uuid.uuid4().hex[:8]}@example.ac.uk"
+        r = client.post("/api/users", json={"email": email, "full_name": f"IT {role}",
+                                            "password": "IntegrationPass9!", "role": role})
+>       assert r.status_code == 201, r.text
+E       AssertionError: {"detail":"Not Found"}
+E       assert 404 == 201
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/integration/test_end_to_end.py:22: AssertionError
+______________ test_i04_version_reported_by_health_matches_build _______________
+
+    def test_i04_version_reported_by_health_matches_build():
+        expected = os.getenv("EXPECTED_VERSION")
+        if not expected:
+            pytest.skip("EXPECTED_VERSION not set (only checked in the pipeline)")
+>       assert client.get("/api/bookings/health").json()["version"] == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'version'
+
+tests/integration/test_end_to_end.py:67: KeyError
+=========================== short test summary info ============================
+FAILED tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/users/health]
+FAILED tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/bookings/health]
+FAILED tests/integration/test_end_to_end.py::test_i02_full_booking_journey_across_three_services
+FAILED tests/integration/test_end_to_end.py::test_i04_version_reported_by_health_matches_build
+========================= 4 failed, 3 passed in 0.24s ==========================

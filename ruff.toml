@@ -1,0 +1,11 @@
+# Shared lint configuration used by the Jenkins "Static analysis" stage.
+line-length = 110
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "S"]   # pycodestyle, pyflakes, isort, bugbear, bandit-style rules
+ignore = ["B008"]                         # FastAPI's Depends() in defaults is idiomatic
+
+[lint.per-file-ignores]
+"**/tests/*" = ["S101", "S105", "S106"]   # assert and test credentials are expected in tests
+"**/config.py" = ["S105"]                 # local-dev defaults; real secrets come from Secrets Manager

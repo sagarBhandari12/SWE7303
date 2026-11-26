@@ -1,0 +1,17 @@
+flowchart LR
+    DEV["Developer<br/>feature branch"] -->|"git push / pull request"| GH["GitHub<br/>repository"]
+    GH -->|webhook| J1["Jenkins<br/>Checkout and version<br/>(Git SHA)"]
+    J1 --> J2["Detect changed<br/>services"]
+    J2 --> J3["Lint, SAST, dependency audit,<br/>unit tests + coverage<br/>(parallel per service)"]
+    J3 --> J4["Docker image build<br/>tag = Git SHA"]
+    J4 --> J5["Trivy image scan<br/>fail on HIGH/CRITICAL"]
+    J5 --> J6["Integration tests<br/>Docker Compose stack"]
+    J6 --> Q{"main<br/>branch?"}
+    Q -->|no| END1["CI result reported<br/>to pull request"]
+    Q -->|yes| J7["Push to Amazon ECR<br/>immutable tags"]
+    J7 --> J8["Manual approval<br/>gate"]
+    J8 --> J9["Rolling deploy to ECS<br/>one service at a time"]
+    J9 --> J10["ALB health checks and<br/>smoke tests"]
+    J10 -->|pass| MON["CloudWatch monitoring<br/>and alarms"]
+    J10 -->|fail| RB["Automatic rollback<br/>to previous task definition"]
+    J3 -. "any failure stops the pipeline" .-> FAIL["Build marked failed,<br/>team notified"]

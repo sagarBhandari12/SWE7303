@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Appointments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Campus Appointments</h1><span id="who"></span>
+    <button id="logout" hidden>Log out</button></header>
+  <main>
+    <section id="auth">
+      <h2>Sign in or register</h2>
+      <form id="login-form">
+        <input name="email" type="email" placeholder="University email" required>
+        <input name="password" type="password" placeholder="Password (10+ characters)" required>
+        <input name="full_name" placeholder="Full name (register only)">
+        <select name="role"><option value="student">Student</option><option value="staff">Staff</option></select>
+        <button type="submit" data-action="login">Sign in</button>
+        <button type="submit" data-action="register">Register</button>
+      </form>
+    </section>
+    <section id="staff" hidden>
+      <h2>Publish an appointment slot</h2>
+      <form id="slot-form">
+        <label>Start <input name="start_time" type="datetime-local" required></label>
+        <label>End <input name="end_time" type="datetime-local" required></label>
+        <input name="location" placeholder="Location" required>
+        <button type="submit">Publish slot</button>
+      </form>
+    </section>
+    <section id="slots" hidden><h2>Available slots</h2><ul id="slot-list"></ul></section>
+    <section id="bookings" hidden><h2>My bookings</h2><ul id="booking-list"></ul></section>
+    <section id="notes" hidden><h2>Notifications</h2><ul id="note-list"></ul></section>
+    <p id="status" role="status"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

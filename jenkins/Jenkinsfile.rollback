@@ -1,0 +1,17 @@
+// Manual, on-demand rollback job ("Build with Parameters" in Jenkins).
+// Use when a problem is found after a release has completed, e.g. a logic bug
+// that health checks and alarms did not detect.
+pipeline {
+    agent { label 'docker' }
+    parameters {
+        choice(name: 'SERVICE', choices: ['user-service', 'booking-service', 'notification-service', 'frontend'])
+        string(name: 'TASK_DEFINITION', defaultValue: '',
+               description: 'Target revision, e.g. campus-booking-service:41 (blank = previous revision)')
+    }
+    environment { AWS_REGION = 'eu-west-2'; ECS_CLUSTER = 'campus-prod' }
+    stages {
+        stage('Roll back') {
+            steps { sh "scripts/rollback_service.sh ${params.SERVICE} '${params.TASK_DEFINITION}'" }
+        }
+    }
+}

@@ -1,0 +1,40 @@
+flowchart LR
+    U["Students and staff<br/>(web browser)"]
+    subgraph AWS["AWS Cloud - eu-west-2 (London), VPC across two Availability Zones"]
+        direction LR
+        subgraph PUB["Public subnets"]
+            direction TB
+            ALB["Application Load Balancer<br/>HTTP :80, path-based rules"]
+            NAT["NAT gateway<br/>(outbound only)"]
+        end
+        subgraph PRIV["Private subnets: ECS cluster on AWS Fargate (2+ tasks per service)"]
+            direction TB
+            FE["frontend<br/>NGINX :8080"]
+            US["user-service<br/>FastAPI :8000"]
+            BS["booking-service<br/>FastAPI :8000"]
+            NS["notification-service<br/>FastAPI :8000"]
+        end
+        subgraph DATA["Private subnets: data tier"]
+            RDS[("Amazon RDS PostgreSQL 16<br/>users_db | bookings_db |<br/>notifications_db")]
+        end
+        subgraph MGD["Regional managed services"]
+            direction TB
+            ECR["Amazon ECR<br/>image per service"]
+            SM["AWS Secrets Manager"]
+            CW["Amazon CloudWatch<br/>logs, metrics, alarms"]
+            SNS["Amazon SNS<br/>alarm e-mail"]
+        end
+    end
+    U -->|HTTP| ALB
+    ALB -->|"default /*"| FE
+    ALB -->|"/api/users*, /api/auth*"| US
+    ALB -->|"/api/slots*, /api/bookings*"| BS
+    ALB -->|"/api/notifications*"| NS
+    BS -->|"Service Connect"| NS
+    US -->|SQL 5432| RDS
+    BS -->|SQL 5432| RDS
+    NS -->|SQL 5432| RDS
+    ECR -.->|image pull| PRIV
+    SM -.->|secrets at task start| PRIV
+    PRIV -.->|awslogs, Container Insights| CW
+    CW -.->|alarm| SNS

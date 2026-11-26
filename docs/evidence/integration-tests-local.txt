@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/claude-501/-Users-sp--claude-spares-spare-rS8CP5/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/venv/bin/python
+rootdir: /Users/sp/Documents/Assignments/Sagar/SWE7303 - sag/campus-appointments
+configfile: pytest.ini
+collecting ... collected 7 items
+
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/users/health] PASSED [ 14%]
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/bookings/health] PASSED [ 28%]
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/notifications/health] PASSED [ 42%]
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/] PASSED [ 57%]
+tests/integration/test_end_to_end.py::test_i02_full_booking_journey_across_three_services PASSED [ 71%]
+tests/integration/test_end_to_end.py::test_i03_notification_endpoint_not_writable_from_outside PASSED [ 85%]
+tests/integration/test_end_to_end.py::test_i04_version_reported_by_health_matches_build PASSED [100%]
+
+============================== 7 passed in 0.65s ===============================
