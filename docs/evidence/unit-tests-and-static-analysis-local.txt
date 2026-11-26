@@ -116,6 +116,17 @@ Run metrics:
 	Total issues (by confidence):
 		Undefined: 0
 		Low: 0
+		Medium: 0
+		High: 0
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
 ## pip-audit user-service
 No known vulnerabilities found
 ## pip-audit booking-service
