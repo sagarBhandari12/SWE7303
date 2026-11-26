@@ -5,5 +5,9 @@ main{max-width:760px;margin:1rem auto;padding:0 1rem}
 section{background:#fff;border:1px solid #d8dee6;border-radius:8px;padding:1rem;margin-bottom:1rem}
 form{display:flex;flex-wrap:wrap;gap:.5rem}input,select,button{padding:.45rem;font-size:1rem}
 button{background:#1f4e79;color:#fff;border:0;border-radius:4px;cursor:pointer}
-li{display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-bottom:1px solid #eee}
+li{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px solid #eee}
+li span{flex:1}
+li[data-status=cancelled] span,li[data-status=no_show] span{color:#8a8f98;text-decoration:line-through}
+li[data-status=completed] span{color:#1d6b3a}
+select{max-width:14rem}
 #status{color:#9b1c1c;min-height:1.2em}

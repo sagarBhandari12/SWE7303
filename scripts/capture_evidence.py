@@ -59,14 +59,22 @@ def app(browser):
         page.fill("input[name=full_name]", name); page.select_option("select[name=role]", role)
         page.click("button[data-action=register]"); page.wait_for_timeout(1200)
 
-    # --- staff publishes two slots
-    ctx = browser.new_context(viewport={"width": 1200, "height": 850})
+    def sign_in(page, email, pw):
+        page.goto(APP); page.wait_for_load_state("networkidle")
+        page.fill("input[name=email]", email); page.fill("input[name=password]", pw)
+        page.click("button[data-action=login]"); page.wait_for_timeout(1200)
+
+    # --- 1. staff publishes three slots (Create)
+    ctx = browser.new_context(viewport={"width": 1200, "height": 900})
     page = ctx.new_page()
     page.goto(APP); page.wait_for_load_state("networkidle")
     shot(page, "EV-A01-app-sign-in-page")
     register(page, staff_email, pw_staff, "Demo Adviser", "staff")
     start = (datetime.now() + timedelta(days=2)).replace(hour=10, minute=0, second=0, microsecond=0)
-    for i, loc in enumerate(["Student Services, Room 2.14", "Careers Hub, Desk 3"]):
+    # Unique suffix per run so earlier runs' slots in the same database never match.
+    locs = {k: f"{v} [{tag}]" for k, v in
+            {"ss": "Student Services, Room 2.14", "ch": "Careers Hub, Desk 3", "wb": "Wellbeing Centre, Room 1"}.items()}
+    for i, loc in enumerate(locs.values()):
         s = start + timedelta(hours=i)
         page.fill("input[name=start_time]", s.strftime("%Y-%m-%dT%H:%M"))
         page.fill("input[name=end_time]", (s + timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M"))
@@ -75,24 +83,39 @@ def app(browser):
     shot(page, "EV-A02-staff-created-slots", full=True)
     ctx.close()
 
-    # --- student books, sees notification, then cancels
-    ctx = browser.new_context(viewport={"width": 1200, "height": 850})
+    # --- 2. student books (Create), reschedules (Update), cancels (Delete)
+    ctx = browser.new_context(viewport={"width": 1200, "height": 900})
     page = ctx.new_page()
     register(page, student_email, pw_student, "Demo Student", "student")
     shot(page, "EV-A03-student-sees-available-slots", full=True)
-    page.locator("#slot-list li", has_text="Careers Hub").get_by_role("button", name="Book").click()
+    page.locator("#slot-list li", has_text=locs["ch"]).get_by_role("button", name="Book").click()
     page.wait_for_timeout(1200)
     shot(page, "EV-A04-student-booked-with-notification", full=True)
-    page.locator("#booking-list li").first.get_by_role("button", name="Cancel").click()
+    first = page.locator("#booking-list li").first
+    first.locator("select").select_option(label=first.locator("select option", has_text=locs["ss"]).inner_text())
     page.wait_for_timeout(1200)
-    shot(page, "EV-A05-student-cancelled-booking", full=True)
+    shot(page, "EV-A05-student-rescheduled-booking", full=True)
+    page.locator("#slot-list li", has_text=locs["wb"]).get_by_role("button", name="Book").click()
+    page.wait_for_timeout(1000)
+    page.locator("#booking-list li", has_text=locs["wb"]).get_by_role("button", name="Cancel").click()
+    page.wait_for_timeout(1200)
+    shot(page, "EV-A06-student-cancelled-booking", full=True)
+    ctx.close()
+
+    # --- 3. staff records the outcome (status management)
+    ctx = browser.new_context(viewport={"width": 1200, "height": 900})
+    page = ctx.new_page()
+    sign_in(page, staff_email, pw_staff)
+    page.locator("#booking-list li", has_text=locs["ss"]).get_by_role("button", name="Completed").click()
+    page.wait_for_timeout(1200)
+    shot(page, "EV-A07-staff-marked-appointment-completed", full=True)
     ctx.close()
 
     # --- health endpoints through the gateway
     page = browser.new_page(viewport={"width": 900, "height": 250})
     for svc in ("users", "bookings", "notifications"):
         page.goto(f"{APP}/api/{svc}/health")
-        shot(page, f"EV-A06-health-{svc}")
+        shot(page, f"EV-A08-health-{svc}")
     page.close()
 
 
