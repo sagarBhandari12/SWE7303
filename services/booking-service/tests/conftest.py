@@ -10,11 +10,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import jwt  # noqa: E402
 import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
 from app import notifier  # noqa: E402
 from app.config import JWT_SECRET  # noqa: E402
 from app.db import Base, engine  # noqa: E402
 from app.main import app  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
 
 
 def auth(user_id: int, role: str) -> dict:

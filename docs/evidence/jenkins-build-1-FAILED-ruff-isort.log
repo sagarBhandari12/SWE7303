@@ -1,0 +1,409 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/caches/git-6530f9eb448d96e7552a3c3a29b6cd2b/.git # timeout=10
+Setting origin to /repo
+ > git config remote.origin.url /repo # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/main
+Seen 1 remote branch
+Obtained Jenkinsfile from ed416ccc9a4490c927374d6e7e290908e4426105
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository /repo
+ > git init /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main # timeout=10
+Fetching upstream changes from /repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url /repo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision ed416ccc9a4490c927374d6e7e290908e4426105 (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f ed416ccc9a4490c927374d6e7e290908e4426105 # timeout=10
+Commit message: "Add local lab Jenkins (JCasC) and make the pipeline runnable on it"
+First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-11-26T19:43:06.613Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout & version)
+[Pipeline] checkout
+[2026-11-26T19:43:06.757Z] Selected Git installation does not exist. Using Default
+[2026-11-26T19:43:06.758Z] The recommended git tool is: NONE
+[2026-11-26T19:43:06.758Z] No credentials specified
+[2026-11-26T19:43:06.758Z]  > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/.git # timeout=10
+[2026-11-26T19:43:06.761Z] Fetching changes from the remote Git repository
+[2026-11-26T19:43:06.765Z]  > git config remote.origin.url /repo # timeout=10
+[2026-11-26T19:43:06.769Z] Fetching without tags
+[2026-11-26T19:43:06.769Z] Fetching upstream changes from /repo
+[2026-11-26T19:43:06.769Z]  > git --version # timeout=10
+[2026-11-26T19:43:06.771Z]  > git --version # 'git version 2.47.3'
+[2026-11-26T19:43:06.771Z]  > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-11-26T19:43:06.788Z] Checking out Revision ed416ccc9a4490c927374d6e7e290908e4426105 (main)
+[2026-11-26T19:43:06.788Z]  > git config core.sparsecheckout # timeout=10
+[2026-11-26T19:43:06.791Z]  > git checkout -f ed416ccc9a4490c927374d6e7e290908e4426105 # timeout=10
+[2026-11-26T19:43:06.864Z] Commit message: "Add local lab Jenkins (JCasC) and make the pipeline runnable on it"
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-11-26T19:43:07.213Z] + git rev-parse --short=12 HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Detect changed services)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-11-26T19:43:07.862Z] + scripts/changed_services.sh 
+[Pipeline] echo
+[2026-11-26T19:43:07.926Z] Services selected for this build: [user-service, booking-service, notification-service, frontend]
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Lint, SAST & unit tests)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] parallel
+[Pipeline] { (Branch: user-service)
+[Pipeline] { (Branch: booking-service)
+[Pipeline] { (Branch: notification-service)
+[Pipeline] { (Branch: frontend)
+[Pipeline] sh
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[Pipeline] sh
+[2026-11-26T19:43:09.072Z] + docker run --rm -v /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro nginxinc/nginx-unprivileged:1.29-alpine nginx -t
+[2026-11-26T19:43:09.073Z] /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+[2026-11-26T19:43:09.073Z] /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+[2026-11-26T19:43:09.073Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+[2026-11-26T19:43:09.073Z] 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+[2026-11-26T19:43:09.073Z] /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+[2026-11-26T19:43:09.073Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+[2026-11-26T19:43:09.073Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+[2026-11-26T19:43:09.073Z] /docker-entrypoint.sh: Configuration complete; ready for start up
+[2026-11-26T19:43:09.073Z] nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+[2026-11-26T19:43:09.073Z] nginx: configuration file /etc/nginx/nginx.conf test is successful
+[Pipeline] }
+[2026-11-26T19:43:09.240Z] + docker inspect -f . python:3.12-slim
+[2026-11-26T19:43:09.240Z] 
+[2026-11-26T19:43:09.241Z] error: no such object: python:3.12-slim
+[2026-11-26T19:43:09.252Z] + docker inspect -f . python:3.12-slim
+[2026-11-26T19:43:09.252Z] 
+[2026-11-26T19:43:09.252Z] error: no such object: python:3.12-slim
+[2026-11-26T19:43:09.264Z] + docker inspect -f . python:3.12-slim
+[2026-11-26T19:43:09.264Z] 
+[2026-11-26T19:43:09.264Z] error: no such object: python:3.12-slim
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[Pipeline] sh
+[2026-11-26T19:43:09.739Z] + docker pull python:3.12-slim
+[2026-11-26T19:43:09.749Z] + docker pull python:3.12-slim
+[2026-11-26T19:43:09.762Z] + docker pull python:3.12-slim
+[2026-11-26T19:43:10.655Z] 3.12-slim: Pulling from library/python
+[2026-11-26T19:43:10.665Z] 3.12-slim: Pulling from library/python
+[2026-11-26T19:43:10.676Z] 3.12-slim: Pulling from library/python
+[2026-11-26T19:43:10.927Z] 48fb00926fe4: Already exists
+[2026-11-26T19:43:10.927Z] b37b16754da2: Already exists
+[2026-11-26T19:43:10.927Z] cb82b968e30a: Already exists
+[2026-11-26T19:43:10.927Z] 226fb6b313b1: Already exists
+[2026-11-26T19:43:11.211Z] 48fb00926fe4: Already exists
+[2026-11-26T19:43:11.211Z] b37b16754da2: Already exists
+[2026-11-26T19:43:11.211Z] cb82b968e30a: Already exists
+[2026-11-26T19:43:11.211Z] 226fb6b313b1: Already exists
+[2026-11-26T19:43:11.218Z] 48fb00926fe4: Already exists
+[2026-11-26T19:43:11.218Z] b37b16754da2: Already exists
+[2026-11-26T19:43:11.218Z] cb82b968e30a: Already exists
+[2026-11-26T19:43:11.218Z] 226fb6b313b1: Already exists
+[2026-11-26T19:43:11.464Z] Digest: sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+[2026-11-26T19:43:11.465Z] Status: Image is up to date for python:3.12-slim
+[2026-11-26T19:43:11.465Z] docker.io/library/python:3.12-slim
+[2026-11-26T19:43:11.470Z] Digest: sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+[2026-11-26T19:43:11.470Z] Status: Image is up to date for python:3.12-slim
+[2026-11-26T19:43:11.470Z] docker.io/library/python:3.12-slim
+[2026-11-26T19:43:11.479Z] Digest: sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+[2026-11-26T19:43:11.479Z] Status: Downloaded newer image for python:3.12-slim
+[2026-11-26T19:43:11.479Z] docker.io/library/python:3.12-slim
+[Pipeline] }
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] withDockerContainer
+[2026-11-26T19:43:12.082Z] Jenkins seems to be running inside container c4601174a0816e15319a710c6d0134174fc76966ce8d9a20f6c9d52585b5abe1
+[2026-11-26T19:43:12.104Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main --volumes-from c4601174a0816e15319a710c6d0134174fc76966ce8d9a20f6c9d52585b5abe1 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-11-26T19:43:12.233Z] $ docker top 4900371a03e2f0c93cec490160eab37877e6893d0309834192669bf4d1303b53 -eo pid,comm
+[Pipeline] {
+[Pipeline] withDockerContainer
+[2026-11-26T19:43:12.296Z] Jenkins seems to be running inside container c4601174a0816e15319a710c6d0134174fc76966ce8d9a20f6c9d52585b5abe1
+[2026-11-26T19:43:12.338Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main --volumes-from c4601174a0816e15319a710c6d0134174fc76966ce8d9a20f6c9d52585b5abe1 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-11-26T19:43:12.539Z] $ docker top 0d3de01a8b46a8c7c0806abe5dab523d46ba91fb512b3130a8bf59064b1dce9d -eo pid,comm
+[Pipeline] {
+[Pipeline] withDockerContainer
+[2026-11-26T19:43:12.597Z] Jenkins seems to be running inside container c4601174a0816e15319a710c6d0134174fc76966ce8d9a20f6c9d52585b5abe1
+[2026-11-26T19:43:12.619Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main --volumes-from c4601174a0816e15319a710c6d0134174fc76966ce8d9a20f6c9d52585b5abe1 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-11-26T19:43:12.754Z] $ docker top e02776bf064b05da8e10e4a477b1649910245c8098b89e588eb0bd1e47719a10 -eo pid,comm
+[Pipeline] {
+[Pipeline] dir
+[2026-11-26T19:43:12.852Z] Running in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/services/user-service
+[Pipeline] {
+[Pipeline] dir
+[2026-11-26T19:43:12.859Z] Running in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/services/booking-service
+[Pipeline] {
+[Pipeline] dir
+[2026-11-26T19:43:12.867Z] Running in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/services/notification-service
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[Pipeline] sh
+[2026-11-26T19:43:13.193Z] + pip install --quiet --no-cache-dir --root-user-action=ignore -r requirements-dev.txt pip-audit
+[2026-11-26T19:43:13.201Z] + pip install --quiet --no-cache-dir --root-user-action=ignore -r requirements-dev.txt pip-audit
+[2026-11-26T19:43:13.217Z] + pip install --quiet --no-cache-dir --root-user-action=ignore -r requirements-dev.txt pip-audit
+[2026-11-26T19:43:31.182Z] 
+[2026-11-26T19:43:31.182Z] 
+[2026-11-26T19:43:31.184Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-11-26T19:43:31.184Z] [notice] To update, run: pip install --upgrade pip
+[2026-11-26T19:43:31.184Z] + ruff check --config ../../ruff.toml .
+[2026-11-26T19:43:31.184Z] I001 [*] Import block is un-sorted or un-formatted
+[2026-11-26T19:43:31.184Z]   --> tests/conftest.py:10:1
+[2026-11-26T19:43:31.184Z]    |
+[2026-11-26T19:43:31.184Z]  8 |   sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+[2026-11-26T19:43:31.184Z]  9 |
+[2026-11-26T19:43:31.184Z] 10 | / import pytest  # noqa: E402
+[2026-11-26T19:43:31.184Z] 11 | | from app.db import Base, engine  # noqa: E402
+[2026-11-26T19:43:31.184Z] 12 | | from app.main import app  # noqa: E402
+[2026-11-26T19:43:31.184Z] 13 | | from fastapi.testclient import TestClient  # noqa: E402
+[2026-11-26T19:43:31.184Z]    | |_________________________________________^
+[2026-11-26T19:43:31.184Z] help: Organize imports
+[2026-11-26T19:43:31.184Z]    |
+[2026-11-26T19:43:31.184Z] 10 | import pytest  # noqa: E402
+[2026-11-26T19:43:31.184Z] 11 + from fastapi.testclient import TestClient  # noqa: E402
+[2026-11-26T19:43:31.184Z] 12 +
+[2026-11-26T19:43:31.184Z] 13 | from app.db import Base, engine  # noqa: E402
+[2026-11-26T19:43:31.184Z] 14 | from app.main import app  # noqa: E402
+[2026-11-26T19:43:31.184Z]    - from fastapi.testclient import TestClient  # noqa: E402
+[2026-11-26T19:43:31.184Z] 15 |
+[2026-11-26T19:43:31.184Z]    |
+[2026-11-26T19:43:31.184Z] 
+[2026-11-26T19:43:31.184Z] Found 1 error.
+[2026-11-26T19:43:31.184Z] [*] 1 fixable with `--fix`.
+[2026-11-26T19:43:31.183Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-11-26T19:43:31.185Z] [notice] To update, run: pip install --upgrade pip
+[2026-11-26T19:43:31.185Z] + ruff check --config ../../ruff.toml .
+[2026-11-26T19:43:31.185Z] I001 [*] Import block is un-sorted or un-formatted
+[2026-11-26T19:43:31.185Z]   --> tests/conftest.py:11:1
+[2026-11-26T19:43:31.185Z]    |
+[2026-11-26T19:43:31.185Z]  9 |   sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+[2026-11-26T19:43:31.185Z] 10 |
+[2026-11-26T19:43:31.185Z] 11 | / import jwt  # noqa: E402
+[2026-11-26T19:43:31.185Z] 12 | | import pytest  # noqa: E402
+[2026-11-26T19:43:31.185Z] 13 | | from app import notifier  # noqa: E402
+[2026-11-26T19:43:31.185Z] 14 | | from app.config import JWT_SECRET  # noqa: E402
+[2026-11-26T19:43:31.185Z] 15 | | from app.db import Base, engine  # noqa: E402
+[2026-11-26T19:43:31.185Z] 16 | | from app.main import app  # noqa: E402
+[2026-11-26T19:43:31.185Z] 17 | | from fastapi.testclient import TestClient  # noqa: E402
+[2026-11-26T19:43:31.185Z]    | |_________________________________________^
+[2026-11-26T19:43:31.185Z] help: Organize imports
+[2026-11-26T19:43:31.185Z]    |
+[2026-11-26T19:43:31.185Z] 12 | import pytest  # noqa: E402
+[2026-11-26T19:43:31.185Z] 13 + from fastapi.testclient import TestClient  # noqa: E402
+[2026-11-26T19:43:31.185Z] 14 +
+[2026-11-26T19:43:31.185Z] 15 | from app import notifier  # noqa: E402
+[2026-11-26T19:43:31.185Z] 16 | from app.config import JWT_SECRET  # noqa: E402
+[2026-11-26T19:43:31.185Z] 17 | from app.db import Base, engine  # noqa: E402
+[2026-11-26T19:43:31.185Z] 18 | from app.main import app  # noqa: E402
+[2026-11-26T19:43:31.185Z]    - from fastapi.testclient import TestClient  # noqa: E402
+[2026-11-26T19:43:31.185Z] 19 |
+[2026-11-26T19:43:31.185Z]    |
+[2026-11-26T19:43:31.185Z] 
+[2026-11-26T19:43:31.185Z] Found 1 error.
+[2026-11-26T19:43:31.185Z] [*] 1 fixable with `--fix`.
+[2026-11-26T19:43:31.201Z] 
+[2026-11-26T19:43:31.201Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-11-26T19:43:31.201Z] [notice] To update, run: pip install --upgrade pip
+[2026-11-26T19:43:31.201Z] + ruff check --config ../../ruff.toml .
+[2026-11-26T19:43:31.201Z] I001 [*] Import block is un-sorted or un-formatted
+[2026-11-26T19:43:31.201Z]   --> tests/conftest.py:10:1
+[2026-11-26T19:43:31.201Z]    |
+[2026-11-26T19:43:31.201Z]  8 |   sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+[2026-11-26T19:43:31.201Z]  9 |
+[2026-11-26T19:43:31.201Z] 10 | / import jwt  # noqa: E402
+[2026-11-26T19:43:31.201Z] 11 | | import pytest  # noqa: E402
+[2026-11-26T19:43:31.201Z] 12 | | from app.config import JWT_SECRET  # noqa: E402
+[2026-11-26T19:43:31.201Z] 13 | | from app.db import Base, engine  # noqa: E402
+[2026-11-26T19:43:31.201Z] 14 | | from app.main import app  # noqa: E402
+[2026-11-26T19:43:31.201Z] 15 | | from fastapi.testclient import TestClient  # noqa: E402
+[2026-11-26T19:43:31.201Z]    | |_________________________________________^
+[2026-11-26T19:43:31.201Z] 16 |
+[2026-11-26T19:43:31.201Z] 17 |   INTERNAL = {"X-Internal-Key": "test-internal-key"}
+[2026-11-26T19:43:31.201Z]    |
+[2026-11-26T19:43:31.201Z] help: Organize imports
+[2026-11-26T19:43:31.201Z]    |
+[2026-11-26T19:43:31.201Z] 11 | import pytest  # noqa: E402
+[2026-11-26T19:43:31.201Z] 12 + from fastapi.testclient import TestClient  # noqa: E402
+[2026-11-26T19:43:31.201Z] 13 +
+[2026-11-26T19:43:31.201Z] 14 | from app.config import JWT_SECRET  # noqa: E402
+[2026-11-26T19:43:31.201Z] 15 | from app.db import Base, engine  # noqa: E402
+[2026-11-26T19:43:31.201Z] 16 | from app.main import app  # noqa: E402
+[2026-11-26T19:43:31.201Z]    - from fastapi.testclient import TestClient  # noqa: E402
+[2026-11-26T19:43:31.201Z] 17 |
+[2026-11-26T19:43:31.201Z]    |
+[2026-11-26T19:43:31.201Z] 
+[2026-11-26T19:43:31.201Z] Found 1 error.
+[2026-11-26T19:43:31.201Z] [*] 1 fixable with `--fix`.
+[Pipeline] }
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] // dir
+[Pipeline] // dir
+[Pipeline] }
+[2026-11-26T19:43:31.648Z] $ docker stop --time=1 4900371a03e2f0c93cec490160eab37877e6893d0309834192669bf4d1303b53
+[2026-11-26T19:43:33.076Z] $ docker rm -f --volumes 4900371a03e2f0c93cec490160eab37877e6893d0309834192669bf4d1303b53
+[Pipeline] }
+[2026-11-26T19:43:33.178Z] $ docker stop --time=1 0d3de01a8b46a8c7c0806abe5dab523d46ba91fb512b3130a8bf59064b1dce9d
+[2026-11-26T19:43:34.345Z] $ docker rm -f --volumes 0d3de01a8b46a8c7c0806abe5dab523d46ba91fb512b3130a8bf59064b1dce9d
+[Pipeline] }
+[2026-11-26T19:43:34.439Z] $ docker stop --time=1 e02776bf064b05da8e10e4a477b1649910245c8098b89e588eb0bd1e47719a10
+[2026-11-26T19:43:35.589Z] $ docker rm -f --volumes e02776bf064b05da8e10e4a477b1649910245c8098b89e588eb0bd1e47719a10
+[Pipeline] // withDockerContainer
+[Pipeline] // withDockerContainer
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[2026-11-26T19:43:35.910Z] Failed in branch user-service
+[Pipeline] }
+[2026-11-26T19:43:35.914Z] Failed in branch booking-service
+[Pipeline] }
+[2026-11-26T19:43:35.918Z] Failed in branch notification-service
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // script
+Post stage
+[Pipeline] junit
+[2026-11-26T19:43:36.372Z] Recording test results
+[2026-11-26T19:43:36.385Z] No test report files were found. Configuration error?
+[2026-11-26T19:43:36.449Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build images)
+Stage "Build images" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image vulnerability scan)
+Stage "Image vulnerability scan" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Integration tests)
+Stage "Integration tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to Amazon ECR)
+Stage "Push to Amazon ECR" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approve production deployment)
+Stage "Approve production deployment" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to ECS (rolling))
+Stage "Deploy to ECS (rolling)" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Post-deployment smoke tests)
+Stage "Post-deployment smoke tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-11-26T19:43:38.033Z] + docker compose down -v --remove-orphans
+[Pipeline] cleanWs
+[2026-11-26T19:43:38.102Z] [WS-CLEANUP] Deleting project workspace...
+[2026-11-26T19:43:38.104Z] [WS-CLEANUP] Deferred wipeout is used...
+[2026-11-26T19:43:38.120Z] [WS-CLEANUP] done
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-11-26T19:43:38.354Z] Build failed - see stage logs.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

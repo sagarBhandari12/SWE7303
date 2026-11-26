@@ -9,3 +9,9 @@ ignore = ["B008"]                         # FastAPI's Depends() in defaults is i
 [lint.per-file-ignores]
 "**/tests/*" = ["S101", "S105", "S106"]   # assert and test credentials are expected in tests
 "**/config.py" = ["S105"]                 # local-dev defaults; real secrets come from Secrets Manager
+
+[lint.isort]
+# Ruff infers first-party packages from the working directory. Jenkins runs it
+# inside each service folder, locally it ran from the repo root, so the same
+# imports were sorted differently (Jenkins build #1 failed). Make it explicit.
+known-first-party = ["app", "conftest"]
