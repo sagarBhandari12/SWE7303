@@ -43,3 +43,12 @@ def test_n07_listing_requires_valid_token(client):
     assert client.get("/api/notifications").status_code == 401
     bad = {"Authorization": "Bearer not.a.jwt"}
     assert client.get("/api/notifications", headers=bad).status_code == 401
+
+
+def test_n08_unread_only_filter(client):
+    first = client.post("/api/notifications", headers=INTERNAL, json={"user_id": 1, "message": "Old"}).json()
+    client.post("/api/notifications", headers=INTERNAL, json={"user_id": 1, "message": "New"})
+    client.patch(f"/api/notifications/{first['id']}/read", headers=auth(1))
+    unread = client.get("/api/notifications?unread_only=true", headers=auth(1)).json()
+    assert [n["message"] for n in unread] == ["New"]
+    assert len(client.get("/api/notifications", headers=auth(1)).json()) == 2

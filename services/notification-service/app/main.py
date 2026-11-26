@@ -68,9 +68,13 @@ def create_notification(body: schemas.NotificationCreate, db: Session = Depends(
 
 
 @app.get("/api/notifications", response_model=list[schemas.NotificationOut])
-def my_notifications(claims: dict = Depends(current_claims), db: Session = Depends(get_db)):
+def my_notifications(unread_only: bool = False, claims: dict = Depends(current_claims),
+                     db: Session = Depends(get_db)):
+    """The caller's notifications, newest first; ?unread_only=true hides read ones."""
     query = (select(models.Notification).where(models.Notification.user_id == int(claims["sub"]))
              .order_by(models.Notification.id.desc()))
+    if unread_only:
+        query = query.where(models.Notification.is_read.is_(False))
     return db.scalars(query).all()
 
 
