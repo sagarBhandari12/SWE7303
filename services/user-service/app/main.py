@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from . import models, schemas
 from .config import SERVICE_NAME, VERSION
-from .db import Base, engine, get_db
+from .db import get_db, init_schema
 from .logging_config import configure_logging
 from .security import create_token, current_claims, hash_password, verify_password
 
@@ -26,7 +26,7 @@ async def lifespan(_app: FastAPI):
     # Schema creation on start-up keeps the prototype simple. A production
     # system would run versioned Alembic migrations as a separate pipeline step
     # (see report section 6.5 on expand/contract migrations).
-    Base.metadata.create_all(bind=engine)
+    init_schema()
     logger.info("service started")
     yield
 

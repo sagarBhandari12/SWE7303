@@ -88,3 +88,44 @@ def test_b13_staff_lists_bookings_on_their_slots(client, sent):
     slot = make_slot(client)
     client.post("/api/bookings", headers=STUDENT_A, json={"slot_id": slot["id"]})
     assert len(client.get("/api/bookings", headers=STAFF).json()) == 1
+
+
+def test_b14_staff_marks_booking_completed(client, sent):
+    slot = make_slot(client)
+    booking = client.post("/api/bookings", headers=STUDENT_A, json={"slot_id": slot["id"]}).json()
+    r = client.patch(f"/api/bookings/{booking['id']}/status", headers=STAFF,
+                     json={"status": "completed"})
+    assert r.status_code == 200 and r.json()["status"] == "completed"
+    assert sent[-1] == (1, f"Booking {booking['id']} marked completed")
+
+
+def test_b15_status_rules_enforced(client, sent):
+    slot = make_slot(client)
+    booking = client.post("/api/bookings", headers=STUDENT_A, json={"slot_id": slot["id"]}).json()
+    url = f"/api/bookings/{booking['id']}/status"
+    assert client.patch(url, headers=STUDENT_A, json={"status": "completed"}).status_code == 403
+    assert client.patch(url, headers=STAFF, json={"status": "archived"}).status_code == 422
+    assert client.patch(url, headers=STAFF, json={"status": "no_show"}).status_code == 200
+    # Terminal states cannot change again, be rescheduled or be cancelled.
+    assert client.patch(url, headers=STAFF, json={"status": "completed"}).status_code == 409
+    r = client.put(f"/api/bookings/{booking['id']}", headers=STUDENT_A, json={"notes": "x"})
+    assert r.status_code == 409
+    assert client.delete(f"/api/bookings/{booking['id']}", headers=STUDENT_A).status_code == 409
+
+
+def test_b16_staff_from_another_slot_cannot_change_status(client, sent):
+    from conftest import auth
+    slot = make_slot(client)
+    booking = client.post("/api/bookings", headers=STUDENT_A, json={"slot_id": slot["id"]}).json()
+    other_staff = auth(200, "staff")
+    r = client.patch(f"/api/bookings/{booking['id']}/status", headers=other_staff,
+                     json={"status": "completed"})
+    assert r.status_code == 404
+
+
+def test_b17_slot_owner_can_read_booking_details(client, sent):
+    slot = make_slot(client)
+    booking = client.post("/api/bookings", headers=STUDENT_A,
+                          json={"slot_id": slot["id"], "notes": "CV review"}).json()
+    r = client.get(f"/api/bookings/{booking['id']}", headers=STAFF)
+    assert r.status_code == 200 and r.json()["notes"] == "CV review"

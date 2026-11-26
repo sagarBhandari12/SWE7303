@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -33,6 +34,12 @@ class BookingCreate(BaseModel):
 class BookingUpdate(BaseModel):
     slot_id: int | None = Field(default=None, gt=0)   # reschedule
     notes: str | None = Field(default=None, max_length=500)
+
+
+class BookingStatusUpdate(BaseModel):
+    # Appointment lifecycle: confirmed -> completed | no_show (by staff),
+    # confirmed -> cancelled (by the student, via DELETE).
+    status: Literal["completed", "no_show"]
 
 
 class BookingOut(BaseModel):

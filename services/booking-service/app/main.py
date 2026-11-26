@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from . import models, notifier, schemas
 from .config import SERVICE_NAME, VERSION
-from .db import Base, engine, get_db
+from .db import get_db, init_schema
 from .logging_config import configure_logging
 from .security import current_claims, require_role
 
@@ -18,7 +18,7 @@ logger = configure_logging()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    init_schema()
     logger.info("service started")
     yield
 
@@ -112,6 +112,20 @@ def _get_owned_booking(db: Session, booking_id: int, claims: dict) -> models.Boo
     return booking
 
 
+def _get_visible_booking(db: Session, booking_id: int, claims: dict) -> models.Booking:
+    """Read access: the student who made the booking, or the staff member who owns the slot."""
+    booking = db.get(models.Booking, booking_id)
+    if booking is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Booking not found")
+    uid = int(claims["sub"])
+    if booking.student_id == uid:
+        return booking
+    slot = db.get(models.Slot, booking.slot_id)
+    if claims.get("role") == "staff" and slot is not None and slot.staff_id == uid:
+        return booking
+    raise HTTPException(status.HTTP_403_FORBIDDEN, "Not your booking")
+
+
 @app.post("/api/bookings", response_model=schemas.BookingOut, status_code=201)
 def create_booking(body: schemas.BookingCreate, request: Request,
                    claims: dict = Depends(require_role("student")), db: Session = Depends(get_db)):
@@ -141,15 +155,15 @@ def list_bookings(claims: dict = Depends(current_claims), db: Session = Depends(
 @app.get("/api/bookings/{booking_id}", response_model=schemas.BookingOut)
 def get_booking(booking_id: int, claims: dict = Depends(current_claims),
                 db: Session = Depends(get_db)):
-    return _get_owned_booking(db, booking_id, claims)
+    return _get_visible_booking(db, booking_id, claims)
 
 
 @app.put("/api/bookings/{booking_id}", response_model=schemas.BookingOut)
 def update_booking(booking_id: int, body: schemas.BookingUpdate, request: Request,
                    claims: dict = Depends(current_claims), db: Session = Depends(get_db)):
     booking = _get_owned_booking(db, booking_id, claims)
-    if booking.status == "cancelled":
-        raise HTTPException(status.HTTP_409_CONFLICT, "Booking is cancelled")
+    if booking.status != "confirmed":
+        raise HTTPException(status.HTTP_409_CONFLICT, f"Booking is {booking.status} and cannot be changed")
     if body.slot_id is not None and body.slot_id != booking.slot_id:
         old_slot = booking.slot_id
         _claim_slot(db, body.slot_id)       # take the new slot first ...
@@ -169,6 +183,8 @@ def cancel_booking(booking_id: int, request: Request, claims: dict = Depends(cur
                    db: Session = Depends(get_db)):
     """Soft cancellation: the record is kept for audit; the slot is released."""
     booking = _get_owned_booking(db, booking_id, claims)
+    if booking.status in ("completed", "no_show"):
+        raise HTTPException(status.HTTP_409_CONFLICT, f"Booking is {booking.status} and cannot be cancelled")
     if booking.status != "cancelled":
         booking.status = "cancelled"
         _release_slot(db, booking.slot_id)
@@ -176,4 +192,22 @@ def cancel_booking(booking_id: int, request: Request, claims: dict = Depends(cur
         db.refresh(booking)
         notifier.send_notification(booking.student_id, f"Booking {booking.id} cancelled",
                                    request.state.request_id)
+    return booking
+
+
+@app.patch("/api/bookings/{booking_id}/status", response_model=schemas.BookingOut)
+def set_booking_status(booking_id: int, body: schemas.BookingStatusUpdate, request: Request,
+                       claims: dict = Depends(require_role("staff")), db: Session = Depends(get_db)):
+    """Staff record the outcome of an appointment on one of their own slots."""
+    booking = db.get(models.Booking, booking_id)
+    slot = db.get(models.Slot, booking.slot_id) if booking else None
+    if booking is None or slot is None or slot.staff_id != int(claims["sub"]):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Booking not found")
+    if booking.status != "confirmed":
+        raise HTTPException(status.HTTP_409_CONFLICT, f"Booking is already {booking.status}")
+    booking.status = body.status
+    db.commit()
+    db.refresh(booking)
+    notifier.send_notification(booking.student_id, f"Booking {booking.id} marked {booking.status}",
+                               request.state.request_id)
     return booking

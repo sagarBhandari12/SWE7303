@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from . import models, schemas
 from .config import INTERNAL_API_KEY, SERVICE_NAME, VERSION
-from .db import Base, engine, get_db
+from .db import get_db, init_schema
 from .logging_config import configure_logging
 from .security import current_claims
 
@@ -19,7 +19,7 @@ logger = configure_logging()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    init_schema()
     logger.info("service started")
     yield
 
