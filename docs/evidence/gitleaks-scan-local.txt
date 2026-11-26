@@ -1,2 +1,8 @@
-7:40PM INF scan completed in 63.6ms
-7:40PM INF no leaks found
+# gitleaks - 2026-11-26 20:04 GMT
+## working tree
+8:04PM INF scan completed in 145ms
+8:04PM INF no leaks found
+## full git history (2 reviewed test-JWT findings listed in .gitleaksignore)
+8:04PM INF 11 commits scanned.
+8:04PM INF scan completed in 251ms
+8:04PM INF no leaks found

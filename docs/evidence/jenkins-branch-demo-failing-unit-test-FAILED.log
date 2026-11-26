@@ -191,7 +191,7 @@ First time build. Skipping changelog.
 [2026-11-26T19:57:46.468Z] >       assert client.post("/api/bookings", headers=STUDENT_B, json={"slot_id": slot["id"]}).status_code == 409
 [2026-11-26T19:57:46.468Z] E       AssertionError: assert 201 == 409
 [2026-11-26T19:57:46.468Z] E        +  where 201 = <Response [201 Created]>.status_code
-[2026-11-26T19:57:46.468Z] E        +    where <Response [201 Created]> = post('/api/bookings', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTU3MjMwNjUsImV4cCI6MTc5NTcyMzM2NX0.zcpmvth7PozKg7Z60eq5jdLn9PEfdIPUGi11odKLkp4'}, json={'slot_id': 1})
+[2026-11-26T19:57:46.468Z] E        +    where <Response [201 Created]> = post('/api/bookings', headers={'Authorization': 'Bearer <test-JWT-redacted>'}, json={'slot_id': 1})
 [2026-11-26T19:57:46.468Z] E        +      where post = <starlette.testclient.TestClient object at 0xffffa9bdd730>.post
 [2026-11-26T19:57:46.468Z] 
 [2026-11-26T19:57:46.468Z] tests/test_bookings.py:45: AssertionError
@@ -235,7 +235,7 @@ First time build. Skipping changelog.
 [2026-11-26T19:57:46.468Z] =========================== short test summary info ============================
 [2026-11-26T19:57:46.468Z] FAILED tests/test_bookings.py::test_b06_double_booking_rejected - AssertionError: assert 201 == 409
 [2026-11-26T19:57:46.468Z]  +  where 201 = <Response [201 Created]>.status_code
-[2026-11-26T19:57:46.468Z]  +    where <Response [201 Created]> = post('/api/bookings', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTU3MjMwNjUsImV4cCI6MTc5NTcyMzM2NX0.zcpmvth7PozKg7Z60eq5jdLn9PEfdIPUGi11odKLkp4'}, json={'slot_id': 1})
+[2026-11-26T19:57:46.468Z]  +    where <Response [201 Created]> = post('/api/bookings', headers={'Authorization': 'Bearer <test-JWT-redacted>'}, json={'slot_id': 1})
 [2026-11-26T19:57:46.468Z]  +      where post = <starlette.testclient.TestClient object at 0xffffa9bdd730>.post
 [2026-11-26T19:57:46.468Z] =================== 1 failed, 16 passed, 1 warning in 1.00s ====================
 [Pipeline] }

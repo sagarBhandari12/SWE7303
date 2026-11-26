@@ -1,0 +1,4 @@
+# Reviewed 2026-11-26: expired 5-minute test JWTs (fake users, signed with the public local-dev key)
+# printed by pytest in a captured Jenkins failure log; the file was redacted in a later commit.
+8d8137fa4c02ff53ebdadd67f52a1d3855126579:docs/evidence/jenkins-branch-demo-failing-unit-test-FAILED.log:jwt:194
+8d8137fa4c02ff53ebdadd67f52a1d3855126579:docs/evidence/jenkins-branch-demo-failing-unit-test-FAILED.log:jwt:238
