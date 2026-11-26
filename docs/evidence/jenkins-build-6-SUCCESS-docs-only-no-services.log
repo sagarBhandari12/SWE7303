@@ -1,0 +1,161 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/caches/git-6530f9eb448d96e7552a3c3a29b6cd2b/.git # timeout=10
+Setting origin to /repo
+ > git config remote.origin.url /repo # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/demo/failing-unit-test
+Seen branch in repository origin/main
+Seen 2 remote branches
+Obtained Jenkinsfile from a7289dbd1aa6bbf80f84577a90190028053f60f9
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository /repo
+ > git init /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main # timeout=10
+Fetching upstream changes from /repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url /repo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision a7289dbd1aa6bbf80f84577a90190028053f60f9 (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f a7289dbd1aa6bbf80f84577a90190028053f60f9 # timeout=10
+Commit message: "Evidence: include Bandit metrics"
+ > git rev-list --no-walk 7fc043c40b905a733dc20db86b5aa2d2598b1457 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-11-26T19:59:19.857Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout & version)
+[Pipeline] checkout
+[2026-11-26T19:59:19.980Z] Selected Git installation does not exist. Using Default
+[2026-11-26T19:59:19.980Z] The recommended git tool is: NONE
+[2026-11-26T19:59:19.980Z] No credentials specified
+[2026-11-26T19:59:19.980Z]  > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/workspace/campus-appointments_main/.git # timeout=10
+[2026-11-26T19:59:19.983Z] Fetching changes from the remote Git repository
+[2026-11-26T19:59:19.986Z]  > git config remote.origin.url /repo # timeout=10
+[2026-11-26T19:59:19.991Z] Fetching without tags
+[2026-11-26T19:59:19.991Z] Fetching upstream changes from /repo
+[2026-11-26T19:59:19.991Z]  > git --version # timeout=10
+[2026-11-26T19:59:19.993Z]  > git --version # 'git version 2.47.3'
+[2026-11-26T19:59:19.993Z]  > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-11-26T19:59:20.015Z] Checking out Revision a7289dbd1aa6bbf80f84577a90190028053f60f9 (main)
+[2026-11-26T19:59:20.016Z]  > git config core.sparsecheckout # timeout=10
+[2026-11-26T19:59:20.019Z]  > git checkout -f a7289dbd1aa6bbf80f84577a90190028053f60f9 # timeout=10
+[2026-11-26T19:59:20.130Z] Commit message: "Evidence: include Bandit metrics"
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-11-26T19:59:20.465Z] + git rev-parse --short=12 HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Detect changed services)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-11-26T19:59:21.286Z] + scripts/changed_services.sh 7fc043c40b905a733dc20db86b5aa2d2598b1457
+[Pipeline] echo
+[2026-11-26T19:59:21.347Z] Services selected for this build: none
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Lint, SAST & unit tests)
+Stage "Lint, SAST & unit tests" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build images)
+Stage "Build images" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image vulnerability scan)
+Stage "Image vulnerability scan" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Integration tests)
+Stage "Integration tests" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to Amazon ECR)
+Stage "Push to Amazon ECR" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approve production deployment)
+Stage "Approve production deployment" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to ECS (rolling))
+Stage "Deploy to ECS (rolling)" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Post-deployment smoke tests)
+Stage "Post-deployment smoke tests" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-11-26T19:59:23.345Z] + docker compose down -v --remove-orphans
+[Pipeline] cleanWs
+[2026-11-26T19:59:23.402Z] [WS-CLEANUP] Deleting project workspace...
+[2026-11-26T19:59:23.403Z] [WS-CLEANUP] Deferred wipeout is used...
+[2026-11-26T19:59:23.406Z] [WS-CLEANUP] done
+[Pipeline] echo
+[2026-11-26T19:59:23.512Z] Build a7289dbd1aa6 passed for: []. Deploy stages ran: false
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
