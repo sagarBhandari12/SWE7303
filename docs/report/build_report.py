@@ -9,7 +9,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from content_end import CONCLUSION, EVIDENCE, REFERENCES, REFLECTION, VERIFICATION
+from content_end import CONCLUSION, EVIDENCE, GENUINE, REFERENCES, REFLECTION, S, VERIFICATION
 from content_main import MAIN
 from docx_builder import ReportBuilder
 
@@ -46,15 +46,18 @@ def render(b: ReportBuilder, blocks, counter):
         elif kind == "code":
             b.code(blk[1], blk[2])
         elif kind == "evidence":
-            b.table("Deployment evidence register (Figures 6-19)",
-                    ["Fig.", "Screenshot", "What it must show", "Where to obtain it", "Requirement shown", "Section"],
-                    [[str(i + 6), *e] for i, e in enumerate(EVIDENCE)],
-                    [1.0, 2.6, 4.6, 3.8, 3.0, 1.6], 8)
-            for i, e in enumerate(EVIDENCE):
+            rows = [[str(i + 6), f, req, "Captured 26/11/2026 (genuine)"] for i, (f, _, req) in enumerate(GENUINE)]
+            rows += [[str(i + 6 + len(GENUINE)), e[0] + " - " + e[1], e[3], "PENDING: " + e[2]]
+                     for i, e in enumerate(EVIDENCE)]
+            b.table("Deployment evidence register (Figures 6-20)",
+                    ["Fig.", "Evidence", "Requirement shown", "Status / source"], rows,
+                    [1.0, 7.4, 4.4, 4.0], 8)
+            for f, cap, _ in GENUINE:
+                b.figure(S + f, cap, 15.5)
+            for e in EVIDENCE:
                 b.figure_placeholder(
                     f"{e[0]} [placeholder - authentic screenshot required]",
-                    f"[INSERT AUTHENTIC SCREENSHOT HERE: {e[0].upper()}] - must show: {e[1]}. "
-                    f"Capture from: {e[2]}.")
+                    f"[INSERT AUTHENTIC SCREENSHOT HERE: {e[0].upper()}] - must show: {e[1]}. Capture from: {e[2]}.")
 
 
 def src(rel):
@@ -145,6 +148,7 @@ def build():
     b.heading("Appendix D: Jenkins pipeline and scripts", 2)
     b.code(src("Jenkinsfile"), "D.1 Jenkinsfile")
     b.code(src("jenkins/Jenkinsfile.rollback"), "D.2 jenkins/Jenkinsfile.rollback")
+    b.code(src("jenkins/local/casc.yaml"), "D.2a jenkins/local/casc.yaml (lab Jenkins configuration as code)")
     b.code(src("scripts/changed_services.sh"), "D.3 scripts/changed_services.sh")
     b.code(src("scripts/deploy_service.sh"), "D.4 scripts/deploy_service.sh")
     b.code(src("scripts/rollback_service.sh"), "D.5 scripts/rollback_service.sh")
@@ -159,6 +163,7 @@ def build():
     b.heading("Appendix F: Automated testing scripts", 2)
     b.code(src("services/booking-service/tests/test_bookings.py"), "F.1 services/booking-service/tests/test_bookings.py")
     b.code(src("tests/integration/test_end_to_end.py"), "F.2 tests/integration/test_end_to_end.py")
+    b.code(src("tests/scripts/test_deploy_scripts.py"), "F.3 tests/scripts/test_deploy_scripts.py (stub AWS CLI)")
 
     b.heading("Appendix G: Diagram sources (Mermaid)", 2)
     b.para("Rendered with mermaid-cli 11.4.2; sources in docs/diagrams/ can be edited and re-rendered.",
@@ -166,25 +171,17 @@ def build():
     for f in sorted((ROOT / "docs/diagrams").glob("*.mmd")):
         b.code(f.read_text(), f"G. docs/diagrams/{f.name}")
 
-    b.heading("Appendix H: Deployment evidence checklist and capture instructions", 2)
+    b.heading("Appendix H: Evidence register and remaining capture instructions", 2)
+    b.para("The full register (21 screenshots and raw logs, with capture times) is "
+           "docs/evidence/EVIDENCE_REGISTER.md; screenshots are re-captured with "
+           "scripts/capture_evidence.py. Remaining evidence needs the student:", single=True)
     steps = [
-        "Push the repository to GitHub and enable branch protection on main (Figure 6).",
-        "Install Jenkins on an EC2 instance with an instance role; install the Pipeline, Git, Docker Pipeline, "
-        "JUnit, Timestamper and Workspace Cleanup plugins; install Docker, AWS CLI v2, jq and Trivy on the agent "
-        "labelled 'docker'. Set ECR_REGISTRY and ALB_URL as global environment variables (Figures 7-10).",
-        "From infra/terraform: copy terraform.tfvars.example to terraform.tfvars, run terraform init, plan "
-        "and apply with -target=aws_ecr_repository.svc first, push one image per service, then apply fully. "
-        "Run scripts/bootstrap_databases.sh once.",
-        "Run the main-branch pipeline and approve deployment; capture ECR, ECS, ALB and the running "
-        "application (Figures 13-16).",
-        "Generate traffic through the UI; capture the CloudWatch dashboard and a Logs Insights query such "
-        "as: fields @timestamp, service, path, status, request_id | sort @timestamp desc (Figures 17-18).",
-        "Rollback test: change the booking-service health endpoint to return 503 on a branch, merge, deploy "
-        "and capture the ECS 'rolled back' service event and the failed Jenkins build (Figure 19). Revert "
-        "the change afterwards.",
-        "Update Table 11 with actual results, replace every placeholder and refresh all fields in Word.",
-        "Destroy or scale down AWS resources after the demonstration to avoid charges (terraform destroy; "
-        "RDS deletion protection must first be disabled).",
+        "Approve publication, push to a private GitHub repository and capture the repository and commit history (Figure 13).",
+        "Read docs/AWS_COST_ESTIMATE.md, create a budget alert, sign in to the AWS CLI in your own terminal and follow docs/RUNBOOK.md section 3.",
+        "Set DEPLOY_ENABLED=true, ECR_REGISTRY and ALB_URL in Jenkins; run main and approve the deployment; capture ECR, ECS, ALB and the application (Figures 14-17).",
+        "Generate traffic; capture the CloudWatch dashboard and a Logs Insights query filtered by request_id (Figures 18-19).",
+        "Rollback test: on a branch make /health return 503 in booking-service, merge, deploy and capture the ECS rollback event and the failed Jenkins build (Figure 20); revert.",
+        "Update Table 11 and docs/TEST_REPORT.md with the real results, then run terraform destroy.",
     ]
     b.bullets(steps, numbered=True)
 
@@ -210,7 +207,7 @@ def build():
 
     b.heading("Appendix K: Assessment compliance matrix", 2)
     b.table("Compliance matrix against the brief and format guide",
-            ["Assessment requirement", "Report section", "Evidence included or required", "Compliance"],
+            ["Assessment requirement", "Report section", "Evidence", "Classification"],
             COMPLIANCE, [4.6, 2.4, 6.0, 3.8], 8)
 
     b.heading("Appendix L: Local execution evidence (summary)", 2)
@@ -222,6 +219,14 @@ def build():
     b.code("\n".join(l for l in ut.splitlines()
                      if re.search(r"^(##|TOTAL|=+ \d+ passed)|All checks|No known|No issues", l)),
            "L.2 Unit tests, coverage and static analysis")
+    b.code("""Build  Branch                    Trigger    Services selected                         Result
+#1     main                      indexing   all 4                                     FAILED  (ruff I001, lint config)
+#2     main                      indexing   all 4                                     FAILED  (start-up race on empty DB)
+#3     main                      indexing   all 4                                     SUCCESS (AWS stages skipped)
+#4     main                      auto scan  all 4 (Jenkinsfile changed)               SUCCESS
+#5     main                      auto scan  notification-service only                 SUCCESS
+#1     demo/failing-unit-test    auto scan  booking-service only (merge-base)         FAILED  (B06, regression blocked)""",
+           "L.0 Jenkins builds (logs in docs/evidence/jenkins-*.log)")
     tv = (ROOT / "docs/evidence/trivy-scan-local.txt").read_text()
     b.code("\n".join(l for l in tv.splitlines() if l.startswith(("##", "Total"))), "L.3 Trivy image scan after remediation")
 
@@ -230,32 +235,34 @@ def build():
     print(f"Saved {out}  |  main-report word count: {total}")
 
 
+IV, NV, DN, AU = ("Implemented and verified", "Implemented, not independently verified",
+                  "Documented, not implemented in AWS", "Awaiting user action")
 COMPLIANCE = [
-    ["LO1: plan, construct, implement a DevOps solution", "1-10", "Code, Compose, Jenkinsfile, Terraform; local test logs", "Implemented; cloud run awaiting evidence"],
-    ["LO2: evaluate implementation strategies", "4, 5, 6", "Deployment, data, rollback and security comparisons; Tables 8, 10", "Addressed"],
-    ["LO3: evaluate tools", "4.4, 6, 11", "Table 7 with alternatives; Jenkins critique", "Addressed"],
-    ["Cloud-native microservices application with CRUD", "2, 5, 7", "Three services + frontend; Table 5; tests U/B/N", "Implemented, tested locally"],
-    ["Pipeline uses Git, Jenkins, Docker and AWS services", "4.4, 6", "Jenkinsfile; ECR/ECS/RDS/CloudWatch Terraform; CodeCommit/CodeBuild/Beanstalk evaluated", "Implemented; Jenkins/AWS run awaiting evidence"],
-    ["Pipeline handles multiple microservices", "6.2", "changed_services.sh, parallel stages", "Implemented; Jenkins run awaiting evidence (P02)"],
-    ["Automated testing", "8", "29 unit + 7 integration tests passed locally; Jenkins gates", "Tested locally; Jenkins evidence required"],
-    ["Minimal-downtime deployment", "6.4", "Rolling 100/200, health checks, draining", "Implemented as code; DEP01 awaiting"],
-    ["Monitoring and logging", "6.5", "JSON logs, alarms, dashboard in Terraform", "Implemented as code; MON01 awaiting"],
-    ["Rollback process", "6.6", "Circuit breaker, alarm rollback, scripts, manual job", "Implemented as code; RB01-RB03 awaiting"],
-    ["Well documented, easy to maintain", "5-7, App. A-G", "Commented code, diagrams, single service map in Terraform", "Addressed"],
-    ["Design document, scripts and configuration files", "5-7, App. C-E", "Repository and appendices", "Included"],
-    ["Test report", "8", "Table 11 separating local results from pending", "Included"],
-    ["Deployment evidence (screenshots)", "9, App. H", "Figures 6-19 placeholders; capture steps", "REQUIRED from student"],
-    ["GitHub link in report", "9", "Placeholder", "REQUIRED from student"],
-    ["Gantt chart", "10", "Figure 20 (illustrative)", "Included; confirm dates"],
-    ["Task / work division", "3", "Table 6 (illustrative)", "Confirm against group proposal"],
-    ["Personal reflection and role (20%)", "11", "Gibbs-structured draft", "REQUIRES personal editing ([CONFIRM] markers)"],
-    ["Title page, TOC, lists of figures and tables", "Front matter", "Word fields", "Included; update fields in Word"],
-    ["Arial 12, double spacing, page numbers", "Whole document", "Body text Arial 12 double-spaced; tables/code single-spaced", "Included"],
-    ["Anonymity (College ID only)", "Title page", "No name included", "Insert College ID"],
-    ["Approx. 4,000 words (+/-10%)", "End of Section 12", "Counted automatically", "Within range (see statement)"],
-    ["15-20 sources; >=5 books; >=4 journals; UGM Harvard", "References, App. I", "20 sources: 8 books, 6 journals", "Verified"],
-    ["Software/GAI declaration", "App. J", "Draft declaration", "REQUIRES student completion"],
-    ["Practical demonstration (20%)", "-", "Local stack demonstrable now; AWS demo after deployment", "Prepare live demo"],
+    ["LO1: plan, construct, implement a DevOps solution", "1-10", "Code, Compose, Jenkins runs, Terraform", IV + " (local/CI); AWS: " + DN],
+    ["LO2: evaluate implementation strategies", "4-6", "Tables 8 and 10; Sections 5-6", "Addressed in report"],
+    ["LO3: evaluate tools", "4.4, 6, 11", "Table 7; Jenkins critique", "Addressed in report"],
+    ["Cloud-native microservices app with CRUD and status management", "2, 5, 7", "Tests U/B/N, browser walkthrough, database dump", IV],
+    ["Git source control with meaningful commits", "6, App. A", "Local repository, commits as work happened", IV + "; GitHub: " + AU],
+    ["Jenkins pipeline", "6", "Builds #1-#5 + demo branch, screenshots", IV + " (local lab Jenkins)"],
+    ["Pipeline handles multiple microservices independently", "6.2", "Build #5 selected only notification-service", IV],
+    ["Automated testing and failure gates", "8", "34 unit, 5 script, 7 integration tests; blocked regression", IV],
+    ["Docker containerisation", "7.2", "Images, healthy containers, Trivy clean", IV],
+    ["AWS services (ECR, ECS Fargate, ALB, RDS, Secrets Manager, CloudWatch)", "5, 6, App. E", "Terraform validated; cost estimate", DN + "; " + AU],
+    ["Minimal-downtime deployment", "6.4", "Rolling 100/200 config, deploy script tested with stub", DN],
+    ["Monitoring and logging", "6.5", "JSON logs verified locally; CloudWatch in Terraform", "Local logs " + IV.lower() + "; CloudWatch " + DN],
+    ["Rollback process", "6.6", "Circuit breaker, alarms, scripts (stub-tested), manual job", DN + " (logic tested)"],
+    ["Documentation, scripts and configuration", "App. A-G, docs/", "README, RUNBOOK, API, TEST_REPORT", IV],
+    ["Test report", "8, docs/TEST_REPORT.md", "Actual results; not-executed items marked", IV],
+    ["Deployment evidence (screenshots)", "9", "7 genuine figures + 21 files; 8 AWS/GitHub placeholders", "Partly verified; rest " + AU],
+    ["Gantt chart", "10", "Figure 21 (illustrative plan)", "Included; confirm dates"],
+    ["Task / work division", "3", "Table 6 (illustrative)", AU],
+    ["Personal reflection and role (20%)", "11", "Log-based draft with [CONFIRM] prompts", AU],
+    ["Formatting: Arial 12, double spacing, page numbers, lists", "Whole document", "Generated to specification", IV],
+    ["Anonymity (College ID only)", "Title page", "No name included", AU + " (insert College ID)"],
+    ["Approx. 4,000 words +/-10%", "End of Section 12", "Counted automatically", IV],
+    ["15-20 sources; >=5 books; >=4 journals; UGM Harvard", "References, App. I", "20 sources: 8 books, 6 journals", IV],
+    ["Software/GAI declaration", "App. J", "Draft", AU],
+    ["Practical demonstration (20%)", "-", "Local stack + Jenkins demonstrable now", AU + " (rehearse; AWS optional)"],
 ]
 
 if __name__ == "__main__":

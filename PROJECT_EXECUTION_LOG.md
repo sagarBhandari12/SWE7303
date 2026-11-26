@@ -49,3 +49,8 @@ says **Student** only when the student personally did or confirmed that action.
 | 19:50 | AI | Recorded database rows, `docker compose ps` and `docker images` | psql, docker | `database-state-after-ui-walkthrough.txt` etc. |
 | 19:51 | AI | **Jenkins build #3 SUCCESS**: first green CI (4 services, 33 unit tests, 0 HIGH/CRITICAL, 7 integration tests). AWS stages skipped (not authorised) | Jenkins | `jenkins-build-3-SUCCESS.log`, EV-J01..J07 |
 | 19:52 | AI | Deploy/rollback script logic tests with a **stub** AWS CLI: 5/5 passed. Added to the pipeline. Feature branches now use merge-base change detection; Jenkins scans the repository every minute | pytest, bash, jq | `deploy-script-logic-tests-local.txt`, commit `f2d3e7c` |
+| 19:53 | AI | **Jenkins build #4 SUCCESS**, started automatically by the repository scan; all services selected because the Jenkinsfile had changed | Jenkins | `jenkins-build-4-SUCCESS-auto-triggered.log` |
+| 19:55 | AI | Notification-only commit (unread filter, N08) → **build #5 SUCCESS, only notification-service selected** | Jenkins | `jenkins-build-5-...log`, EV-J11 |
+| 19:57 | AI | Branch `demo/failing-unit-test` (double-booking check removed, not merged) → **FAILED at B06**; 7 later stages skipped; nothing built | Jenkins | branch log, EV-J08/J10 |
+| 20:00 | AI | Generated API reference from OpenAPI; wrote RUNBOOK, TEST_REPORT and EVIDENCE_REGISTER; updated the pipeline diagram | python, mermaid-cli | `docs/` |
+| 20:05 | AI | Synchronised the report with the real implementation: evidence levels, 7 genuine figures, test matrix, 5 defects, coordinator-role reflection (log-based, with [CONFIRM] prompts), five-category compliance matrix. 3,990 words | python-docx | `docs/report/SWE7303_Report.docx` |

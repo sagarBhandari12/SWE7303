@@ -1,97 +1,90 @@
 """Sections 11-12, references, evidence register and appendix metadata."""
 
+S = "../evidence/screenshots/"
+
+# Genuine captures shown as Figures 6-12: (file, caption, register row)
+GENUINE = [
+    ("EV-J09-jenkins-stage-view-builds-1-to-5.png", "Jenkins stage view of builds #1 to #5 (genuine capture)",
+     "Pipeline stages, failure gates, automatic triggers"),
+    ("EV-J04-jenkins-build-3-pipeline-graph.png", "Pipeline graph of build #3 with parallel per-service branches (genuine capture)",
+     "Multiple microservices in one pipeline"),
+    ("EV-J05-jenkins-build-3-test-results.png", "JUnit test results of build #3 (genuine capture)", "Automated testing"),
+    ("EV-J10-jenkins-regression-blocked-test-report.png", "Deliberate regression blocked on a feature branch (genuine capture)",
+     "Failed test prevents unsafe deployment"),
+    ("EV-J11-jenkins-build-5-selective-notification-only.png", "Build #5 selecting only the changed service (genuine capture)",
+     "Independent service builds"),
+    ("EV-A04-student-booked-with-notification.png", "Student booking with notification from a second service (genuine capture)",
+     "CRUD, service-to-service communication"),
+    ("EV-A07-staff-marked-appointment-completed.png", "Staff view after rescheduling, cancellation and completion (genuine capture)",
+     "CRUD, status management, role-based access"),
+]
+
+# Still to be captured: (title, what it must show, where, requirement)
 EVIDENCE = [
-    # (title, what it must show, where to obtain it, requirement demonstrated, report section)
-    ("GitHub repository", "Repository root, branch list and commit history with meaningful messages from each member",
-     "github.com > repository > Code and Insights > Commits", "Git source control, team contribution", "3, 6.1"),
-    ("Jenkins dashboard", "Multibranch pipeline job with main and feature branches and recent build status",
-     "Jenkins > Dashboard", "Jenkins CI/CD in place", "6.1"),
-    ("Jenkins pipeline stages", "Stage view with all ten stages and parallel per-service branches",
-     "Jenkins > job > main > Stage View (or Blue Ocean)", "Automated, multi-service pipeline", "6.1, 6.2"),
-    ("Successful Jenkins build", "Console output ending 'Finished: SUCCESS', showing image tags and the deploy script result",
-     "Jenkins > build > Console Output", "End-to-end CI/CD run", "6"),
-    ("Automated test results", "JUnit test result trend and per-service test counts",
-     "Jenkins > build > Test Result", "Automated testing", "8"),
-    ("Docker images", "docker images output with campus/* images tagged with the Git SHA",
-     "Terminal on Jenkins agent or laptop", "Containerisation", "7.2"),
-    ("Docker containers", "docker compose ps showing all six containers healthy",
-     "Terminal: docker compose ps", "Local multi-container environment", "7.2"),
-    ("Amazon ECR", "The four repositories, immutable tags and scan-on-push results",
-     "AWS console > ECR > Repositories", "Container registry, image management", "6.3"),
-    ("ECS services and tasks", "Cluster campus-prod with four services, 2/2 running tasks each, deployment events",
-     "AWS console > ECS > Clusters > campus-prod", "Cloud deployment on Fargate", "5.1, 6.4"),
-    ("ALB target health", "Each target group with healthy targets and the path-based listener rules",
-     "AWS console > EC2 > Target Groups / Load Balancers > Listeners", "Load balancing and health checks", "5.1, 6.4"),
-    ("Running web application", "Browser at the ALB DNS name showing slots, bookings and notifications",
-     "Browser: http://<alb-dns-name>", "Working application, CRUD", "2"),
-    ("CloudWatch dashboard", "campus-prod dashboard with requests, 5xx, p95 latency, CPU and notification failures",
-     "AWS console > CloudWatch > Dashboards", "Monitoring", "6.5"),
-    ("CloudWatch logs", "Logs Insights query over /ecs/campus-prod/* filtering by request_id across services",
-     "AWS console > CloudWatch > Logs Insights", "Logging and traceability", "6.5"),
-    ("Rollback evidence", "ECS service events showing a failed deployment and automatic rollback, plus the Jenkins log",
-     "AWS console > ECS > service > Deployments/Events; Jenkins console", "Rollback mechanism", "6.6"),
+    ("GitHub repository", "Repository root and commit history", "github.com after publication", "Git source control"),
+    ("Amazon ECR", "Four repositories with Git-SHA tags and scan results", "AWS console > ECR", "Container registry"),
+    ("ECS service and tasks", "campus-prod services with running tasks and deployment events", "AWS console > ECS", "Cloud deployment"),
+    ("ALB target health", "Healthy targets per target group and path rules", "AWS console > EC2 > Target groups", "Load balancing, health checks"),
+    ("Application on the ALB URL", "The same UI served from AWS", "Browser: http://<alb-dns-name>", "Deployed application"),
+    ("CloudWatch dashboard", "Requests, 5xx, p95 latency, CPU, notification failures", "AWS console > CloudWatch > Dashboards", "Monitoring"),
+    ("CloudWatch Logs Insights", "Query across services filtered by request_id", "AWS console > CloudWatch > Logs Insights", "Logging"),
+    ("Rollback in AWS", "ECS event showing a failed deployment rolled back, plus Jenkins log", "AWS console > ECS > Events; Jenkins", "Rollback"),
 ]
 
 REFLECTION = [
 ("h1", "11. Personal Reflection and Individual Role"),
-("ph", "**ILLUSTRATIVE DRAFT - EDIT BEFORE SUBMISSION.** This reflection is written for the assumed role "
-       "of DevOps and CI/CD engineer (Member B). The technical events it describes (the failed dependency "
-       "audit, the image-scan failures and the stale-DNS defect) did occur while the prototype was built "
-       "and are logged in docs/evidence/. Statements about personal feelings, team discussions and time "
-       "management are placeholders: replace every passage marked [CONFIRM] with your genuine experience, "
-       "because the reflection must describe your own role and learning."),
+("ph", "**DRAFT BUILT FROM THE PROJECT LOG - VERIFY AND PERSONALISE BEFORE SUBMISSION.** The implementation "
+       "was carried out by an AI engineering agent (Claude) working under my direction, and "
+       "PROJECT_EXECUTION_LOG.md records who did what. This reflection therefore concerns my role in "
+       "specifying, directing, reviewing, approving and verifying that work. Passages marked [CONFIRM] "
+       "describe things only I can attest to and must be rewritten in my own words; delete anything that "
+       "did not happen."),
 ("p", "Gibbs' (1988) reflective cycle structures this reflection because its progression from "
-      "description through analysis to an action plan suits a technical project in which the most useful "
-      "learning came from things that went wrong."),
+      "description through analysis to an action plan suits a project in which the most useful learning "
+      "came from things that went wrong."),
 ("h2", "11.1 Description: role and contribution"),
-("p", "My role was DevOps and CI/CD engineer. I wrote the Dockerfiles and the Compose environment, the "
-      "Jenkinsfile and its change-detection, deployment and rollback scripts, and I agreed the ECS "
-      "deployment settings with the cloud engineer. I proposed the monorepo with selective builds and the "
-      "rule that every gate must fail the build rather than warn. [CONFIRM: list the commits, pull "
-      "requests and decisions that are genuinely yours.]"),
+("p", "My role was DevOps and CI/CD coordinator. I specified the scenario, quality bar and technology "
+      "constraints, commissioned the implementation through an AI engineering agent, and kept the "
+      "decisions that carry risk: publishing the repository, spending money on AWS and approving "
+      "deployments. The execution log separates the agent's work, which included writing the code, running "
+      "the Jenkins builds and diagnosing defects, from mine, which included authorising local commits and "
+      "[CONFIRM: GitHub publication and the AWS budget decision]. [CONFIRM: list what you personally "
+      "reviewed, re-ran or changed.]"),
 ("h2", "11.2 Feelings"),
-("p", "[CONFIRM] At the start I was confident about containers but uncertain about AWS networking, and "
-      "I underestimated how much of the work would be about failure rather than success paths. When the "
-      "security gates failed builds that had passed every functional test, my first reaction was "
-      "frustration that the tools were obstructing progress; that reaction changed once I understood what "
-      "they had found."),
+("p", "[CONFIRM: describe honestly how you felt about delegating implementation, about builds #1 and #2 "
+      "failing after local tests had passed, and about the cost exposure of AWS.]"),
 ("h2", "11.3 Evaluation"),
-("p", "What went well was the decision to make the local environment mirror AWS. Because the gateway "
-      "reproduced the load balancer's path rules, the same integration tests could later serve as "
-      "post-deployment smoke tests, and defects surfaced on a laptop rather than in the cloud. Less "
-      "successful was my initial treatment of dependency versions as a one-off choice: the first "
-      "pip-audit run failed on published advisories in pinned Starlette and PyJWT versions, and the first "
-      "Trivy scan reported fixable HIGH and CRITICAL vulnerabilities in an outdated NGINX base image. "
-      "Neither was visible in functional tests."),
+("p", "Coordination worked well where requirements were explicit. Insisting on graded evidence meant the "
+      "pipeline was proven as far as the environment allowed: five Jenkins builds and a deliberately "
+      "broken branch show the gates operating rather than merely configured. It worked less well for "
+      "accountability. When implementation is delegated, understanding must be demonstrated through "
+      "review and explanation rather than authorship, and the practical demonstration will test exactly "
+      "that. The AWS stages also remained unexecuted because cloud access and budget were not arranged "
+      "when the pipeline was ready; settling them in the first sprint would have removed the bottleneck."),
 ("h2", "11.4 Analysis"),
-("p", "The most instructive defect was the stale-address problem. After the back-end containers were "
-      "recreated, the gateway kept routing to their former IP addresses and every API call returned 404, "
-      "although each container reported itself healthy. Diagnosing it required comparing container "
-      "start times with the gateway's, and it revealed a general principle: health checks prove that a "
-      "component is alive, not that the path to it is correct. This is precisely why the pipeline ends "
-      "with smoke tests through the real entry point, and it gave practical meaning to the claim of "
-      "Waseem et al. (2020) that microservices move complexity into the network and operations. "
-      "Similarly, the scan failures showed that supply-chain security is continuous: an image that was "
-      "clean last month is not clean today, so scheduled rebuilds matter as much as the scan itself."),
-("p", "I also learned that cloud features constrain one another. I had planned to use blue/green "
-      "deployment, but reading the AWS documentation showed that alarm-based rollback is supported only "
-      "with the rolling controller, which led me to argue for rolling updates with full capacity "
-      "retention. Teamwork lessons were similar: the Terraform-versus-Jenkins conflict over task "
-      "definitions was solved not by either tool but by agreeing who owns which attribute. [CONFIRM: "
-      "describe how this was actually discussed and how communication, stand-ups and time pressure worked "
-      "in your group.]"),
+("p", "The defects were the richest source of learning. Build #1 failed on a lint rule that had passed "
+      "locally, because the tool behaved differently in a different directory: a small instance of the "
+      "'works on my machine' problem that continuous integration exists to expose. Build #2 failed because "
+      "two processes created tables at once on an empty database, a race that never appeared on a "
+      "workstation where tables already existed. This illustrates why Humble and Farley (2010) insist that "
+      "tests run in production-like environments, and it would have struck again when several ECS tasks "
+      "started together. The cost analysis was equally instructive: published London prices showed that "
+      "idle components such as the NAT gateway, load balancer and database, not compute, dominate the "
+      "bill, so cost is an architectural property rather than an afterthought. Finally, the AI agent's "
+      "code failed the same gates that human code would; automated agents need the same review, testing "
+      "and declaration as any other contributor. [CONFIRM: add what you concluded from reviewing these "
+      "failures.]"),
 ("h2", "11.5 Conclusion and limitations"),
-("p", "My approach favoured automation breadth over operational depth. The pipeline is complete as code, "
-      "but at the time of writing it has been exercised locally rather than on a live Jenkins server and "
-      "AWS account, so its timing, permissions and rollback behaviour are not yet proven. I would also "
-      "have introduced versioned database migrations earlier instead of accepting start-up schema "
-      "creation. [CONFIRM: add any personal time-management issues.]"),
+("p", "The main limitation of my approach is depth of hands-on practice. I can explain why each gate "
+      "exists, but the commands were mostly executed on my behalf. Before the demonstration I must be able "
+      "to run the pipeline, interpret a failed stage and perform a rollback unaided. [CONFIRM: add any "
+      "time-management or teamwork issues.]"),
 ("h2", "11.6 Action plan"),
-("ul", ["Run the cloud tests in Table 11 before the demonstration and record real timings for deployment and rollback.",
-        "Introduce Alembic migrations with an expand-and-contract checklist in the pull-request template.",
-        "Add a weekly scheduled pipeline run so images are rebuilt and re-scanned even without code changes.",
-        "In future projects, agree tool ownership boundaries (for example Terraform versus pipeline) in the first sprint.",
-        "Develop my AWS networking knowledge through a structured course before the next cloud project."]),
+("ul", ["Re-run the Jenkins pipeline myself, break and repair a test, and record it in the log as my own action.",
+        "Authorise AWS with a budget alert, execute the deployment and rollback tests, then destroy the environment.",
+        "Walk through every Jenkinsfile stage and Terraform file until I can explain them without notes.",
+        "In future projects, agree cloud access and budget in the first sprint.",
+        "Treat AI-generated contributions under the same review and gates as human code, and declare them."]),
 ]
 
 CONCLUSION = [
@@ -102,11 +95,12 @@ CONCLUSION = [
       "CloudWatch monitoring. Against LO1, the solution is planned, constructed and implemented as code; "
       "against LO2, deployment, data, rollback and security strategies were compared and their residual "
       "risks stated; against LO3, each tool was evaluated against credible alternatives."),
-("p", "The evidence must be read precisely. The application, containers, unit and integration tests, "
-      "static analysis, dependency and image scanning, and Terraform validation have been implemented and "
-      "executed locally. The Jenkins run, ECR push, ECS deployment, ALB health checks, CloudWatch alarms "
-      "and rollback are implemented as code but await execution and screenshots. The design is therefore "
-      "credible and testable, but it is not yet proven in AWS."),
+("p", "The evidence must be read precisely. Implemented and verified: the application, containers, unit, "
+      "script and integration tests, static, dependency, image and secret scanning, Terraform validation, "
+      "and five Jenkins runs demonstrating automatic triggering, selective building and a blocked "
+      "regression. Implemented but not yet run in AWS: ECR publication, ECS deployment, load-balancer "
+      "health checks, CloudWatch alarms and rollback. The pipeline is proven up to the cloud boundary, "
+      "not beyond it."),
 ("p", "Future work, in priority order, is to: execute and evidence the cloud tests; add HTTPS with an AWS "
       "Certificate Manager certificate; replace the shared JWT key with asymmetric keys or Amazon Cognito; "
       "introduce versioned migrations; add an SQS queue between booking and notification; enable RDS "

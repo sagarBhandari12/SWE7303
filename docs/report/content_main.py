@@ -41,11 +41,12 @@ MAIN = [
  [1.2, 12.3, 2.3]),
 ("h2", "1.3 Evidence status and report structure"),
 ("p", "To keep claims honest, the report distinguishes three levels of evidence. **Implemented and "
-      "tested locally** means that the code exists in the repository and was executed on a development "
-      "workstation, with logs stored in `docs/evidence/`. **Implemented, awaiting cloud evidence** means "
-      "the configuration exists and has been statically validated, but has not yet been run against an "
-      "AWS account or a Jenkins server. **Proposed** means design only. Section 2 describes the application, "
-      "Section 3 the team organisation, Sections 4 to 7 the methodology, architecture, pipeline and "
+      "verified** means the code exists in the repository and was executed, either on the development "
+      "workstation or by a Jenkins server running locally in Docker, with logs and screenshots in "
+      "`docs/evidence/`. **Implemented, not yet run in AWS** applies to the Terraform, deployment and "
+      "rollback stages: they are validated and their decision logic is tested against a stub, but no AWS "
+      "account had been authorised at the time of writing. **Proposed** means design only. Sections 2 and 3 "
+      "describe the application and team, Sections 4 to 7 the methodology, architecture, pipeline and "
       "implementation, Sections 8 to 10 testing, evidence and scheduling, and Sections 11 and 12 the "
       "reflection and conclusions."),
 
@@ -53,7 +54,8 @@ MAIN = [
 ("h1", "2. Project Overview"),
 ("h2", "2.1 Application, stakeholders and users"),
 ("p", "The platform lets members of staff publish appointment slots and lets students register, browse "
-      "free slots, book, reschedule and cancel appointments, and read notifications about each change. "
+      "free slots, book, reschedule and cancel appointments, and read notifications about each change; staff "
+      "record whether each appointment was completed or missed. "
       "Table 2 identifies the stakeholders. Students and staff interact through a responsive single-page "
       "web interface; every action becomes a REST call that the load balancer routes to the service that "
       "owns the data."),
@@ -71,13 +73,14 @@ MAIN = [
       "no production measurements exist yet."),
 ("table", "Functional requirements",
  ["ID", "Requirement", "Owning service", "Status"],
- [["FR1", "A user can register as student or staff and sign in, receiving a time-limited token", "user-service", "Implemented, tested locally"],
-  ["FR2", "A user can read, update and delete only their own profile", "user-service", "Implemented, tested locally"],
-  ["FR3", "Staff can create, list and delete appointment slots", "booking-service", "Implemented, tested locally"],
-  ["FR4", "Students can book a free slot; a slot can never be booked twice", "booking-service", "Implemented, tested locally"],
-  ["FR5", "Students can reschedule or cancel their own booking; cancelled slots become free", "booking-service", "Implemented, tested locally"],
-  ["FR6", "Every booking change creates a notification visible to the student", "notification-service", "Implemented, tested locally"],
-  ["FR7", "Users can mark notifications as read and delete them", "notification-service", "Implemented, tested locally"]],
+ [["FR1", "A user can register as student or staff and sign in, receiving a time-limited token", "user-service", "Implemented and verified"],
+  ["FR2", "A user can read, update and delete only their own profile", "user-service", "Implemented and verified"],
+  ["FR3", "Staff can create, list and delete appointment slots", "booking-service", "Implemented and verified"],
+  ["FR4", "Students can book a free slot; a slot can never be booked twice", "booking-service", "Implemented and verified"],
+  ["FR5", "Students can reschedule or cancel their own booking; cancelled slots become free", "booking-service", "Implemented and verified"],
+  ["FR6", "Every booking change creates a notification visible to the student", "notification-service", "Implemented and verified"],
+  ["FR7", "Users can mark notifications as read and delete them", "notification-service", "Implemented and verified"],
+  ["FR8", "Staff can mark a confirmed appointment completed or no-show; final states cannot change", "booking-service", "Implemented and verified"]],
  [1.2, 8.8, 3.2, 3.6]),
 ("table", "Non-functional requirements (design targets)",
  ["ID", "Category", "Requirement", "How it is addressed"],
@@ -99,7 +102,7 @@ MAIN = [
  ["Service", "Responsibility", "Main endpoints (CRUD)", "Data store"],
  [["frontend (NGINX)", "Serves the HTML/JavaScript user interface", "GET / (static files)", "None"],
   ["user-service (FastAPI)", "Registration, login, JWT issuing, profiles", "POST /api/users (C); POST /api/auth/login; GET (R), PUT (U), DELETE (D) /api/users/{id}", "users_db: users"],
-  ["booking-service (FastAPI)", "Slots and bookings, double-booking prevention", "POST/GET/DELETE /api/slots; POST (C), GET (R), PUT (U), DELETE (cancel) /api/bookings[/{id}]", "bookings_db: slots, bookings"],
+  ["booking-service (FastAPI)", "Slots and bookings, double-booking prevention", "POST/GET/DELETE /api/slots; POST (C), GET (R), PUT (U), DELETE (cancel) /api/bookings[/{id}]; PATCH .../status (U)", "bookings_db: slots, bookings"],
   ["notification-service (FastAPI)", "Stores and serves notifications", "POST /api/notifications (internal, C); GET (R); PATCH .../read (U); DELETE (D)", "notifications_db: notifications"]],
  [3.4, 4.0, 6.2, 3.2]),
 
@@ -114,7 +117,7 @@ MAIN = [
 ("table", "Illustrative group roles, responsibilities and evidence (to be confirmed by the group)",
  ["Group role", "Responsibilities", "Deliverables", "Evidence"],
  [["Member A - Application developer", "Service design, FastAPI code, data models, unit tests, frontend", "user-, booking-, notification-service, frontend", "Commits and pull requests in services/ and frontend/"],
-  ["Member B - DevOps / CI-CD engineer (author's assumed role)", "Dockerfiles, Compose, Jenkinsfile, change detection, deploy and rollback scripts", "Jenkinsfile, scripts/, docker-compose.yml", "Jenkins stage view, build logs, commits"],
+  ["Member B - DevOps and CI/CD coordinator (author; see Section 11)", "Directs and reviews the containers, pipeline and deployment work; approves releases and cost decisions; validates evidence", "Jenkinsfile, scripts/, docker-compose.yml, evidence register", "Approval records in PROJECT_EXECUTION_LOG.md, Jenkins runs"],
   ["Member C - Cloud engineer", "Terraform for VPC, ALB, ECS, ECR, RDS, IAM, Secrets Manager, CloudWatch", "infra/terraform/", "terraform plan/apply output, AWS console screenshots"],
   ["Member D - QA and documentation lead", "Test strategy, integration tests, test report, report editing, demo script", "tests/integration/, test matrix, report", "JUnit reports, test matrix, report drafts"]],
  [4.0, 5.2, 3.8, 3.8]),
@@ -173,10 +176,13 @@ MAIN = [
 ("p", "Jenkins deserves particular scrutiny because it carries the highest operational burden. It offers "
       "pipeline-as-code, parallel stages and an `input` step for approvals (Jenkins, n.d.), but the "
       "controller must be patched and its plugins kept current, and every plugin widens the attack "
-      "surface. The design limits this risk by using a small plugin set, running builds inside disposable "
-      "containers and giving Jenkins AWS access only through an EC2 instance profile scoped to the "
-      "project's repositories and services, so no long-lived access keys exist. If the team lacked capacity "
-      "to operate Jenkins, AWS CodePipeline would be the better choice despite deeper vendor lock-in."),
+      "surface. The design limits this risk with a small plugin set, builds inside disposable containers and, "
+      "in AWS, an EC2 instance profile scoped to the project's resources so that no long-lived keys exist. "
+      "For this project Jenkins 2.580.3 runs as a container on the workstation, defined entirely by "
+      "Jenkins Configuration as Code and reachable only on localhost. Its two lab compromises, no login and "
+      "a root controller driving the host's Docker socket, are acceptable only because the instance is "
+      "local. If the team lacked capacity to operate Jenkins, AWS CodePipeline would be preferable "
+      "despite deeper vendor lock-in."),
 
 # ======================================================= 5 ARCHITECTURE
 ("h1", "5. System Architecture"),
@@ -248,23 +254,25 @@ MAIN = [
 # ======================================================= 6 PIPELINE
 ("h1", "6. DevOps Pipeline"),
 ("h2", "6.1 Stages and triggers"),
-("p", "Figure 3 and Table 9 describe the Jenkins pipeline. A GitHub webhook triggers it on every push and "
-      "pull request. Branches other than `main` stop after the integration tests, giving reviewers fast "
-      "feedback; `main` continues to ECR, approval, deployment and smoke tests. Any failed gate stops the "
-      "run, marks the build failed and leaves the running production version untouched."),
+("p", "Figure 3 and Table 9 describe the Jenkins pipeline. In production a GitHub webhook triggers it; "
+      "the local Jenkins instead scans the repository every minute, which started builds #4 and #5 without "
+      "manual action. Every branch runs the CI stages; only `main` continues to ECR, approval, deployment "
+      "and smoke tests, and only when the global `DEPLOY_ENABLED` flag is set, so the AWS stages are "
+      "skipped until an account is authorised. Any failed gate stops the run and leaves the running "
+      "version untouched."),
 ("fig", D + "02-cicd-pipeline.png", "Jenkins CI/CD pipeline from commit to monitoring", 16.5),
 ("table", "Pipeline stages, tools and failure behaviour",
  ["#", "Stage", "Tool / action", "Runs on", "On failure"],
  [["1", "Checkout and version", "Git; short SHA becomes image tag and APP_VERSION", "All branches", "Stop"],
   ["2", "Detect changed services", "scripts/changed_services.sh (git diff against last successful build)", "All branches", "Stop"],
-  ["3", "Lint, SAST and unit tests", "ruff, Bandit, pip-audit, pytest with 80% coverage gate, in parallel per service", "All branches", "Stop; JUnit report published"],
+  ["3", "Lint, SAST and unit tests", "ruff, Bandit, pip-audit, pytest with 80% coverage gate, in parallel per service; deploy-script tests against a stub AWS CLI", "All branches", "Stop; JUnit report published"],
   ["4", "Build images", "docker compose build with build argument APP_VERSION", "All branches", "Stop"],
   ["5", "Image vulnerability scan", "Trivy, fail on fixable HIGH/CRITICAL", "All branches", "Stop"],
   ["6", "Integration tests", "Full Compose stack + pytest through the gateway", "All branches", "Stop; logs archived"],
-  ["7", "Push to Amazon ECR", "Immutable Git-SHA tags, changed services only", "main", "Stop"],
-  ["8", "Approval", "Jenkins input step, 30-minute timeout", "main", "Abort, nothing deployed"],
-  ["9", "Rolling deployment", "scripts/deploy_service.sh, one service at a time", "main", "ECS auto-rollback; build fails"],
-  ["10", "Smoke tests", "pytest -m smoke against the ALB", "main", "Pipeline rollback of deployed services"]],
+  ["7", "Push to Amazon ECR", "Immutable Git-SHA tags, changed services only", "main + DEPLOY_ENABLED", "Stop"],
+  ["8", "Approval", "Jenkins input step, 30-minute timeout", "main + DEPLOY_ENABLED", "Abort, nothing deployed"],
+  ["9", "Rolling deployment", "scripts/deploy_service.sh, one service at a time", "main + DEPLOY_ENABLED", "ECS auto-rollback; build fails"],
+  ["10", "Smoke tests", "pytest -m smoke against the ALB", "main + DEPLOY_ENABLED", "Pipeline rollback of deployed services"]],
  [0.7, 3.4, 6.6, 2.2, 3.9]),
 ("h2", "6.2 Handling multiple microservices"),
 ("p", "The change-detection script compares the commit with the last successful build and selects only "
@@ -272,7 +280,9 @@ MAIN = [
       "Unit tests, scanning, pushing and deployment are then limited to the selection, so a change to the "
       "notification-service never redeploys the user-service. Each service is tested in its own disposable "
       "container to keep dependencies isolated, and each build uses a unique Compose project name so that "
-      "concurrent builds cannot collide. The integration stage deliberately assembles the whole stack, "
+      "concurrent builds cannot collide. A feature branch's first build compares against its merge-base "
+      "with `main`; in build #5 a notification-only commit selected only that service (Figure 10). "
+      "The integration stage deliberately assembles the whole stack, "
       "because the most likely regression in an independently deployed service is an incompatible "
       "interface with the services that did not change. Deployments run back-end first and one service at "
       "a time, so a failure halts the release before further services are touched."),
@@ -357,7 +367,7 @@ MAIN = [
       "entry rather than copied blocks. Listing 3 shows the deployment controls. The `ignore_changes` rule "
       "resolves a real ownership conflict: Jenkins registers new task-definition revisions, and without it "
       "the next Terraform apply would silently revert production to the original image."),
-("code", '''parallel changed.collectEntries { svc -> [(svc): {
+("code", '''def branches = changed.collectEntries { svc -> [(svc): {
     docker.image('python:3.12-slim').inside('-u root') {
         dir("services/${svc}") {
             sh \'\'\'pip install -q -r requirements-dev.txt pip-audit
@@ -366,7 +376,9 @@ MAIN = [
                    python -m pytest --junitxml=reports/junit.xml --cov=app --cov-fail-under=80\'\'\'
         }
     }
-}] }''', "Listing 2: Parallel per-service quality gates (Jenkinsfile, abridged)"),
+}] }
+branches['deploy-scripts'] = { /* stub-AWS tests of deploy/rollback scripts */ }
+parallel branches''', "Listing 2: Parallel per-service quality gates (Jenkinsfile, abridged)"),
 ("code", '''deployment_minimum_healthy_percent = 100   # never drop below current capacity
 deployment_maximum_percent         = 200   # start new tasks before stopping old ones
 deployment_circuit_breaker { enable = true, rollback = true }
@@ -377,67 +389,63 @@ alarms {                                   # roll back on application errors (5x
 }
 lifecycle { ignore_changes = [task_definition, desired_count] }''',
  "Listing 3: Zero-downtime and rollback settings of each ECS service (infra/terraform/ecs.tf, abridged)"),
-("h2", "7.4 Problems found by the gates during implementation"),
-("p", "Three defects were caught during local execution, and each is recorded in `docs/evidence/`. "
-      "pip-audit failed the initial dependency pins because of published advisories affecting Starlette and "
-      "PyJWT, which were upgraded and re-tested. Trivy then failed the images on fixable HIGH and CRITICAL "
-      "operating-system vulnerabilities, mainly in an older NGINX base image, which was replaced and "
-      "patched until the scan returned zero findings. Finally, integration tests returned HTTP 404 after "
-      "the back-end containers were recreated, because NGINX had cached their old addresses; the gateway "
-      "now re-resolves names through Docker's DNS. These failures illustrate the argument of Forsgren et "
-      "al. (2018) that automated gates move the discovery of problems earlier, when they are cheap to fix."),
+("h2", "7.4 Defects found by the gates"),
+("p", "Five real defects were caught by automated gates, each recorded in `docs/evidence/`. pip-audit "
+      "rejected the initial dependency pins because of published advisories affecting Starlette and PyJWT. "
+      "Trivy rejected the images for fixable HIGH and CRITICAL vulnerabilities, mainly in an outdated NGINX "
+      "base image. Integration tests returned HTTP 404 because the gateway had cached the addresses of "
+      "recreated containers. Jenkins build #1 failed because the linter classified imports differently "
+      "when run from a service directory, a classic case of a check that passed only on the developer's "
+      "machine. Build #2 exposed a race: two server processes created tables simultaneously on an empty "
+      "database, so one crashed; schema creation is now serialised with a PostgreSQL advisory lock, which "
+      "also protects concurrently starting ECS tasks. Each failure supports the argument of Forsgren et "
+      "al. (2018) that automated gates move discovery earlier, when defects are cheap to fix."),
 
 # ======================================================== 8 TESTING
 ("h1", "8. Testing and Test Report"),
-("p", "Table 11 is the test report. Status values distinguish **Passed (local)**, executed on the "
-      "development workstation on 26 November 2026 with output stored in `docs/evidence/`, from "
-      "**Awaiting execution**, which requires the Jenkins server or the AWS account. No result in the "
-      "second category has been claimed. Locally, 29 unit tests passed with statement coverage of 96% "
-      "(user-service), 93% (booking-service) and 95% (notification-service), and all seven integration "
-      "tests passed against the PostgreSQL-backed Compose stack."),
+("p", "Table 11 summarises the test report; the full matrix is in `docs/TEST_REPORT.md`. Every result "
+      "marked as passed comes from an actual execution, locally or in Jenkins builds #3 to #5, on 26 "
+      "November 2026. Thirty-four unit tests passed with statement coverage of 94% (user-service), 92% "
+      "(booking-service) and 92% (notification-service); five tests verified the deployment and rollback "
+      "scripts against a stub AWS CLI; and seven integration tests passed against the PostgreSQL-backed "
+      "stack. A browser walkthrough exercised every CRUD and status operation, and the resulting database "
+      "rows were recorded. Tests that need AWS are marked not executed, with the reason."),
 ("p", "Coverage figures overstate assurance in some respects. Unit tests use SQLite, whose locking "
       "differs from PostgreSQL, so the concurrency guarantee in Listing 1 is only argued, not proven "
       "under parallel load; the integration tests mitigate but do not close this gap. There are no "
       "automated frontend, performance or penetration tests, and the rollback tests can only be executed "
-      "against the cloud environment. When any automated test fails, the pipeline stops, publishes the "
-      "JUnit report and archives the container logs, so the failing commit never reaches ECR."),
-("table", "Test matrix and results",
+      "against the cloud environment. When a test fails, the pipeline stops, publishes the JUnit report "
+      "and archives container logs; a deliberately broken branch confirmed that nothing is then built "
+      "(Figure 9)."),
+("table", "Test matrix and results (summary of docs/TEST_REPORT.md)",
  ["Test ID", "Category", "Test action", "Expected result", "Actual result / evidence", "Status"],
- [["U01-U09", "Unit / API, auth", "user-service: health, registration, duplicate e-mail, validation, wrong password, missing and tampered token, access to another profile, update and delete", "Correct 2xx/4xx codes; password hash never returned", "9 of 9 passed; unit-tests-and-static-analysis-local.txt", "Passed (local)"],
-  ["B01-B13", "Unit / API, CRUD", "booking-service: slot CRUD, role checks, invalid times, booking, double-booking, reschedule, cancel, ownership, unknown slot, staff view", "Business rules enforced; 409 on double-booking", "13 of 13 passed; same file", "Passed (local)"],
-  ["B10", "Service failure", "Book while notification-service is unreachable", "Booking 201; WARNING logged", "Passed; same file", "Passed (local)"],
-  ["N01-N07", "Unit / API, auth", "notification-service: internal key required, own notifications only, read/delete, validation, token checks", "401/404/422 where appropriate", "7 of 7 passed; same file", "Passed (local)"],
-  ["S01", "Static analysis", "ruff and Bandit (medium+ severity) on all services", "No findings", "No findings; same file", "Passed (local)"],
-  ["S02", "Dependency audit", "pip-audit on each requirements file", "No known vulnerabilities", "Initially failed (pip-audit-initial-failure.txt); passed after upgrade", "Passed (local)"],
-  ["S03", "Image scan", "Trivy HIGH/CRITICAL, ignore unfixed, on four images", "Zero findings", "Initially failed (trivy-scan-initial-failure.txt); 0 after fix (trivy-scan-local.txt)", "Passed (local)"],
-  ["D01", "Docker build", "docker compose up --build --wait", "All containers healthy", "All healthy (integration run)", "Passed (local)"],
-  ["I01", "Health checks", "GET each service health endpoint through gateway", "HTTP 200", "4 of 4 passed; integration-tests-local.txt", "Passed (local)"],
-  ["I02", "Integration, service communication", "Register, create slot, book, read notification, competing booking, cancel, re-book", "201, notification present, 409, then 201", "Passed; same file", "Passed (local)"],
-  ["I03-I04", "Security / versioning", "Unauthenticated notification POST; health version equals build version", "401; versions match", "Passed; same file", "Passed (local)"],
-  ["IaC01", "Infrastructure validation", "terraform validate and fmt -check", "Valid configuration", "Valid; terraform-validate-local.txt", "Passed (local)"],
-  ["P01", "Pipeline", "Push valid commit to feature branch", "Stages 1-6 green, JUnit visible", "[Jenkins screenshot, Figure 8]", "Awaiting execution"],
-  ["P02", "Pipeline, selectivity", "Change only notification-service", "Only that service tested, pushed, deployed", "[Jenkins log]", "Awaiting execution"],
-  ["P03", "Pipeline, failing gate", "Commit a failing unit test", "Build stops at stage 3; nothing pushed", "[Jenkins screenshot]", "Awaiting execution"],
-  ["DEP01", "Deployment", "Approve deployment on main", "Rolling update, no failed requests during rollout", "[ECS events, ALB metrics]", "Awaiting execution"],
-  ["DEP02", "Smoke test", "pytest -m smoke against ALB", "All pass", "[Jenkins log]", "Awaiting execution"],
-  ["RB01", "Rollback, circuit breaker", "Deploy an image whose health check fails", "Deployment FAILED, previous version restored automatically", "[ECS events, Figure 19]", "Awaiting execution"],
-  ["RB02", "Rollback, alarm", "Deploy a version returning 5xx under test traffic", "Alarm fires, ECS rolls back", "[CloudWatch alarm history]", "Awaiting execution"],
-  ["RB03", "Rollback, manual", "Run the rollback job for one service", "Previous revision serving", "[Jenkins log, /health version]", "Awaiting execution"],
-  ["MON01", "Monitoring", "Stop notification-service, create bookings", "NotificationFailures alarm and SNS e-mail", "[CloudWatch screenshot]", "Awaiting execution"]],
- [1.6, 2.2, 4.4, 3.0, 3.6, 2.0], 7.5),
+ [["U01-U09", "Unit / API, authentication", "user-service: registration, validation, login, token checks, profile CRUD and ownership", "Correct 2xx/4xx; hash never returned", "9/9 passed (local, Jenkins #3-#4)", "Passed"],
+  ["B01-B17", "Unit / API, CRUD, status", "booking-service: slot CRUD, roles, double-booking, reschedule, cancel, completed/no-show rules", "Business rules enforced", "17/17 passed (local, Jenkins #3-#4)", "Passed"],
+  ["B10", "Service failure", "Book while notification-service is unreachable", "201; WARNING logged", "Passed", "Passed"],
+  ["N01-N08", "Unit / API, authorisation", "notification-service: internal key, ownership, read/delete, unread filter", "401/404/422 as designed", "8/8 passed (local, Jenkins #5)", "Passed"],
+  ["S01-S05", "Pipeline scripts", "Deploy/rollback/change-detection scripts with a stub AWS CLI", "Correct decisions and exit codes", "5/5 passed (logic only, not real AWS)", "Passed"],
+  ["SEC01-SEC04", "Security", "ruff + Bandit; pip-audit; Trivy HIGH/CRITICAL; gitleaks", "No findings", "pip-audit and Trivy failed first, then 0 after fixes; gitleaks clean", "Passed"],
+  ["I01-I04", "Integration", "Health, cross-service booking journey, external notification POST, version check", "As designed", "7/7 passed (local, Jenkins #3-#5)", "Passed"],
+  ["UI01", "End-to-end (browser)", "Publish slots, book, reschedule, cancel, mark completed", "UI and database agree", "Passed; Figures 11-12, database dump", "Passed"],
+  ["D01-D02", "Containers", "Compose up; three starts on an empty database", "All healthy", "Passed after advisory-lock fix", "Passed"],
+  ["P01-P04", "Pipeline", "Green build; automatic trigger; selective build; failing test blocks build", "As designed", "Builds #3, #4/#5, #5, demo branch (Figures 6-10)", "Passed"],
+  ["DEP01-DEP02", "Deployment", "ECR push, rolling ECS update, smoke tests via ALB", "100% capacity kept; smoke tests pass", "No AWS access authorised", "Not executed"],
+  ["RB01-RB03", "Rollback", "Circuit breaker, alarm rollback, manual job in AWS", "Previous version restored", "No AWS access authorised", "Not executed"],
+  ["MON01", "Monitoring", "Notification-failure alarm and SNS e-mail", "Alarm fires", "No AWS access authorised", "Not executed"]],
+ [1.8, 2.3, 4.4, 2.8, 3.6, 1.9], 7.5),
 
 # ============================================== 9 DEPLOYMENT EVIDENCE
 ("h1", "9. Deployment Evidence"),
-("p", "The repository is published at the address below. Table 12 lists the screenshots required to "
-      "evidence the working solution; Figures 6 to 19 are placeholders that must be replaced with "
-      "authentic captures before submission. No screenshot or cloud log has been fabricated. Appendix H "
-      "gives step-by-step capture instructions."),
-("ph", "**GitHub repository:** [INSERT GITHUB REPOSITORY URL - e.g. https://github.com/<organisation>/campus-appointments]"),
+("p", "Figures 6 to 12 are unedited captures of the running system, taken by a script that drives "
+      "Google Chrome; Table 12 maps all evidence to requirements, and `docs/evidence/EVIDENCE_REGISTER.md` "
+      "lists every file. Figures 13 to 20 remain placeholders because they require GitHub publication or "
+      "AWS access; no screenshot or cloud log has been fabricated."),
+("ph", "**GitHub repository:** [INSERT GITHUB REPOSITORY URL AFTER PUBLICATION]"),
 ("evidence", None),
 
 # ===================================================== 10 GANTT
 ("h1", "10. Gantt Chart"),
-("p", "Figure 20 is an illustrative fifteen-week schedule aligned with the Week 7 group proposal and the "
+("p", "Figure 21 is an illustrative fifteen-week schedule aligned with the Week 7 group proposal and the "
       "Week 15 submission on 11 December 2026; it is a plan, not a record of historical activity, and "
       "should be updated with the group's actual dates. Dependencies follow the delivery chain: "
       "architecture design precedes implementation, the pipeline depends on containerised services, AWS "
