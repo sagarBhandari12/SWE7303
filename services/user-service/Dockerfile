@@ -17,9 +17,12 @@ ENV APP_VERSION=${APP_VERSION} \
     PYTHONUNBUFFERED=1
 LABEL org.opencontainers.image.revision=${APP_VERSION}
 
+# Changes daily (set by Jenkins), so this layer is never served stale from the
+# build cache: Jenkins build #14 shipped last week's packages because of it.
+ARG SECURITY_PATCH_DATE=unset
 # Apply Debian security updates at build time (Trivy found a fixable HIGH CVE
 # in libzstd1 in the published base image), then create an unprivileged user.
-RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+RUN echo "patch level ${SECURITY_PATCH_DATE}" && apt-get update && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --uid 10001 appuser
 WORKDIR /srv

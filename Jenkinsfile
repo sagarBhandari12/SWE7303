@@ -121,7 +121,9 @@ pipeline {
                 // The whole stack is built (Docker layer caching makes unchanged
                 // services almost free) because the integration tests need it;
                 // only changed services are later scanned, pushed and deployed.
-                sh 'APP_VERSION=$GIT_SHA docker compose build'
+                // --pull refreshes base images; the daily SECURITY_PATCH_DATE forces the
+                // OS-upgrade layer to rebuild instead of reusing a stale cached one.
+                sh 'APP_VERSION=$GIT_SHA SECURITY_PATCH_DATE=$(date +%F) docker compose build --pull'
             }
         }
 
