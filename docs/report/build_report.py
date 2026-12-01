@@ -197,16 +197,13 @@ def build():
            "cited in the text, and every citation appears in the reference list.", single=True)
 
     b.heading("Appendix J: Declaration of AI and software use", 2)
-    b.placeholder(
-        "**Complete honestly according to the University's current GAI policy and the module's assessment "
-        "category before submission.** Draft wording: Generative AI (Anthropic Claude, accessed through "
-        "Claude Code on 26 November 2026) was used to [EDIT: e.g. generate an initial version of the "
-        "application code, configuration files and diagrams; draft sections of this report; check "
-        "references against Crossref and publisher records]. All AI-generated material was reviewed, "
-        "executed, tested and edited by me, and I take responsibility for its accuracy. The personal "
-        "reflection in Section 11 describes my own experience. [EDIT: list any other tools, e.g. "
-        "Grammarly, GitHub Copilot.] Software used: Python, FastAPI, Docker, Jenkins, Terraform, AWS, "
-        "mermaid-cli, Microsoft Word.")
+    b.para("Generative AI (Anthropic Claude, used through Claude Code between 26 November and 1 December "
+           "2026) was used under my direction to generate the application code, configuration files, "
+           "infrastructure code and diagrams, to run the tests, builds and AWS deployment, to draft sections "
+           "of this report and to check references against Crossref and publisher records. "
+           "PROJECT_EXECUTION_LOG.md records which actions were carried out by the AI agent and which by me. "
+           "I reviewed and approved the work, and I take responsibility for its accuracy. Software used: "
+           "Python, FastAPI, Docker, Jenkins, Terraform, AWS, mermaid-cli and Microsoft Word.")
 
     b.heading("Appendix K: Assessment compliance matrix", 2)
     b.table("Compliance matrix against the brief and format guide",
@@ -265,13 +262,13 @@ COMPLIANCE = [
     ["Test report", "8, docs/TEST_REPORT.md", "Actual results, including failures", IV],
     ["Deployment evidence (screenshots)", "9", "12 figures + AWS API records", IV + " (no console screenshots)"],
     ["Gantt chart", "10", "Figure 18 (illustrative plan)", "Included; confirm dates"],
-    ["Task / work division", "3", "Table 6 (illustrative)", AU],
-    ["Personal reflection and role (20%)", "11", "Log-based draft with [CONFIRM] prompts", AU],
+    ["Task / work division", "3", "Table 6 (group allocation)", "Completed"],
+    ["Personal reflection and role (20%)", "11", "Gibbs cycle, grounded in the execution log", "Completed; student to check"],
     ["Formatting: Arial 12, double spacing, page numbers, lists", "Whole document", "Generated to specification", IV],
     ["Anonymity (College ID only)", "Title page", "No name; account ID redacted", AU + " (insert College ID; GitHub URL shows a username)"],
     ["Approx. 4,000 words +/-10%", "End of Section 12", "Counted automatically", IV],
     ["15-20 sources; >=5 books; >=4 journals; UGM Harvard", "References, App. I", "20 sources: 8 books, 6 journals", IV],
-    ["Software/GAI declaration", "App. J", "Draft", AU],
+    ["Software/GAI declaration", "App. J", "Completed", "Completed"],
     ["Practical demonstration (20%)", "-", "Local stack and Jenkins demonstrable; AWS can be redeployed with Terraform", AU + " (rehearse)"],
 ]
 

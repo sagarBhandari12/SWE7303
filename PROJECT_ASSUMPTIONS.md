@@ -9,7 +9,7 @@ These are inventions used to make the scenario concrete. They are labelled as su
 | Organisation | "Northbridge University" Student Services. Fictional. |
 | Business problem | E-mail and spreadsheet booking that causes double-bookings. Illustrative. |
 | Stakeholders and users | Students, advisers, service manager, IT operations, DPO. Illustrative. |
-| Team roles (Members A–D) | Illustrative plan. **Must be replaced with the real group allocation from the Week 7 proposal.** |
+| Team roles (Members 1–4) | Supplied by the student on 1 Dec 2026; names withheld for anonymous marking. |
 | Gantt dates | Weeks 1–15, 31 Aug – 11 Dec 2026, derived from Week 15 = 11 Dec. Illustrative plan, not a historical record. |
 | Test users and data | Created by the test suites (`*@example.ac.uk`). Not real people. |
 
@@ -31,6 +31,5 @@ These are inventions used to make the scenario concrete. They are labelled as su
 
 - Resolved: AWS access and budget (AWS Academy, 1 Dec) and the private GitHub repository (26 Nov). Still open: the GitHub URL shows a username; check this against the brief's anonymous-marking rule.
 - Programme name and College ID for the title page.
-- Real group membership and division of work.
-- The student's genuine personal experience for the reflection.
+- Reflection written by the agent from the execution log at the student's request; the student must check it.
 - Whether the University's GAI policy permits AI-generated code and text for this assessment, and how it must be declared.
