@@ -1,0 +1,12 @@
+# Post-destroy inventory, us-east-1 - 2026-12-01T17:45:04Z
+VPCs: vpc-0dd9cc51c02bc826f True,
+ECS clusters: 
+Load balancers: 
+RDS instances: 
+NAT gateways (available/pending): 
+Elastic IPs: 0
+ECR repositories: 
+Secrets (campus*, incl. pending deletion): 5 (scheduled for deletion by Terraform; not billed while pending)
+CloudWatch log groups (/ecs/campus*): 
+Alarms (campus*): 0
+RDS snapshots: 

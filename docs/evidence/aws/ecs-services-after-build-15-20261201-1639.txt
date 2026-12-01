@@ -1,0 +1,84 @@
+# ECS services - 2026-12-01T16:39:16Z
+- deployments:
+  - created: '2026-12-01T15:33:03.207000+00:00'
+    reason: ECS deployment ecs-svc/6163957921214408197 completed.
+    rollout: COMPLETED
+    status: PRIMARY
+    taskDef: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-user-service:2
+  desired: 1
+  running: 1
+  service: user-service
+  taskDef: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-user-service:2
+- deployments:
+  - created: '2026-12-01T15:37:58.636000+00:00'
+    reason: ECS deployment ecs-svc/4471805037122967593 completed.
+    rollout: COMPLETED
+    status: PRIMARY
+    taskDef: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:3
+  desired: 1
+  running: 1
+  service: booking-service
+  taskDef: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:3
+- deployments:
+  - created: '2026-12-01T15:43:09.326000+00:00'
+    reason: ECS deployment ecs-svc/1272583714910152233 completed.
+    rollout: COMPLETED
+    status: PRIMARY
+    taskDef: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-notification-service:2
+  desired: 1
+  running: 1
+  service: notification-service
+  taskDef: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-notification-service:2
+- deployments:
+  - created: '2026-12-01T15:00:41.553000+00:00'
+    reason: ECS deployment ecs-svc/0184957238904180783 completed.
+    rollout: COMPLETED
+    status: PRIMARY
+    taskDef: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-frontend:1
+  desired: 1
+  running: 1
+  service: frontend
+  taskDef: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-frontend:1
+
+# Last 15 service events per service
+## user-service
+2026-12-01T15:37:39.953000+00:00	(service user-service) has reached a steady state.
+2026-12-01T15:37:39.952000+00:00	(service user-service) (deployment ecs-svc/6163957921214408197) deployment completed.
+2026-12-01T15:34:16.284000+00:00	(service user-service, taskSet ecs-svc/4081404763185394735) has begun draining connections on 1 tasks.
+2026-12-01T15:34:16.277000+00:00	(service user-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f)
+2026-12-01T15:34:06.317000+00:00	(service user-service) has stopped 1 running tasks: (task 8087a7061ddb4f4096afaa5baed01c15).
+2026-12-01T15:33:45.258000+00:00	(service user-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f)
+2026-12-01T15:33:16.079000+00:00	(service user-service) has started 1 tasks: (task 6d218f944da54ebfb276193be2be5436).
+2026-12-01T15:01:44.250000+00:00	(service user-service) has reached a steady state.
+2026-12-01T15:01:44.249000+00:00	(service user-service) (deployment ecs-svc/4081404763185394735) deployment completed.
+2026-12-01T15:01:23.594000+00:00	(service user-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f)
+2026-12-01T15:00:53.885000+00:00	(service user-service) has started 1 tasks: (task 8087a7061ddb4f4096afaa5baed01c15).
+## booking-service
+2026-12-01T15:42:45.189000+00:00	(service booking-service) has reached a steady state.
+2026-12-01T15:42:45.188000+00:00	(service booking-service) (deployment ecs-svc/4471805037122967593) deployment completed.
+2026-12-01T15:39:20.630000+00:00	(service booking-service, taskSet ecs-svc/9690459187570081054) has begun draining connections on 1 tasks.
+2026-12-01T15:39:20.626000+00:00	(service booking-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401)
+2026-12-01T15:39:11.229000+00:00	(service booking-service) has stopped 1 running tasks: (task 1ffb7766b5d444c585fba490515df2b3).
+2026-12-01T15:38:41.645000+00:00	(service booking-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401)
+2026-12-01T15:38:11.849000+00:00	(service booking-service) has started 1 tasks: (task 6e7d3596538a428fb92a21a3e7134a4f).
+2026-12-01T15:02:05.478000+00:00	(service booking-service) has reached a steady state.
+2026-12-01T15:02:05.476000+00:00	(service booking-service) (deployment ecs-svc/9690459187570081054) deployment completed.
+2026-12-01T15:01:24.983000+00:00	(service booking-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401)
+2026-12-01T15:00:54.905000+00:00	(service booking-service) has started 1 tasks: (task 1ffb7766b5d444c585fba490515df2b3).
+## notification-service
+2026-12-01T15:48:07.021000+00:00	(service notification-service) has reached a steady state.
+2026-12-01T15:48:07.020000+00:00	(service notification-service) (deployment ecs-svc/1272583714910152233) deployment completed.
+2026-12-01T15:44:44.009000+00:00	(service notification-service, taskSet ecs-svc/0750616191976825194) has begun draining connections on 1 tasks.
+2026-12-01T15:44:44.004000+00:00	(service notification-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703)
+2026-12-01T15:44:34.353000+00:00	(service notification-service) has stopped 1 running tasks: (task 6dc00b89850c415f8dfed20320e2701f).
+2026-12-01T15:43:53.290000+00:00	(service notification-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703)
+2026-12-01T15:43:23.353000+00:00	(service notification-service) has started 1 tasks: (task c691dacc29f54f1fb28023294fc61d38).
+2026-12-01T15:01:49.910000+00:00	(service notification-service) has reached a steady state.
+2026-12-01T15:01:49.909000+00:00	(service notification-service) (deployment ecs-svc/0750616191976825194) deployment completed.
+2026-12-01T15:01:30.166000+00:00	(service notification-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703)
+2026-12-01T15:01:00.917000+00:00	(service notification-service) has started 1 tasks: (task 6dc00b89850c415f8dfed20320e2701f).
+## frontend
+2026-12-01T15:01:41.346000+00:00	(service frontend) has reached a steady state.
+2026-12-01T15:01:41.345000+00:00	(service frontend) (deployment ecs-svc/0184957238904180783) deployment completed.
+2026-12-01T15:01:31.873000+00:00	(service frontend) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd)
+2026-12-01T15:01:01.820000+00:00	(service frontend) has started 1 tasks: (task 2d1a90093382423b96c3c248878ecd63).

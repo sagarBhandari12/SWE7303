@@ -12,12 +12,15 @@ resource "aws_sns_topic_subscription" "email" {
 resource "aws_cloudwatch_metric_alarm" "target_5xx" {
   for_each            = local.backend_services
   alarm_name          = "${local.name}-${each.key}-5xx"
-  alarm_description   = "More than 5 HTTP 5xx responses from ${each.key} in two consecutive minutes"
+  alarm_description   = "More than 5 HTTP 5xx responses from ${each.key} in one minute"
   namespace           = "AWS/ApplicationELB"
   metric_name         = "HTTPCode_Target_5XX_Count"
   statistic           = "Sum"
   period              = 60
-  evaluation_periods  = 2
+  # One period, not two: with two, detection (plus ALB metric delay) took longer
+  # than the ECS deployment bake period, so a faulty release completed before
+  # the alarm fired (rollback test RB02, 1 Dec 2026). Trade-off: more noise.
+  evaluation_periods  = 1
   threshold           = 5
   comparison_operator = "GreaterThanThreshold"
   treat_missing_data  = "notBreaching" # no traffic is not an error

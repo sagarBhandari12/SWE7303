@@ -43,5 +43,7 @@ BASE_URL=http://localhost:8080 python -m pytest tests/integration
 
 ## Honest status
 
-Verified: the application, the containers, the unit/script/integration tests, the security scans and the Jenkins builds #1–#5 (run on the local lab Jenkins).
-Not yet run: anything in AWS (ECR push, ECS deployment, ALB, CloudWatch, rollback in the cloud). These are waiting for account access and a budget decision.
+Verified: the application, the containers, all tests, the security scans, and 17 Jenkins builds. These include real deployments to AWS
+(ECS Fargate, ALB, RDS) on an AWS Academy Learner Lab account on 1 Dec 2026, a zero-failure rolling update, and
+circuit-breaker and manual rollback. Not verified: CloudWatch-alarm-triggered rollback, which failed in testing. The AWS environment has been
+destroyed; recreate it with `scripts/tf.sh apply -var-file=demo.tfvars` (see `docs/RUNBOOK.md`).

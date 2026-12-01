@@ -1,0 +1,3083 @@
+random_password.internal: Refreshing state... [id=none]
+random_password.db: Refreshing state... [id=none]
+random_password.jwt: Refreshing state... [id=none]
+data.aws_availability_zones.available: Reading...
+data.aws_iam_policy_document.ecs_assume: Reading...
+data.aws_caller_identity.current: Reading...
+aws_secretsmanager_secret.jwt: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac]
+aws_secretsmanager_secret.db_url["user-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8]
+aws_ecr_repository.svc["booking-service"]: Refreshing state... [id=campus/booking-service]
+aws_secretsmanager_secret.db_url["notification-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb]
+aws_secretsmanager_secret.db_url["booking-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp]
+aws_secretsmanager_secret.internal: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb]
+aws_sns_topic.alarms: Refreshing state... [id=arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms]
+data.aws_iam_policy_document.ecs_assume: Read complete after 0s [id=1077804475]
+aws_ecr_repository.svc["notification-service"]: Refreshing state... [id=campus/notification-service]
+data.aws_caller_identity.current: Read complete after 0s [id=<ACCOUNT_ID>]
+aws_ecr_repository.svc["user-service"]: Refreshing state... [id=campus/user-service]
+aws_ecr_repository.svc["frontend"]: Refreshing state... [id=campus/frontend]
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0c8551e71a9079489]
+aws_cloudwatch_log_group.svc["frontend"]: Refreshing state... [id=/ecs/campus-prod/frontend]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+aws_cloudwatch_log_group.svc["booking-service"]: Refreshing state... [id=/ecs/campus-prod/booking-service]
+aws_cloudwatch_log_group.svc["notification-service"]: Refreshing state... [id=/ecs/campus-prod/notification-service]
+aws_cloudwatch_log_group.svc["user-service"]: Refreshing state... [id=/ecs/campus-prod/user-service]
+aws_ecs_cluster.main: Refreshing state... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/campus-prod]
+aws_secretsmanager_secret_version.internal: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb|terraform-20261201145016271200000008]
+aws_cloudwatch_metric_alarm.notification_failures: Refreshing state... [id=campus-prod-notification-failures]
+aws_secretsmanager_secret_version.jwt: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac|terraform-20261201145016267200000007]
+aws_ecr_lifecycle_policy.svc["notification-service"]: Refreshing state... [id=campus/notification-service]
+aws_ecr_lifecycle_policy.svc["user-service"]: Refreshing state... [id=campus/user-service]
+aws_ecr_lifecycle_policy.svc["booking-service"]: Refreshing state... [id=campus/booking-service]
+aws_ecr_lifecycle_policy.svc["frontend"]: Refreshing state... [id=campus/frontend]
+aws_cloudwatch_log_metric_filter.notification_failures: Refreshing state... [id=notification-failures]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0fd7e201683f5af6d]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-015f57fd559318f68]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0d348c9d18393553f]
+aws_lb_target_group.svc["user-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f]
+aws_lb_target_group.svc["notification-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703]
+aws_lb_target_group.svc["frontend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd]
+aws_lb_target_group.svc["booking-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-04eb3810e7dd2bdb4]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0f03a0b1de22baa3b]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-09e86a5fbd5b32f8e]
+aws_security_group.alb: Refreshing state... [id=sg-053a4d7016f12a22a]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0921fb7a12959ce50]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-0ab058c36aacd7ad5]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0211bd05c1de30df8]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0dc37733a72ddd8d5]
+module.vpc.aws_eip.nat[0]: Refreshing state... [id=eipalloc-0012588079f5480bc]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0df8411cd44f01394]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-06e1ced9eb7597f74]
+aws_security_group.tasks: Refreshing state... [id=sg-0a660369465cf1df1]
+aws_db_subnet_group.main: Refreshing state... [id=campus-prod]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-0ab058c36aacd7ad51080289494]
+aws_security_group.rds: Refreshing state... [id=sg-0ac54268ecd298c53]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0321cb65a9590bd54]
+aws_lb.main: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-04e268e8129ea6b5c]
+module.vpc.aws_nat_gateway.this[0]: Refreshing state... [id=nat-047b571f9c7760dde]
+module.vpc.aws_route.private_nat_gateway[0]: Refreshing state... [id=r-rtb-0921fb7a12959ce501080289494]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["booking-service"]: Refreshing state... [id=campus-prod-booking-service-unhealthy]
+aws_cloudwatch_dashboard.main: Refreshing state... [id=campus-prod]
+aws_cloudwatch_metric_alarm.latency: Refreshing state... [id=campus-prod-alb-p95-latency]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["notification-service"]: Refreshing state... [id=campus-prod-notification-service-unhealthy]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["user-service"]: Refreshing state... [id=campus-prod-user-service-unhealthy]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"]: Refreshing state... [id=campus-prod-frontend-unhealthy]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490]
+aws_cloudwatch_metric_alarm.target_5xx["notification-service"]: Refreshing state... [id=campus-prod-notification-service-5xx]
+aws_cloudwatch_metric_alarm.target_5xx["user-service"]: Refreshing state... [id=campus-prod-user-service-5xx]
+aws_cloudwatch_metric_alarm.target_5xx["booking-service"]: Refreshing state... [id=campus-prod-booking-service-5xx]
+aws_ecs_task_definition.svc["frontend"]: Refreshing state... [id=campus-frontend]
+aws_ecs_task_definition.svc["notification-service"]: Refreshing state... [id=campus-notification-service]
+aws_ecs_task_definition.svc["user-service"]: Refreshing state... [id=campus-user-service]
+aws_ecs_task_definition.svc["booking-service"]: Refreshing state... [id=campus-booking-service]
+aws_db_instance.main: Refreshing state... [id=db-WTKGO23TX627G4Q7K4B43GKNMY]
+aws_lb_listener_rule.api["booking-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/efda6cbddd2a6de6]
+aws_lb_listener_rule.api["notification-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/dfaf0575b3d5351e]
+aws_lb_listener_rule.api["user-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/775e1251e650b9be]
+aws_secretsmanager_secret_version.db_url["notification-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb|terraform-2026120114593513450000000e]
+aws_secretsmanager_secret_version.db_url["booking-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp|terraform-2026120114593513300000000c]
+aws_secretsmanager_secret_version.db_url["user-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8|terraform-2026120114593513430000000d]
+aws_ecs_service.svc["booking-service"]: Refreshing state... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service]
+aws_ecs_service.svc["frontend"]: Refreshing state... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend]
+aws_ecs_service.svc["notification-service"]: Refreshing state... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service]
+aws_ecs_service.svc["user-service"]: Refreshing state... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_dashboard.main will be destroyed
+  - resource "aws_cloudwatch_dashboard" "main" {
+      - dashboard_arn  = "arn:aws:cloudwatch::<ACCOUNT_ID>:dashboard/campus-prod" -> null
+      - dashboard_body = jsonencode(
+            {
+              - widgets = [
+                  - {
+                      - height     = 6
+                      - properties = {
+                          - metrics = [
+                              - [
+                                  - "AWS/ApplicationELB",
+                                  - "RequestCount",
+                                  - "LoadBalancer",
+                                  - "app/campus-prod/11f945b66d0da2ae",
+                                ],
+                              - [
+                                  - ".",
+                                  - "HTTPCode_Target_5XX_Count",
+                                  - ".",
+                                  - ".",
+                                ],
+                            ]
+                          - period  = 60
+                          - region  = "us-east-1"
+                          - stat    = "Sum"
+                          - title   = "ALB requests and 5xx"
+                        }
+                      - type       = "metric"
+                      - width      = 12
+                      - x          = 0
+                      - y          = 0
+                    },
+                  - {
+                      - height     = 6
+                      - properties = {
+                          - metrics = [
+                              - [
+                                  - "AWS/ApplicationELB",
+                                  - "TargetResponseTime",
+                                  - "LoadBalancer",
+                                  - "app/campus-prod/11f945b66d0da2ae",
+                                ],
+                            ]
+                          - period  = 60
+                          - region  = "us-east-1"
+                          - stat    = "p95"
+                          - title   = "Target response time (p95)"
+                        }
+                      - type       = "metric"
+                      - width      = 12
+                      - x          = 12
+                      - y          = 0
+                    },
+                  - {
+                      - height     = 6
+                      - properties = {
+                          - metrics = [
+                              - [
+                                  - "AWS/ECS",
+                                  - "CPUUtilization",
+                                  - "ClusterName",
+                                  - "campus-prod",
+                                  - "ServiceName",
+                                  - "booking-service",
+                                ],
+                              - [
+                                  - "AWS/ECS",
+                                  - "CPUUtilization",
+                                  - "ClusterName",
+                                  - "campus-prod",
+                                  - "ServiceName",
+                                  - "frontend",
+                                ],
+                              - [
+                                  - "AWS/ECS",
+                                  - "CPUUtilization",
+                                  - "ClusterName",
+                                  - "campus-prod",
+                                  - "ServiceName",
+                                  - "notification-service",
+                                ],
+                              - [
+                                  - "AWS/ECS",
+                                  - "CPUUtilization",
+                                  - "ClusterName",
+                                  - "campus-prod",
+                                  - "ServiceName",
+                                  - "user-service",
+                                ],
+                            ]
+                          - period  = 60
+                          - region  = "us-east-1"
+                          - stat    = "Average"
+                          - title   = "ECS CPU utilisation by service"
+                        }
+                      - type       = "metric"
+                      - width      = 12
+                      - x          = 0
+                      - y          = 6
+                    },
+                  - {
+                      - height     = 6
+                      - properties = {
+                          - metrics = [
+                              - [
+                                  - "CampusAppointments",
+                                  - "NotificationFailures",
+                                ],
+                            ]
+                          - period  = 300
+                          - region  = "us-east-1"
+                          - stat    = "Sum"
+                          - title   = "Notification failures"
+                        }
+                      - type       = "metric"
+                      - width      = 12
+                      - x          = 12
+                      - y          = 6
+                    },
+                ]
+            }
+        ) -> null
+      - dashboard_name = "campus-prod" -> null
+      - id             = "campus-prod" -> null
+    }
+
+  # aws_cloudwatch_log_group.svc["booking-service"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn               = "arn:aws:logs:us-east-1:<ACCOUNT_ID>:log-group:/ecs/campus-prod/booking-service" -> null
+      - id                = "/ecs/campus-prod/booking-service" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/ecs/campus-prod/booking-service" -> null
+      - retention_in_days = 30 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["frontend"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn               = "arn:aws:logs:us-east-1:<ACCOUNT_ID>:log-group:/ecs/campus-prod/frontend" -> null
+      - id                = "/ecs/campus-prod/frontend" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/ecs/campus-prod/frontend" -> null
+      - retention_in_days = 30 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["notification-service"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn               = "arn:aws:logs:us-east-1:<ACCOUNT_ID>:log-group:/ecs/campus-prod/notification-service" -> null
+      - id                = "/ecs/campus-prod/notification-service" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/ecs/campus-prod/notification-service" -> null
+      - retention_in_days = 30 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["user-service"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn               = "arn:aws:logs:us-east-1:<ACCOUNT_ID>:log-group:/ecs/campus-prod/user-service" -> null
+      - id                = "/ecs/campus-prod/user-service" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/ecs/campus-prod/user-service" -> null
+      - retention_in_days = 30 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_metric_filter.notification_failures will be destroyed
+  - resource "aws_cloudwatch_log_metric_filter" "notification_failures" {
+      - id             = "notification-failures" -> null
+      - log_group_name = "/ecs/campus-prod/booking-service" -> null
+      - name           = "notification-failures" -> null
+      - pattern        = "{ $.level = \"WARNING\" && $.message = \"notification failed*\" }" -> null
+
+      - metric_transformation {
+          - dimensions    = {} -> null
+          - name          = "NotificationFailures" -> null
+          - namespace     = "CampusAppointments" -> null
+          - unit          = "None" -> null
+          - value         = "1" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_cloudwatch_metric_alarm.latency will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "latency" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - alarm_description                     = "p95 response time above 1 s for 5 minutes" -> null
+      - alarm_name                            = "campus-prod-alb-p95-latency" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:campus-prod-alb-p95-latency" -> null
+      - comparison_operator                   = "GreaterThanThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {
+          - "LoadBalancer" = "app/campus-prod/11f945b66d0da2ae"
+        } -> null
+      - evaluation_periods                    = 5 -> null
+      - extended_statistic                    = "p95" -> null
+      - id                                    = "campus-prod-alb-p95-latency" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "TargetResponseTime" -> null
+      - namespace                             = "AWS/ApplicationELB" -> null
+      - ok_actions                            = [] -> null
+      - period                                = 60 -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - threshold                             = 1 -> null
+      - treat_missing_data                    = "notBreaching" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.notification_failures will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "notification_failures" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - alarm_name                            = "campus-prod-notification-failures" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:campus-prod-notification-failures" -> null
+      - comparison_operator                   = "GreaterThanOrEqualToThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {} -> null
+      - evaluation_periods                    = 1 -> null
+      - id                                    = "campus-prod-notification-failures" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "NotificationFailures" -> null
+      - namespace                             = "CampusAppointments" -> null
+      - ok_actions                            = [] -> null
+      - period                                = 300 -> null
+      - statistic                             = "Sum" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - threshold                             = 3 -> null
+      - treat_missing_data                    = "notBreaching" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.target_5xx["booking-service"] will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "target_5xx" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - alarm_description                     = "More than 5 HTTP 5xx responses from booking-service in one minute" -> null
+      - alarm_name                            = "campus-prod-booking-service-5xx" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:campus-prod-booking-service-5xx" -> null
+      - comparison_operator                   = "GreaterThanThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {
+          - "LoadBalancer" = "app/campus-prod/11f945b66d0da2ae"
+          - "TargetGroup"  = "targetgroup/campus-prod-booking-service/67093396c5910401"
+        } -> null
+      - evaluation_periods                    = 1 -> null
+      - id                                    = "campus-prod-booking-service-5xx" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "HTTPCode_Target_5XX_Count" -> null
+      - namespace                             = "AWS/ApplicationELB" -> null
+      - ok_actions                            = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - period                                = 60 -> null
+      - statistic                             = "Sum" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - threshold                             = 5 -> null
+      - treat_missing_data                    = "notBreaching" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.target_5xx["notification-service"] will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "target_5xx" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - alarm_description                     = "More than 5 HTTP 5xx responses from notification-service in one minute" -> null
+      - alarm_name                            = "campus-prod-notification-service-5xx" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:campus-prod-notification-service-5xx" -> null
+      - comparison_operator                   = "GreaterThanThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {
+          - "LoadBalancer" = "app/campus-prod/11f945b66d0da2ae"
+          - "TargetGroup"  = "targetgroup/campus-prod-notification-service/4a30a9969f0e1703"
+        } -> null
+      - evaluation_periods                    = 1 -> null
+      - id                                    = "campus-prod-notification-service-5xx" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "HTTPCode_Target_5XX_Count" -> null
+      - namespace                             = "AWS/ApplicationELB" -> null
+      - ok_actions                            = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - period                                = 60 -> null
+      - statistic                             = "Sum" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - threshold                             = 5 -> null
+      - treat_missing_data                    = "notBreaching" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.target_5xx["user-service"] will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "target_5xx" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - alarm_description                     = "More than 5 HTTP 5xx responses from user-service in one minute" -> null
+      - alarm_name                            = "campus-prod-user-service-5xx" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:campus-prod-user-service-5xx" -> null
+      - comparison_operator                   = "GreaterThanThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {
+          - "LoadBalancer" = "app/campus-prod/11f945b66d0da2ae"
+          - "TargetGroup"  = "targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f"
+        } -> null
+      - evaluation_periods                    = 1 -> null
+      - id                                    = "campus-prod-user-service-5xx" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "HTTPCode_Target_5XX_Count" -> null
+      - namespace                             = "AWS/ApplicationELB" -> null
+      - ok_actions                            = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - period                                = 60 -> null
+      - statistic                             = "Sum" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - threshold                             = 5 -> null
+      - treat_missing_data                    = "notBreaching" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts["booking-service"] will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - alarm_name                            = "campus-prod-booking-service-unhealthy" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:campus-prod-booking-service-unhealthy" -> null
+      - comparison_operator                   = "GreaterThanThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {
+          - "LoadBalancer" = "app/campus-prod/11f945b66d0da2ae"
+          - "TargetGroup"  = "targetgroup/campus-prod-booking-service/67093396c5910401"
+        } -> null
+      - evaluation_periods                    = 3 -> null
+      - id                                    = "campus-prod-booking-service-unhealthy" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "UnHealthyHostCount" -> null
+      - namespace                             = "AWS/ApplicationELB" -> null
+      - ok_actions                            = [] -> null
+      - period                                = 60 -> null
+      - statistic                             = "Maximum" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - threshold                             = 0 -> null
+      - treat_missing_data                    = "missing" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"] will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - alarm_name                            = "campus-prod-frontend-unhealthy" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:campus-prod-frontend-unhealthy" -> null
+      - comparison_operator                   = "GreaterThanThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {
+          - "LoadBalancer" = "app/campus-prod/11f945b66d0da2ae"
+          - "TargetGroup"  = "targetgroup/campus-prod-frontend/26c2a588975a32bd"
+        } -> null
+      - evaluation_periods                    = 3 -> null
+      - id                                    = "campus-prod-frontend-unhealthy" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "UnHealthyHostCount" -> null
+      - namespace                             = "AWS/ApplicationELB" -> null
+      - ok_actions                            = [] -> null
+      - period                                = 60 -> null
+      - statistic                             = "Maximum" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - threshold                             = 0 -> null
+      - treat_missing_data                    = "missing" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts["notification-service"] will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - alarm_name                            = "campus-prod-notification-service-unhealthy" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:campus-prod-notification-service-unhealthy" -> null
+      - comparison_operator                   = "GreaterThanThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {
+          - "LoadBalancer" = "app/campus-prod/11f945b66d0da2ae"
+          - "TargetGroup"  = "targetgroup/campus-prod-notification-service/4a30a9969f0e1703"
+        } -> null
+      - evaluation_periods                    = 3 -> null
+      - id                                    = "campus-prod-notification-service-unhealthy" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "UnHealthyHostCount" -> null
+      - namespace                             = "AWS/ApplicationELB" -> null
+      - ok_actions                            = [] -> null
+      - period                                = 60 -> null
+      - statistic                             = "Maximum" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - threshold                             = 0 -> null
+      - treat_missing_data                    = "missing" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts["user-service"] will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [
+          - "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms",
+        ] -> null
+      - alarm_name                            = "campus-prod-user-service-unhealthy" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:campus-prod-user-service-unhealthy" -> null
+      - comparison_operator                   = "GreaterThanThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {
+          - "LoadBalancer" = "app/campus-prod/11f945b66d0da2ae"
+          - "TargetGroup"  = "targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f"
+        } -> null
+      - evaluation_periods                    = 3 -> null
+      - id                                    = "campus-prod-user-service-unhealthy" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "UnHealthyHostCount" -> null
+      - namespace                             = "AWS/ApplicationELB" -> null
+      - ok_actions                            = [] -> null
+      - period                                = 60 -> null
+      - statistic                             = "Maximum" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - threshold                             = 0 -> null
+      - treat_missing_data                    = "missing" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_db_instance.main will be destroyed
+  - resource "aws_db_instance" "main" {
+      - address                               = "campus-prod.cxx277ejtg0u.us-east-1.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - apply_immediately                     = false -> null
+      - arn                                   = "arn:aws:rds:us-east-1:<ACCOUNT_ID>:db:campus-prod" -> null
+      - auto_minor_version_upgrade            = true -> null
+      - availability_zone                     = "us-east-1a" -> null
+      - backup_retention_period               = 7 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "06:13-06:43" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = false -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_name                               = "users_db" -> null
+      - db_subnet_group_name                  = "campus-prod" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "campus-prod.cxx277ejtg0u.us-east-1.rds.amazonaws.com:5432" -> null
+      - engine                                = "postgres" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "16" -> null
+      - engine_version_actual                 = "16.13" -> null
+      - final_snapshot_identifier             = "campus-prod-final" -> null
+      - hosted_zone_id                        = "Z2R2ITUGPM61AM" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-WTKGO23TX627G4Q7K4B43GKNMY" -> null
+      - identifier                            = "campus-prod" -> null
+      - instance_class                        = "db.t3.micro" -> null
+      - iops                                  = 0 -> null
+      - kms_key_id                            = "arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/e09e5b7e-5d7a-44fc-9851-80aeb3b50ed4" -> null
+      - latest_restorable_time                = "2026-12-01T17:34:53Z" -> null
+      - license_model                         = "postgresql-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "mon:07:03-mon:07:33" -> null
+      - master_user_secret                    = [] -> null
+      - max_allocated_storage                 = 100 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:postgres-16" -> null
+      - parameter_group_name                  = "default.postgres16" -> null
+      - password                              = (sensitive value) -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 5432 -> null
+      - publicly_accessible                   = false -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-WTKGO23TX627G4Q7K4B43GKNMY" -> null
+      - skip_final_snapshot                   = true -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = true -> null
+      - storage_throughput                    = 0 -> null
+      - storage_type                          = "gp2" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - username                              = "campus_admin" -> null
+      - vpc_security_group_ids                = [
+          - "sg-0ac54268ecd298c53",
+        ] -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_db_subnet_group.main will be destroyed
+  - resource "aws_db_subnet_group" "main" {
+      - arn                     = "arn:aws:rds:us-east-1:<ACCOUNT_ID>:subgrp:campus-prod" -> null
+      - description             = "Managed by Terraform" -> null
+      - id                      = "campus-prod" -> null
+      - name                    = "campus-prod" -> null
+      - subnet_ids              = [
+          - "subnet-04eb3810e7dd2bdb4",
+          - "subnet-0f03a0b1de22baa3b",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {} -> null
+      - tags_all                = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                  = "vpc-0c8551e71a9079489" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_ecr_lifecycle_policy.svc["booking-service"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "svc" {
+      - id          = "campus/booking-service" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Keep the last 20 images (enough rollback history, bounded storage cost)"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 20
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - registry_id = "<ACCOUNT_ID>" -> null
+      - repository  = "campus/booking-service" -> null
+    }
+
+  # aws_ecr_lifecycle_policy.svc["frontend"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "svc" {
+      - id          = "campus/frontend" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Keep the last 20 images (enough rollback history, bounded storage cost)"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 20
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - registry_id = "<ACCOUNT_ID>" -> null
+      - repository  = "campus/frontend" -> null
+    }
+
+  # aws_ecr_lifecycle_policy.svc["notification-service"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "svc" {
+      - id          = "campus/notification-service" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Keep the last 20 images (enough rollback history, bounded storage cost)"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 20
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - registry_id = "<ACCOUNT_ID>" -> null
+      - repository  = "campus/notification-service" -> null
+    }
+
+  # aws_ecr_lifecycle_policy.svc["user-service"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "svc" {
+      - id          = "campus/user-service" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Keep the last 20 images (enough rollback history, bounded storage cost)"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 20
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - registry_id = "<ACCOUNT_ID>" -> null
+      - repository  = "campus/user-service" -> null
+    }
+
+  # aws_ecr_repository.svc["booking-service"] will be destroyed
+  - resource "aws_ecr_repository" "svc" {
+      - arn                  = "arn:aws:ecr:us-east-1:<ACCOUNT_ID>:repository/campus/booking-service" -> null
+      - force_delete         = true -> null
+      - id                   = "campus/booking-service" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "campus/booking-service" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.svc["frontend"] will be destroyed
+  - resource "aws_ecr_repository" "svc" {
+      - arn                  = "arn:aws:ecr:us-east-1:<ACCOUNT_ID>:repository/campus/frontend" -> null
+      - force_delete         = true -> null
+      - id                   = "campus/frontend" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "campus/frontend" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/frontend" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.svc["notification-service"] will be destroyed
+  - resource "aws_ecr_repository" "svc" {
+      - arn                  = "arn:aws:ecr:us-east-1:<ACCOUNT_ID>:repository/campus/notification-service" -> null
+      - force_delete         = true -> null
+      - id                   = "campus/notification-service" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "campus/notification-service" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.svc["user-service"] will be destroyed
+  - resource "aws_ecr_repository" "svc" {
+      - arn                  = "arn:aws:ecr:us-east-1:<ACCOUNT_ID>:repository/campus/user-service" -> null
+      - force_delete         = true -> null
+      - id                   = "campus/user-service" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "campus/user-service" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/user-service" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecs_cluster.main will be destroyed
+  - resource "aws_ecs_cluster" "main" {
+      - arn      = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/campus-prod" -> null
+      - id       = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/campus-prod" -> null
+      - name     = "campus-prod" -> null
+      - tags     = {} -> null
+      - tags_all = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+
+      - setting {
+          - name  = "containerInsights" -> null
+          - value = "enabled" -> null
+        }
+    }
+
+  # aws_ecs_service.svc["booking-service"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - availability_zone_rebalancing      = "DISABLED" -> null
+      - cluster                            = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/campus-prod" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 30 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "booking-service" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:4" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - alarms {
+          - alarm_names = [
+              - "campus-prod-booking-service-5xx",
+            ] -> null
+          - enable      = true -> null
+          - rollback    = true -> null
+        }
+
+      - deployment_circuit_breaker {
+          - enable   = true -> null
+          - rollback = true -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "booking-service" -> null
+          - container_port   = 8000 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = false -> null
+          - security_groups  = [
+              - "sg-0a660369465cf1df1",
+            ] -> null
+          - subnets          = [
+              - "subnet-04eb3810e7dd2bdb4",
+              - "subnet-0f03a0b1de22baa3b",
+            ] -> null
+        }
+    }
+
+  # aws_ecs_service.svc["frontend"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - availability_zone_rebalancing      = "DISABLED" -> null
+      - cluster                            = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/campus-prod" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 30 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "frontend" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-frontend:2" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = true -> null
+          - rollback = true -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "frontend" -> null
+          - container_port   = 8080 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = false -> null
+          - security_groups  = [
+              - "sg-0a660369465cf1df1",
+            ] -> null
+          - subnets          = [
+              - "subnet-04eb3810e7dd2bdb4",
+              - "subnet-0f03a0b1de22baa3b",
+            ] -> null
+        }
+    }
+
+  # aws_ecs_service.svc["notification-service"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - availability_zone_rebalancing      = "DISABLED" -> null
+      - cluster                            = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/campus-prod" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 30 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "notification-service" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-notification-service:3" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - alarms {
+          - alarm_names = [
+              - "campus-prod-notification-service-5xx",
+            ] -> null
+          - enable      = true -> null
+          - rollback    = true -> null
+        }
+
+      - deployment_circuit_breaker {
+          - enable   = true -> null
+          - rollback = true -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "notification-service" -> null
+          - container_port   = 8000 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = false -> null
+          - security_groups  = [
+              - "sg-0a660369465cf1df1",
+            ] -> null
+          - subnets          = [
+              - "subnet-04eb3810e7dd2bdb4",
+              - "subnet-0f03a0b1de22baa3b",
+            ] -> null
+        }
+    }
+
+  # aws_ecs_service.svc["user-service"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - availability_zone_rebalancing      = "DISABLED" -> null
+      - cluster                            = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/campus-prod" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 30 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "user-service" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-user-service:3" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - alarms {
+          - alarm_names = [
+              - "campus-prod-user-service-5xx",
+            ] -> null
+          - enable      = true -> null
+          - rollback    = true -> null
+        }
+
+      - deployment_circuit_breaker {
+          - enable   = true -> null
+          - rollback = true -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "user-service" -> null
+          - container_port   = 8000 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = false -> null
+          - security_groups  = [
+              - "sg-0a660369465cf1df1",
+            ] -> null
+          - subnets          = [
+              - "subnet-04eb3810e7dd2bdb4",
+              - "subnet-0f03a0b1de22baa3b",
+            ] -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["booking-service"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:2" -> null
+      - arn_without_revision     = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment            = [
+                      - {
+                          - name  = "APP_VERSION"
+                          - value = "683e0fa3cff2"
+                        },
+                      - {
+                          - name  = "NOTIFICATION_URL"
+                          - value = "http://campus-prod-1795750650.us-east-1.elb.amazonaws.com"
+                        },
+                    ]
+                  - essential              = true
+                  - healthCheck            = {
+                      - command     = [
+                          - "CMD-SHELL",
+                          - "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)\"",
+                        ]
+                      - interval    = 15
+                      - retries     = 3
+                      - startPeriod = 20
+                      - timeout     = 5
+                    }
+                  - image                  = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service:683e0fa3cff2"
+                  - logConfiguration       = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/ecs/campus-prod/booking-service"
+                          - awslogs-region        = "us-east-1"
+                          - awslogs-stream-prefix = "booking-service"
+                        }
+                    }
+                  - mountPoints            = []
+                  - name                   = "booking-service"
+                  - portMappings           = [
+                      - {
+                          - appProtocol   = "http"
+                          - containerPort = 8000
+                          - hostPort      = 8000
+                          - name          = "http"
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - readonlyRootFilesystem = false
+                  - secrets                = [
+                      - {
+                          - name      = "DATABASE_URL"
+                          - valueFrom = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp"
+                        },
+                      - {
+                          - name      = "INTERNAL_API_KEY"
+                          - valueFrom = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb"
+                        },
+                      - {
+                          - name      = "JWT_SECRET"
+                          - valueFrom = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac"
+                        },
+                    ]
+                  - systemControls         = []
+                  - volumesFrom            = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole" -> null
+      - family                   = "campus-booking-service" -> null
+      - id                       = "campus-booking-service" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 2 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "ARM64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["frontend"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-frontend:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-frontend" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment            = [
+                      - {
+                          - name  = "APP_VERSION"
+                          - value = "683e0fa3cff2"
+                        },
+                    ]
+                  - essential              = true
+                  - healthCheck            = {
+                      - command     = [
+                          - "CMD-SHELL",
+                          - "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1",
+                        ]
+                      - interval    = 15
+                      - retries     = 3
+                      - startPeriod = 20
+                      - timeout     = 5
+                    }
+                  - image                  = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/frontend:683e0fa3cff2"
+                  - logConfiguration       = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/ecs/campus-prod/frontend"
+                          - awslogs-region        = "us-east-1"
+                          - awslogs-stream-prefix = "frontend"
+                        }
+                    }
+                  - mountPoints            = []
+                  - name                   = "frontend"
+                  - portMappings           = [
+                      - {
+                          - appProtocol   = "http"
+                          - containerPort = 8080
+                          - hostPort      = 8080
+                          - name          = "http"
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - readonlyRootFilesystem = false
+                  - secrets                = []
+                  - systemControls         = []
+                  - volumesFrom            = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole" -> null
+      - family                   = "campus-frontend" -> null
+      - id                       = "campus-frontend" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "ARM64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["notification-service"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-notification-service:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-notification-service" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment            = [
+                      - {
+                          - name  = "APP_VERSION"
+                          - value = "683e0fa3cff2"
+                        },
+                    ]
+                  - essential              = true
+                  - healthCheck            = {
+                      - command     = [
+                          - "CMD-SHELL",
+                          - "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)\"",
+                        ]
+                      - interval    = 15
+                      - retries     = 3
+                      - startPeriod = 20
+                      - timeout     = 5
+                    }
+                  - image                  = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service:683e0fa3cff2"
+                  - logConfiguration       = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/ecs/campus-prod/notification-service"
+                          - awslogs-region        = "us-east-1"
+                          - awslogs-stream-prefix = "notification-service"
+                        }
+                    }
+                  - mountPoints            = []
+                  - name                   = "notification-service"
+                  - portMappings           = [
+                      - {
+                          - appProtocol   = "http"
+                          - containerPort = 8000
+                          - hostPort      = 8000
+                          - name          = "http"
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - readonlyRootFilesystem = false
+                  - secrets                = [
+                      - {
+                          - name      = "DATABASE_URL"
+                          - valueFrom = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb"
+                        },
+                      - {
+                          - name      = "INTERNAL_API_KEY"
+                          - valueFrom = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb"
+                        },
+                      - {
+                          - name      = "JWT_SECRET"
+                          - valueFrom = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac"
+                        },
+                    ]
+                  - systemControls         = []
+                  - volumesFrom            = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole" -> null
+      - family                   = "campus-notification-service" -> null
+      - id                       = "campus-notification-service" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "ARM64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["user-service"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-user-service:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-user-service" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment            = [
+                      - {
+                          - name  = "APP_VERSION"
+                          - value = "683e0fa3cff2"
+                        },
+                    ]
+                  - essential              = true
+                  - healthCheck            = {
+                      - command     = [
+                          - "CMD-SHELL",
+                          - "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)\"",
+                        ]
+                      - interval    = 15
+                      - retries     = 3
+                      - startPeriod = 20
+                      - timeout     = 5
+                    }
+                  - image                  = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/user-service:683e0fa3cff2"
+                  - logConfiguration       = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/ecs/campus-prod/user-service"
+                          - awslogs-region        = "us-east-1"
+                          - awslogs-stream-prefix = "user-service"
+                        }
+                    }
+                  - mountPoints            = []
+                  - name                   = "user-service"
+                  - portMappings           = [
+                      - {
+                          - appProtocol   = "http"
+                          - containerPort = 8000
+                          - hostPort      = 8000
+                          - name          = "http"
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - readonlyRootFilesystem = false
+                  - secrets                = [
+                      - {
+                          - name      = "DATABASE_URL"
+                          - valueFrom = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8"
+                        },
+                      - {
+                          - name      = "INTERNAL_API_KEY"
+                          - valueFrom = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb"
+                        },
+                      - {
+                          - name      = "JWT_SECRET"
+                          - valueFrom = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac"
+                        },
+                    ]
+                  - systemControls         = []
+                  - volumesFrom            = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole" -> null
+      - family                   = "campus-user-service" -> null
+      - id                       = "campus-user-service" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "ARM64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_lb.main will be destroyed
+  - resource "aws_lb" "main" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae" -> null
+      - arn_suffix                                                   = "app/campus-prod/11f945b66d0da2ae" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "campus-prod-1795750650.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = true -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "campus-prod" -> null
+      - preserve_host_header                                         = false -> null
+      - security_groups                                              = [
+          - "sg-053a4d7016f12a22a",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-0211bd05c1de30df8",
+          - "subnet-0dc37733a72ddd8d5",
+        ] -> null
+      - tags                                                         = {} -> null
+      - tags_all                                                     = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                                                       = "vpc-0c8551e71a9079489" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-0211bd05c1de30df8" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-0dc37733a72ddd8d5" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {} -> null
+      - tags_all                                                            = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # aws_lb_listener_rule.api["booking-service"] will be destroyed
+  - resource "aws_lb_listener_rule" "api" {
+      - arn          = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/efda6cbddd2a6de6" -> null
+      - id           = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/efda6cbddd2a6de6" -> null
+      - listener_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490" -> null
+      - priority     = 20 -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+
+      - action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401" -> null
+          - type             = "forward" -> null
+        }
+
+      - condition {
+          - path_pattern {
+              - values = [
+                  - "/api/bookings*",
+                  - "/api/slots*",
+                ] -> null
+            }
+        }
+    }
+
+  # aws_lb_listener_rule.api["notification-service"] will be destroyed
+  - resource "aws_lb_listener_rule" "api" {
+      - arn          = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/dfaf0575b3d5351e" -> null
+      - id           = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/dfaf0575b3d5351e" -> null
+      - listener_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490" -> null
+      - priority     = 30 -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+
+      - action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703" -> null
+          - type             = "forward" -> null
+        }
+
+      - condition {
+          - path_pattern {
+              - values = [
+                  - "/api/notifications*",
+                ] -> null
+            }
+        }
+    }
+
+  # aws_lb_listener_rule.api["user-service"] will be destroyed
+  - resource "aws_lb_listener_rule" "api" {
+      - arn          = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/775e1251e650b9be" -> null
+      - id           = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/775e1251e650b9be" -> null
+      - listener_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490" -> null
+      - priority     = 10 -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+
+      - action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f" -> null
+          - type             = "forward" -> null
+        }
+
+      - condition {
+          - path_pattern {
+              - values = [
+                  - "/api/auth*",
+                  - "/api/users*",
+                ] -> null
+            }
+        }
+    }
+
+  # aws_lb_target_group.svc["booking-service"] will be destroyed
+  - resource "aws_lb_target_group" "svc" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401" -> null
+      - arn_suffix                         = "targetgroup/campus-prod-booking-service/67093396c5910401" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "campus-prod-booking-service" -> null
+      - port                               = 8000 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-0c8551e71a9079489" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200" -> null
+          - path                = "/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 3 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group.svc["frontend"] will be destroyed
+  - resource "aws_lb_target_group" "svc" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd" -> null
+      - arn_suffix                         = "targetgroup/campus-prod-frontend/26c2a588975a32bd" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "campus-prod-frontend" -> null
+      - port                               = 8080 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-0c8551e71a9079489" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200" -> null
+          - path                = "/healthz" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 3 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group.svc["notification-service"] will be destroyed
+  - resource "aws_lb_target_group" "svc" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703" -> null
+      - arn_suffix                         = "targetgroup/campus-prod-notification-service/4a30a9969f0e1703" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "campus-prod-notification-service" -> null
+      - port                               = 8000 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-0c8551e71a9079489" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200" -> null
+          - path                = "/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 3 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group.svc["user-service"] will be destroyed
+  - resource "aws_lb_target_group" "svc" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f" -> null
+      - arn_suffix                         = "targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "campus-prod-user-service" -> null
+      - port                               = 8000 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-0c8551e71a9079489" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200" -> null
+          - path                = "/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 3 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_secretsmanager_secret.db_url["booking-service"] will be destroyed
+  - resource "aws_secretsmanager_secret" "db_url" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp" -> null
+      - name                           = "campus-prod/booking-service/database-url" -> null
+      - recovery_window_in_days        = 30 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_secretsmanager_secret.db_url["notification-service"] will be destroyed
+  - resource "aws_secretsmanager_secret" "db_url" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb" -> null
+      - name                           = "campus-prod/notification-service/database-url" -> null
+      - recovery_window_in_days        = 30 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_secretsmanager_secret.db_url["user-service"] will be destroyed
+  - resource "aws_secretsmanager_secret" "db_url" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8" -> null
+      - name                           = "campus-prod/user-service/database-url" -> null
+      - recovery_window_in_days        = 30 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_secretsmanager_secret.internal will be destroyed
+  - resource "aws_secretsmanager_secret" "internal" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb" -> null
+      - name                           = "campus-prod/internal-api-key" -> null
+      - recovery_window_in_days        = 30 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_secretsmanager_secret.jwt will be destroyed
+  - resource "aws_secretsmanager_secret" "jwt" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac" -> null
+      - name                           = "campus-prod/jwt-secret" -> null
+      - recovery_window_in_days        = 30 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_secretsmanager_secret_version.db_url["booking-service"] will be destroyed
+  - resource "aws_secretsmanager_secret_version" "db_url" {
+      - arn            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp" -> null
+      - id             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp|terraform-2026120114593513300000000c" -> null
+      - secret_id      = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp" -> null
+      - secret_string  = (sensitive value) -> null
+      - version_id     = "terraform-2026120114593513300000000c" -> null
+      - version_stages = [
+          - "AWSCURRENT",
+        ] -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_secretsmanager_secret_version.db_url["notification-service"] will be destroyed
+  - resource "aws_secretsmanager_secret_version" "db_url" {
+      - arn            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb" -> null
+      - id             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb|terraform-2026120114593513450000000e" -> null
+      - secret_id      = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb" -> null
+      - secret_string  = (sensitive value) -> null
+      - version_id     = "terraform-2026120114593513450000000e" -> null
+      - version_stages = [
+          - "AWSCURRENT",
+        ] -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_secretsmanager_secret_version.db_url["user-service"] will be destroyed
+  - resource "aws_secretsmanager_secret_version" "db_url" {
+      - arn            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8" -> null
+      - id             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8|terraform-2026120114593513430000000d" -> null
+      - secret_id      = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8" -> null
+      - secret_string  = (sensitive value) -> null
+      - version_id     = "terraform-2026120114593513430000000d" -> null
+      - version_stages = [
+          - "AWSCURRENT",
+        ] -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_secretsmanager_secret_version.internal will be destroyed
+  - resource "aws_secretsmanager_secret_version" "internal" {
+      - arn            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb" -> null
+      - id             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb|terraform-20261201145016271200000008" -> null
+      - secret_id      = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb" -> null
+      - secret_string  = (sensitive value) -> null
+      - version_id     = "terraform-20261201145016271200000008" -> null
+      - version_stages = [
+          - "AWSCURRENT",
+        ] -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_secretsmanager_secret_version.jwt will be destroyed
+  - resource "aws_secretsmanager_secret_version" "jwt" {
+      - arn            = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac" -> null
+      - id             = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac|terraform-20261201145016267200000007" -> null
+      - secret_id      = "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac" -> null
+      - secret_string  = (sensitive value) -> null
+      - version_id     = "terraform-20261201145016267200000007" -> null
+      - version_stages = [
+          - "AWSCURRENT",
+        ] -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group/sg-053a4d7016f12a22a" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "10.20.0.0/16",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-053a4d7016f12a22a" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - name                   = "campus-prod-alb" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                 = "vpc-0c8551e71a9079489" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.rds will be destroyed
+  - resource "aws_security_group" "rds" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group/sg-0ac54268ecd298c53" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-0ac54268ecd298c53" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0a660369465cf1df1",
+                ]
+              - self             = false
+              - to_port          = 5432
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - name                   = "campus-prod-rds" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                 = "vpc-0c8551e71a9079489" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.tasks will be destroyed
+  - resource "aws_security_group" "tasks" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group/sg-0a660369465cf1df1" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0a660369465cf1df1" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "From the load balancer only"
+              - from_port        = 8000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-053a4d7016f12a22a",
+                ]
+              - self             = false
+              - to_port          = 8080
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Service-to-service traffic via ECS Service Connect"
+              - from_port        = 8000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = true
+              - to_port          = 8000
+            },
+        ] -> null
+      - name                   = "campus-prod-tasks" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                 = "vpc-0c8551e71a9079489" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_sns_topic.alarms will be destroyed
+  - resource "aws_sns_topic" "alarms" {
+      - application_success_feedback_sample_rate = 0 -> null
+      - arn                                      = "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms" -> null
+      - content_based_deduplication              = false -> null
+      - fifo_topic                               = false -> null
+      - firehose_success_feedback_sample_rate    = 0 -> null
+      - http_success_feedback_sample_rate        = 0 -> null
+      - id                                       = "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms" -> null
+      - lambda_success_feedback_sample_rate      = 0 -> null
+      - name                                     = "campus-prod-alarms" -> null
+      - owner                                    = "<ACCOUNT_ID>" -> null
+      - policy                                   = jsonencode(
+            {
+              - Id        = "__default_policy_ID"
+              - Statement = [
+                  - {
+                      - Action    = [
+                          - "SNS:GetTopicAttributes",
+                          - "SNS:SetTopicAttributes",
+                          - "SNS:AddPermission",
+                          - "SNS:RemovePermission",
+                          - "SNS:DeleteTopic",
+                          - "SNS:Subscribe",
+                          - "SNS:ListSubscriptionsByTopic",
+                          - "SNS:Publish",
+                        ]
+                      - Condition = {
+                          - StringEquals = {
+                              - "AWS:SourceOwner" = "<ACCOUNT_ID>"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "*"
+                        }
+                      - Resource  = "arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms"
+                      - Sid       = "__default_statement_ID"
+                    },
+                ]
+              - Version   = "2008-10-17"
+            }
+        ) -> null
+      - signature_version                        = 0 -> null
+      - sqs_success_feedback_sample_rate         = 0 -> null
+      - tags                                     = {} -> null
+      - tags_all                                 = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (18 unchanged attributes hidden)
+    }
+
+  # random_password.db will be destroyed
+  - resource "random_password" "db" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 32 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.internal will be destroyed
+  - resource "random_password" "internal" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 40 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.jwt will be destroyed
+  - resource "random_password" "jwt" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 48 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = true -> null
+      - upper       = true -> null
+    }
+
+  # module.vpc.aws_default_network_acl.this[0] will be destroyed
+  - resource "aws_default_network_acl" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:network-acl/acl-0d348c9d18393553f" -> null
+      - default_network_acl_id = "acl-0d348c9d18393553f" -> null
+      - id                     = "acl-0d348c9d18393553f" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - subnet_ids             = [
+          - "subnet-0211bd05c1de30df8",
+          - "subnet-04eb3810e7dd2bdb4",
+          - "subnet-0dc37733a72ddd8d5",
+          - "subnet-0f03a0b1de22baa3b",
+        ] -> null
+      - tags                   = {
+          - "Name" = "campus-prod-default"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-default"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                 = "vpc-0c8551e71a9079489" -> null
+
+      - egress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - egress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - ingress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - ingress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_default_route_table.default[0] will be destroyed
+  - resource "aws_default_route_table" "default" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:route-table/rtb-0fd7e201683f5af6d" -> null
+      - default_route_table_id = "rtb-0fd7e201683f5af6d" -> null
+      - id                     = "rtb-0fd7e201683f5af6d" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - propagating_vgws       = [] -> null
+      - route                  = [] -> null
+      - tags                   = {
+          - "Name" = "campus-prod-default"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-default"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                 = "vpc-0c8551e71a9079489" -> null
+
+      - timeouts {
+          - create = "5m" -> null
+          - update = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_default_security_group.this[0] will be destroyed
+  - resource "aws_default_security_group" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group/sg-015f57fd559318f68" -> null
+      - description            = "default VPC security group" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-015f57fd559318f68" -> null
+      - ingress                = [] -> null
+      - name                   = "default" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "campus-prod-default"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-default"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                 = "vpc-0c8551e71a9079489" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_eip.nat[0] will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-0012588079f5480bc" -> null
+      - arn                      = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:elastic-ip/eipalloc-0012588079f5480bc" -> null
+      - association_id           = "eipassoc-084b2c5b6d3a4f889" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-0012588079f5480bc" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-0abd076b4273cf261" -> null
+      - private_dns              = "ip-10-20-0-205.ec2.internal" -> null
+      - private_ip               = "10.20.0.205" -> null
+      - public_dns               = "ec2-98-94-196-43.compute-1.amazonaws.com" -> null
+      - public_ip                = "98.94.196.43" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - tags                     = {
+          - "Name" = "campus-prod-us-east-1a"
+        } -> null
+      - tags_all                 = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-us-east-1a"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc                      = true -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_internet_gateway.this[0] will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:internet-gateway/igw-09e86a5fbd5b32f8e" -> null
+      - id       = "igw-09e86a5fbd5b32f8e" -> null
+      - owner_id = "<ACCOUNT_ID>" -> null
+      - tags     = {
+          - "Name" = "campus-prod"
+        } -> null
+      - tags_all = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id   = "vpc-0c8551e71a9079489" -> null
+    }
+
+  # module.vpc.aws_nat_gateway.this[0] will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-0012588079f5480bc" -> null
+      - association_id                     = "eipassoc-084b2c5b6d3a4f889" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-047b571f9c7760dde" -> null
+      - network_interface_id               = "eni-0abd076b4273cf261" -> null
+      - private_ip                         = "10.20.0.205" -> null
+      - public_ip                          = "98.94.196.43" -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-0dc37733a72ddd8d5" -> null
+      - tags                               = {
+          - "Name" = "campus-prod-us-east-1a"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-us-east-1a"
+          - "Project"     = "campus-appointments"
+        } -> null
+    }
+
+  # module.vpc.aws_route.private_nat_gateway[0] will be destroyed
+  - resource "aws_route" "private_nat_gateway" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0921fb7a12959ce501080289494" -> null
+      - nat_gateway_id              = "nat-047b571f9c7760dde" -> null
+      - origin                      = "CreateRoute" -> null
+      - route_table_id              = "rtb-0921fb7a12959ce50" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+
+      - timeouts {
+          - create = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_route.public_internet_gateway[0] will be destroyed
+  - resource "aws_route" "public_internet_gateway" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-09e86a5fbd5b32f8e" -> null
+      - id                          = "r-rtb-0ab058c36aacd7ad51080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - route_table_id              = "rtb-0ab058c36aacd7ad5" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+
+      - timeouts {
+          - create = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_route_table.private[0] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:route-table/rtb-0921fb7a12959ce50" -> null
+      - id               = "rtb-0921fb7a12959ce50" -> null
+      - owner_id         = "<ACCOUNT_ID>" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-047b571f9c7760dde"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "campus-prod-private"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-private"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id           = "vpc-0c8551e71a9079489" -> null
+    }
+
+  # module.vpc.aws_route_table.public[0] will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:route-table/rtb-0ab058c36aacd7ad5" -> null
+      - id               = "rtb-0ab058c36aacd7ad5" -> null
+      - owner_id         = "<ACCOUNT_ID>" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-09e86a5fbd5b32f8e"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "campus-prod-public"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-public"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id           = "vpc-0c8551e71a9079489" -> null
+    }
+
+  # module.vpc.aws_route_table_association.private[0] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-06e1ced9eb7597f74" -> null
+      - route_table_id = "rtb-0921fb7a12959ce50" -> null
+      - subnet_id      = "subnet-0f03a0b1de22baa3b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.private[1] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-0df8411cd44f01394" -> null
+      - route_table_id = "rtb-0921fb7a12959ce50" -> null
+      - subnet_id      = "subnet-04eb3810e7dd2bdb4" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0321cb65a9590bd54" -> null
+      - route_table_id = "rtb-0ab058c36aacd7ad5" -> null
+      - subnet_id      = "subnet-0dc37733a72ddd8d5" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-04e268e8129ea6b5c" -> null
+      - route_table_id = "rtb-0ab058c36aacd7ad5" -> null
+      - subnet_id      = "subnet-0211bd05c1de30df8" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.private[0] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:subnet/subnet-0f03a0b1de22baa3b" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.20.10.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0f03a0b1de22baa3b" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "campus-prod-private-us-east-1a"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-private-us-east-1a"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                                         = "vpc-0c8551e71a9079489" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.private[1] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:subnet/subnet-04eb3810e7dd2bdb4" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.20.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-04eb3810e7dd2bdb4" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "campus-prod-private-us-east-1b"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-private-us-east-1b"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                                         = "vpc-0c8551e71a9079489" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:subnet/subnet-0dc37733a72ddd8d5" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.20.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0dc37733a72ddd8d5" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "campus-prod-public-us-east-1a"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-public-us-east-1a"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                                         = "vpc-0c8551e71a9079489" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:subnet/subnet-0211bd05c1de30df8" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.20.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0211bd05c1de30df8" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "campus-prod-public-us-east-1b"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod-public-us-east-1b"
+          - "Project"     = "campus-appointments"
+        } -> null
+      - vpc_id                                         = "vpc-0c8551e71a9079489" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this[0] will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:vpc/vpc-0c8551e71a9079489" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.20.0.0/16" -> null
+      - default_network_acl_id               = "acl-0d348c9d18393553f" -> null
+      - default_route_table_id               = "rtb-0fd7e201683f5af6d" -> null
+      - default_security_group_id            = "sg-015f57fd559318f68" -> null
+      - dhcp_options_id                      = "dopt-0d2048f7dbfe0be9b" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0c8551e71a9079489" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0fd7e201683f5af6d" -> null
+      - owner_id                             = "<ACCOUNT_ID>" -> null
+      - tags                                 = {
+          - "Name" = "campus-prod"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "campus-prod"
+          - "Project"     = "campus-appointments"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 79 to destroy.
+
+Changes to Outputs:
+  - alb_url                 = "http://campus-prod-1795750650.us-east-1.elb.amazonaws.com" -> null
+  - dashboard_url           = "https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=campus-prod" -> null
+  - ecr_repositories        = {
+      - booking-service      = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service"
+      - frontend             = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/frontend"
+      - notification-service = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service"
+      - user-service         = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/user-service"
+    } -> null
+  - ecs_cluster_name        = "campus-prod" -> null
+  - private_subnet_ids      = [
+      - "subnet-0f03a0b1de22baa3b",
+      - "subnet-04eb3810e7dd2bdb4",
+    ] -> null
+  - tasks_security_group_id = "sg-0a660369465cf1df1" -> null
+module.vpc.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-0321cb65a9590bd54]
+aws_ecr_lifecycle_policy.svc["booking-service"]: Destroying... [id=campus/booking-service]
+module.vpc.aws_route.private_nat_gateway[0]: Destroying... [id=r-rtb-0921fb7a12959ce501080289494]
+aws_secretsmanager_secret_version.db_url["user-service"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8|terraform-2026120114593513430000000d]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["booking-service"]: Destroying... [id=campus-prod-booking-service-unhealthy]
+module.vpc.aws_default_security_group.this[0]: Destroying... [id=sg-015f57fd559318f68]
+aws_secretsmanager_secret_version.db_url["booking-service"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp|terraform-2026120114593513300000000c]
+aws_cloudwatch_metric_alarm.notification_failures: Destroying... [id=campus-prod-notification-failures]
+aws_ecs_service.svc["user-service"]: Destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service]
+aws_ecs_service.svc["notification-service"]: Destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service]
+module.vpc.aws_default_security_group.this[0]: Destruction complete after 0s
+aws_ecs_service.svc["frontend"]: Destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend]
+aws_secretsmanager_secret_version.db_url["user-service"]: Destruction complete after 0s
+aws_secretsmanager_secret_version.db_url["booking-service"]: Destruction complete after 0s
+aws_cloudwatch_metric_alarm.latency: Destroying... [id=campus-prod-alb-p95-latency]
+module.vpc.aws_default_network_acl.this[0]: Destroying... [id=acl-0d348c9d18393553f]
+module.vpc.aws_default_network_acl.this[0]: Destruction complete after 0s
+aws_ecr_lifecycle_policy.svc["frontend"]: Destroying... [id=campus/frontend]
+aws_ecr_lifecycle_policy.svc["booking-service"]: Destruction complete after 0s
+aws_cloudwatch_metric_alarm.unhealthy_hosts["booking-service"]: Destruction complete after 0s
+aws_ecr_lifecycle_policy.svc["user-service"]: Destroying... [id=campus/user-service]
+aws_lb_listener_rule.api["user-service"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/775e1251e650b9be]
+aws_cloudwatch_metric_alarm.notification_failures: Destruction complete after 0s
+aws_lb_listener_rule.api["booking-service"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/efda6cbddd2a6de6]
+aws_cloudwatch_metric_alarm.latency: Destruction complete after 0s
+aws_secretsmanager_secret_version.db_url["notification-service"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb|terraform-2026120114593513450000000e]
+aws_ecr_lifecycle_policy.svc["frontend"]: Destruction complete after 0s
+aws_secretsmanager_secret_version.internal: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb|terraform-20261201145016271200000008]
+aws_ecr_lifecycle_policy.svc["user-service"]: Destruction complete after 0s
+aws_secretsmanager_secret_version.db_url["notification-service"]: Destruction complete after 0s
+aws_secretsmanager_secret_version.internal: Destruction complete after 0s
+module.vpc.aws_route_table_association.public[0]: Destruction complete after 0s
+aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"]: Destroying... [id=campus-prod-frontend-unhealthy]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["notification-service"]: Destroying... [id=campus-prod-notification-service-unhealthy]
+aws_ecr_lifecycle_policy.svc["notification-service"]: Destroying... [id=campus/notification-service]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["user-service"]: Destroying... [id=campus-prod-user-service-unhealthy]
+module.vpc.aws_route.private_nat_gateway[0]: Destruction complete after 1s
+module.vpc.aws_route_table_association.private[1]: Destroying... [id=rtbassoc-0df8411cd44f01394]
+aws_lb_listener_rule.api["booking-service"]: Destruction complete after 1s
+module.vpc.aws_route.public_internet_gateway[0]: Destroying... [id=r-rtb-0ab058c36aacd7ad51080289494]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"]: Destruction complete after 1s
+aws_lb_listener_rule.api["user-service"]: Destruction complete after 1s
+aws_ecr_lifecycle_policy.svc["notification-service"]: Destruction complete after 1s
+aws_cloudwatch_metric_alarm.unhealthy_hosts["user-service"]: Destruction complete after 1s
+aws_cloudwatch_log_metric_filter.notification_failures: Destroying... [id=notification-failures]
+aws_secretsmanager_secret_version.jwt: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac|terraform-20261201145016267200000007]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["notification-service"]: Destruction complete after 1s
+module.vpc.aws_default_route_table.default[0]: Destroying... [id=rtb-0fd7e201683f5af6d]
+aws_lb_listener_rule.api["notification-service"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/dfaf0575b3d5351e]
+module.vpc.aws_default_route_table.default[0]: Destruction complete after 0s
+module.vpc.aws_route_table_association.private[0]: Destroying... [id=rtbassoc-06e1ced9eb7597f74]
+aws_cloudwatch_dashboard.main: Destroying... [id=campus-prod]
+aws_secretsmanager_secret_version.jwt: Destruction complete after 0s
+module.vpc.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-04e268e8129ea6b5c]
+aws_lb_listener_rule.api["notification-service"]: Destruction complete after 0s
+aws_ecs_service.svc["booking-service"]: Destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service]
+aws_cloudwatch_dashboard.main: Destruction complete after 0s
+aws_db_instance.main: Destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY]
+aws_cloudwatch_log_metric_filter.notification_failures: Destruction complete after 0s
+random_password.internal: Destroying... [id=none]
+random_password.internal: Destruction complete after 0s
+module.vpc.aws_nat_gateway.this[0]: Destroying... [id=nat-047b571f9c7760dde]
+module.vpc.aws_route_table_association.private[1]: Destruction complete after 0s
+random_password.jwt: Destroying... [id=none]
+random_password.jwt: Destruction complete after 0s
+module.vpc.aws_route_table_association.private[0]: Destruction complete after 0s
+module.vpc.aws_route_table.private[0]: Destroying... [id=rtb-0921fb7a12959ce50]
+module.vpc.aws_route.public_internet_gateway[0]: Destruction complete after 0s
+module.vpc.aws_route_table_association.public[1]: Destruction complete after 0s
+module.vpc.aws_route_table.public[0]: Destroying... [id=rtb-0ab058c36aacd7ad5]
+module.vpc.aws_route_table.private[0]: Destruction complete after 1s
+module.vpc.aws_route_table.public[0]: Destruction complete after 1s
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 10s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 10s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 10s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 10s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 10s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-047b571f9c7760dde, 10s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 20s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 20s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 20s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 20s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 20s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-047b571f9c7760dde, 20s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 30s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 30s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 30s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 30s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 30s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-047b571f9c7760dde, 30s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 40s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 40s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 40s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 40s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 40s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-047b571f9c7760dde, 40s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 50s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 50s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 50s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 50s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 50s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-047b571f9c7760dde, 50s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 1m0s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 1m0s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 1m0s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 1m0s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 1m0s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-047b571f9c7760dde, 1m0s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Destruction complete after 1m1s
+module.vpc.aws_eip.nat[0]: Destroying... [id=eipalloc-0012588079f5480bc]
+module.vpc.aws_eip.nat[0]: Destruction complete after 2s
+module.vpc.aws_internet_gateway.this[0]: Destroying... [id=igw-09e86a5fbd5b32f8e]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 1m10s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 1m10s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 1m10s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 1m10s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 1m10s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 10s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 1m20s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 1m20s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 1m20s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 1m20s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 1m20s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 20s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 1m30s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 1m30s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 1m30s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 1m30s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 1m30s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 30s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 1m40s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 1m40s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 1m40s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 1m40s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 1m40s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 40s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 1m50s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 1m50s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 1m50s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 1m50s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 1m50s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 50s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 2m0s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 2m0s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 2m0s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 2m0s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 2m0s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 1m0s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 2m10s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 2m10s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 2m10s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 2m10s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 2m10s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 1m10s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 2m20s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 2m20s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 2m20s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 2m20s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 2m20s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 1m20s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 2m30s elapsed]
+aws_ecs_service.svc["frontend"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend, 2m30s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 2m30s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 2m30s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 2m30s elapsed]
+aws_ecs_service.svc["frontend"]: Destruction complete after 2m31s
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 1m30s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 2m40s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 2m40s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 2m40s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 2m40s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 1m40s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 2m50s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 2m50s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 2m50s elapsed]
+aws_db_instance.main: Still destroying... [id=db-WTKGO23TX627G4Q7K4B43GKNMY, 2m50s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 1m50s elapsed]
+aws_db_instance.main: Destruction complete after 2m54s
+aws_db_subnet_group.main: Destroying... [id=campus-prod]
+random_password.db: Destroying... [id=none]
+aws_security_group.rds: Destroying... [id=sg-0ac54268ecd298c53]
+random_password.db: Destruction complete after 0s
+aws_db_subnet_group.main: Destruction complete after 0s
+aws_security_group.rds: Destruction complete after 1s
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 3m0s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 3m0s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 3m0s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 2m0s elapsed]
+aws_ecs_service.svc["notification-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service, 3m10s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 3m10s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 3m10s elapsed]
+aws_ecs_service.svc["notification-service"]: Destruction complete after 3m14s
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 2m10s elapsed]
+aws_ecs_service.svc["user-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service, 3m20s elapsed]
+aws_ecs_service.svc["booking-service"]: Still destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service, 3m20s elapsed]
+aws_ecs_service.svc["user-service"]: Destruction complete after 3m22s
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 2m20s elapsed]
+aws_ecs_service.svc["booking-service"]: Destruction complete after 3m23s
+aws_ecs_cluster.main: Destroying... [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/campus-prod]
+aws_cloudwatch_metric_alarm.target_5xx["user-service"]: Destroying... [id=campus-prod-user-service-5xx]
+aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490]
+aws_ecs_task_definition.svc["booking-service"]: Destroying... [id=campus-booking-service]
+aws_security_group.tasks: Destroying... [id=sg-0a660369465cf1df1]
+aws_ecs_task_definition.svc["user-service"]: Destroying... [id=campus-user-service]
+aws_ecs_task_definition.svc["frontend"]: Destroying... [id=campus-frontend]
+aws_ecs_task_definition.svc["notification-service"]: Destroying... [id=campus-notification-service]
+aws_cloudwatch_metric_alarm.target_5xx["booking-service"]: Destroying... [id=campus-prod-booking-service-5xx]
+aws_ecs_task_definition.svc["notification-service"]: Destruction complete after 0s
+module.vpc.aws_subnet.private[1]: Destroying... [id=subnet-04eb3810e7dd2bdb4]
+aws_ecs_task_definition.svc["booking-service"]: Destruction complete after 0s
+aws_cloudwatch_metric_alarm.target_5xx["notification-service"]: Destroying... [id=campus-prod-notification-service-5xx]
+aws_ecs_task_definition.svc["frontend"]: Destruction complete after 0s
+aws_ecs_task_definition.svc["user-service"]: Destruction complete after 0s
+aws_ecs_cluster.main: Destruction complete after 0s
+module.vpc.aws_subnet.private[0]: Destroying... [id=subnet-0f03a0b1de22baa3b]
+aws_secretsmanager_secret.db_url["booking-service"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp]
+aws_secretsmanager_secret.jwt: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac]
+aws_cloudwatch_metric_alarm.target_5xx["booking-service"]: Destruction complete after 0s
+aws_lb_listener.http: Destruction complete after 0s
+aws_cloudwatch_metric_alarm.target_5xx["user-service"]: Destruction complete after 0s
+aws_cloudwatch_log_group.svc["frontend"]: Destroying... [id=/ecs/campus-prod/frontend]
+aws_ecr_repository.svc["notification-service"]: Destroying... [id=campus/notification-service]
+aws_secretsmanager_secret.internal: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb]
+aws_cloudwatch_metric_alarm.target_5xx["notification-service"]: Destruction complete after 0s
+aws_cloudwatch_log_group.svc["user-service"]: Destroying... [id=/ecs/campus-prod/user-service]
+aws_secretsmanager_secret.jwt: Destruction complete after 1s
+aws_cloudwatch_log_group.svc["booking-service"]: Destroying... [id=/ecs/campus-prod/booking-service]
+aws_secretsmanager_secret.db_url["booking-service"]: Destruction complete after 1s
+aws_ecr_repository.svc["frontend"]: Destroying... [id=campus/frontend]
+aws_secretsmanager_secret.internal: Destruction complete after 1s
+aws_ecr_repository.svc["user-service"]: Destroying... [id=campus/user-service]
+aws_cloudwatch_log_group.svc["frontend"]: Destruction complete after 1s
+aws_secretsmanager_secret.db_url["user-service"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8]
+aws_cloudwatch_log_group.svc["booking-service"]: Destruction complete after 0s
+aws_cloudwatch_log_group.svc["notification-service"]: Destroying... [id=/ecs/campus-prod/notification-service]
+aws_cloudwatch_log_group.svc["user-service"]: Destruction complete after 1s
+aws_ecr_repository.svc["booking-service"]: Destroying... [id=campus/booking-service]
+module.vpc.aws_subnet.private[0]: Destruction complete after 1s
+aws_secretsmanager_secret.db_url["notification-service"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb]
+aws_secretsmanager_secret.db_url["user-service"]: Destruction complete after 0s
+aws_lb.main: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae]
+module.vpc.aws_subnet.private[1]: Destruction complete after 1s
+aws_sns_topic.alarms: Destroying... [id=arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms]
+aws_security_group.tasks: Destruction complete after 1s
+aws_lb_target_group.svc["notification-service"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703]
+aws_ecr_repository.svc["frontend"]: Destruction complete after 0s
+aws_ecr_repository.svc["notification-service"]: Destruction complete after 1s
+aws_lb_target_group.svc["frontend"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd]
+aws_lb_target_group.svc["user-service"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f]
+aws_cloudwatch_log_group.svc["notification-service"]: Destruction complete after 0s
+aws_lb_target_group.svc["booking-service"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401]
+aws_secretsmanager_secret.db_url["notification-service"]: Destruction complete after 0s
+aws_ecr_repository.svc["user-service"]: Destruction complete after 0s
+aws_lb_target_group.svc["notification-service"]: Destruction complete after 0s
+aws_ecr_repository.svc["booking-service"]: Destruction complete after 0s
+aws_lb_target_group.svc["user-service"]: Destruction complete after 0s
+aws_lb_target_group.svc["frontend"]: Destruction complete after 0s
+aws_sns_topic.alarms: Destruction complete after 1s
+aws_lb_target_group.svc["booking-service"]: Destruction complete after 1s
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-09e86a5fbd5b32f8e, 2m30s elapsed]
+aws_lb.main: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...ancer/app/campus-prod/11f945b66d0da2ae, 10s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Destruction complete after 2m37s
+aws_lb.main: Destruction complete after 18s
+aws_security_group.alb: Destroying... [id=sg-053a4d7016f12a22a]
+module.vpc.aws_subnet.public[0]: Destroying... [id=subnet-0dc37733a72ddd8d5]
+module.vpc.aws_subnet.public[1]: Destroying... [id=subnet-0211bd05c1de30df8]
+module.vpc.aws_subnet.public[0]: Destruction complete after 1s
+module.vpc.aws_subnet.public[1]: Destruction complete after 1s
+aws_security_group.alb: Destruction complete after 1s
+module.vpc.aws_vpc.this[0]: Destroying... [id=vpc-0c8551e71a9079489]
+module.vpc.aws_vpc.this[0]: Destruction complete after 1s
+
+Destroy complete! Resources: 79 destroyed.

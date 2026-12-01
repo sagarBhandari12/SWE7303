@@ -1,0 +1,16 @@
+# MON01 (attempt 2): notification-service outage -> NotificationFailures alarm (2026-12-01T17:19:31Z)
+alarm before: OK
+notification-service desiredCount -> 0
+17:19:49 ALB now returns 503 for /api/notifications/health (outage real)
+17:19:54 bookings during the outage: HTTP [201, 201, 201, 201, 201, 201] (graceful degradation)
+17:20:26 alarm state: ALARM
+Threshold Crossed: 1 datapoint [6.0 (01/12/26 17:15:00)] was greater than or equal to the threshold (3.0).
+## booking-service WARNING log lines (CloudWatch Logs)
+{"timestamp": "2026-12-01T17:19:52.538478+00:00", "level": "WARNING", "service": "booking-service", "version": "d393847644b1", "message": "notification failed: HTTPStatusError", "request_id": "ba5ea3fa-4402-4447-aa6f-73c
+{"timestamp": "2026-12-01T17:19:52.772618+00:00", "level": "WARNING", "service": "booking-service", "version": "d393847644b1", "message": "notification failed: HTTPStatusError", "request_id": "25893260-8572-490d-bbea-6a2
+{"timestamp": "2026-12-01T17:19:52.978416+00:00", "level": "WARNING", "service": "booking-service", "version": "d393847644b1", "message": "notification failed: HTTPStatusError", "request_id": "93f835e9-bb32-4386-87bc-dd9
+{"timestamp": "2026-12-01T17:19:53.191352+00:00", "level": "WARNING", "service": "booking-service", "version": "d393847644b1", "message": "notification failed: HTTPStatusError", "request_id": "5ba308ba-5850-4d45-b959-55f
+{"timestamp": "2026-12-01T17:19:53.407187+00:00", "level": "WARNING", "service": "booking-service", "version": "d393847644b1", "message": "notification failed: HTTPStatusError", "request_id": "75dd4342-8bcc-42b6-85fc-edc
+{"timestamp": "2026-12-01T17:19:54.150842+00:00", "level": "WARNING", "service": "booking-service", "version": "d393847644b1", "message": "notification failed: HTTPStatusError", "request_id": "0ad7ee31-747f-4af1-a220-c4b
+notification-service desiredCount -> 1
+17:21:17 restored: {"status":"ok","service":"notification-service","version":"d393847644b1"}

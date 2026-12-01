@@ -4,14 +4,14 @@ random_password.internal: Refreshing state... [id=none]
 data.aws_availability_zones.available: Reading...
 aws_ecr_repository.svc["frontend"]: Refreshing state... [id=campus/frontend]
 aws_ecr_repository.svc["user-service"]: Refreshing state... [id=campus/user-service]
-aws_secretsmanager_secret.jwt: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/jwt-secret-aLDZac]
+aws_secretsmanager_secret.jwt: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac]
 aws_ecr_repository.svc["notification-service"]: Refreshing state... [id=campus/notification-service]
 aws_ecr_repository.svc["booking-service"]: Refreshing state... [id=campus/booking-service]
-aws_secretsmanager_secret.internal: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/internal-api-key-qNT3Xb]
+aws_secretsmanager_secret.internal: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb]
 module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0c8551e71a9079489]
-aws_sns_topic.alarms: Refreshing state... [id=arn:aws:sns:us-east-1:750623320562:campus-prod-alarms]
+aws_sns_topic.alarms: Refreshing state... [id=arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms]
 data.aws_caller_identity.current: Reading...
-data.aws_caller_identity.current: Read complete after 0s [id=750623320562]
+data.aws_caller_identity.current: Read complete after 0s [id=<ACCOUNT_ID>]
 aws_cloudwatch_log_group.svc["notification-service"]: Refreshing state... [id=/ecs/campus-prod/notification-service]
 aws_cloudwatch_log_group.svc["user-service"]: Refreshing state... [id=/ecs/campus-prod/user-service]
 aws_cloudwatch_log_group.svc["booking-service"]: Refreshing state... [id=/ecs/campus-prod/booking-service]
@@ -19,11 +19,11 @@ aws_cloudwatch_log_group.svc["frontend"]: Refreshing state... [id=/ecs/campus-pr
 data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
 data.aws_iam_policy_document.ecs_assume: Reading...
 data.aws_iam_policy_document.ecs_assume: Read complete after 0s [id=1077804475]
-aws_secretsmanager_secret.db_url["user-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/user-service/database-url-pEVJJ8]
-aws_secretsmanager_secret.db_url["booking-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/booking-service/database-url-teL4Fp]
-aws_secretsmanager_secret.db_url["notification-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/notification-service/database-url-mLAdJb]
-aws_secretsmanager_secret_version.jwt: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/jwt-secret-aLDZac|terraform-20261201145016267200000007]
-aws_secretsmanager_secret_version.internal: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/internal-api-key-qNT3Xb|terraform-20261201145016271200000008]
+aws_secretsmanager_secret.db_url["user-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8]
+aws_secretsmanager_secret.db_url["booking-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp]
+aws_secretsmanager_secret.db_url["notification-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb]
+aws_secretsmanager_secret_version.jwt: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac|terraform-20261201145016267200000007]
+aws_secretsmanager_secret_version.internal: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb|terraform-20261201145016271200000008]
 aws_cloudwatch_metric_alarm.notification_failures: Refreshing state... [id=campus-prod-notification-failures]
 aws_ecr_lifecycle_policy.svc["frontend"]: Refreshing state... [id=campus/frontend]
 aws_ecr_lifecycle_policy.svc["user-service"]: Refreshing state... [id=campus/user-service]
@@ -34,11 +34,11 @@ module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-015f57
 module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0fd7e201683f5af6d]
 aws_security_group.alb: Refreshing state... [id=sg-053a4d7016f12a22a]
 module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0f03a0b1de22baa3b]
-aws_lb_target_group.svc["user-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f]
+aws_lb_target_group.svc["user-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f]
 module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-04eb3810e7dd2bdb4]
-aws_lb_target_group.svc["frontend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-frontend/26c2a588975a32bd]
-aws_lb_target_group.svc["notification-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-notification-service/4a30a9969f0e1703]
-aws_lb_target_group.svc["booking-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-booking-service/67093396c5910401]
+aws_lb_target_group.svc["frontend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd]
+aws_lb_target_group.svc["notification-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703]
+aws_lb_target_group.svc["booking-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401]
 module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0d348c9d18393553f]
 module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-0ab058c36aacd7ad5]
 module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0dc37733a72ddd8d5]
@@ -48,7 +48,7 @@ module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0921fb7a12959
 aws_security_group.tasks: Refreshing state... [id=sg-0a660369465cf1df1]
 module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0321cb65a9590bd54]
 module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-04e268e8129ea6b5c]
-aws_lb.main: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:loadbalancer/app/campus-prod/11f945b66d0da2ae]
+aws_lb.main: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae]
 aws_db_subnet_group.main: Refreshing state... [id=campus-prod]
 module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0df8411cd44f01394]
 module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-06e1ced9eb7597f74]
@@ -62,7 +62,7 @@ aws_cloudwatch_metric_alarm.target_5xx["notification-service"]: Refreshing state
 aws_cloudwatch_metric_alarm.target_5xx["booking-service"]: Refreshing state... [id=campus-prod-booking-service-5xx]
 aws_cloudwatch_metric_alarm.target_5xx["user-service"]: Refreshing state... [id=campus-prod-user-service-5xx]
 aws_cloudwatch_metric_alarm.unhealthy_hosts["booking-service"]: Refreshing state... [id=campus-prod-booking-service-unhealthy]
-aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490]
 aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"]: Refreshing state... [id=campus-prod-frontend-unhealthy]
 aws_cloudwatch_metric_alarm.unhealthy_hosts["notification-service"]: Refreshing state... [id=campus-prod-notification-service-unhealthy]
 aws_ecs_task_definition.svc["booking-service"]: Refreshing state... [id=campus-booking-service]
@@ -71,12 +71,12 @@ aws_ecs_task_definition.svc["notification-service"]: Refreshing state... [id=cam
 aws_ecs_task_definition.svc["user-service"]: Refreshing state... [id=campus-user-service]
 module.vpc.aws_route.private_nat_gateway[0]: Refreshing state... [id=r-rtb-0921fb7a12959ce501080289494]
 aws_db_instance.main: Refreshing state... [id=db-WTKGO23TX627G4Q7K4B43GKNMY]
-aws_lb_listener_rule.api["booking-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/efda6cbddd2a6de6]
-aws_lb_listener_rule.api["user-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/775e1251e650b9be]
-aws_lb_listener_rule.api["notification-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/dfaf0575b3d5351e]
-aws_secretsmanager_secret_version.db_url["notification-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/notification-service/database-url-mLAdJb|terraform-2026120114593513450000000e]
-aws_secretsmanager_secret_version.db_url["user-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/user-service/database-url-pEVJJ8|terraform-2026120114593513430000000d]
-aws_secretsmanager_secret_version.db_url["booking-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/booking-service/database-url-teL4Fp|terraform-2026120114593513300000000c]
+aws_lb_listener_rule.api["booking-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/efda6cbddd2a6de6]
+aws_lb_listener_rule.api["user-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/775e1251e650b9be]
+aws_lb_listener_rule.api["notification-service"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/dfaf0575b3d5351e]
+aws_secretsmanager_secret_version.db_url["notification-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb|terraform-2026120114593513450000000e]
+aws_secretsmanager_secret_version.db_url["user-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8|terraform-2026120114593513430000000d]
+aws_secretsmanager_secret_version.db_url["booking-service"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp|terraform-2026120114593513300000000c]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -270,7 +270,7 @@ Terraform will perform the following actions:
       + load_balancer {
           + container_name   = "booking-service"
           + container_port   = 8000
-          + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-booking-service/67093396c5910401"
+          + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401"
             # (1 unchanged attribute hidden)
         }
 
@@ -307,7 +307,7 @@ Terraform will perform the following actions:
           + "ManagedBy"   = "terraform"
           + "Project"     = "campus-appointments"
         }
-      + task_definition                    = "arn:aws:ecs:us-east-1:750623320562:task-definition/campus-frontend:1"
+      + task_definition                    = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-frontend:1"
       + triggers                           = (known after apply)
       + wait_for_steady_state              = false
 
@@ -319,7 +319,7 @@ Terraform will perform the following actions:
       + load_balancer {
           + container_name   = "frontend"
           + container_port   = 8080
-          + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-frontend/26c2a588975a32bd"
+          + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd"
             # (1 unchanged attribute hidden)
         }
 
@@ -356,7 +356,7 @@ Terraform will perform the following actions:
           + "ManagedBy"   = "terraform"
           + "Project"     = "campus-appointments"
         }
-      + task_definition                    = "arn:aws:ecs:us-east-1:750623320562:task-definition/campus-notification-service:1"
+      + task_definition                    = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-notification-service:1"
       + triggers                           = (known after apply)
       + wait_for_steady_state              = false
 
@@ -376,7 +376,7 @@ Terraform will perform the following actions:
       + load_balancer {
           + container_name   = "notification-service"
           + container_port   = 8000
-          + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-notification-service/4a30a9969f0e1703"
+          + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703"
             # (1 unchanged attribute hidden)
         }
 
@@ -413,7 +413,7 @@ Terraform will perform the following actions:
           + "ManagedBy"   = "terraform"
           + "Project"     = "campus-appointments"
         }
-      + task_definition                    = "arn:aws:ecs:us-east-1:750623320562:task-definition/campus-user-service:1"
+      + task_definition                    = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-user-service:1"
       + triggers                           = (known after apply)
       + wait_for_steady_state              = false
 
@@ -433,7 +433,7 @@ Terraform will perform the following actions:
       + load_balancer {
           + container_name   = "user-service"
           + container_port   = 8000
-          + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f"
+          + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f"
             # (1 unchanged attribute hidden)
         }
 
@@ -451,8 +451,8 @@ Terraform will perform the following actions:
 
   # aws_ecs_task_definition.svc["booking-service"] must be replaced
 -/+ resource "aws_ecs_task_definition" "svc" {
-      ~ arn                      = "arn:aws:ecs:us-east-1:750623320562:task-definition/campus-booking-service:1" -> (known after apply)
-      ~ arn_without_revision     = "arn:aws:ecs:us-east-1:750623320562:task-definition/campus-booking-service" -> (known after apply)
+      ~ arn                      = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:1" -> (known after apply)
+      ~ arn_without_revision     = "arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service" -> (known after apply)
       ~ container_definitions    = jsonencode(
           ~ [
               ~ {
@@ -497,17 +497,17 @@ aws_ecs_task_definition.svc["booking-service"]: Destruction complete after 1s
 aws_ecs_task_definition.svc["booking-service"]: Creating...
 aws_ecs_task_definition.svc["booking-service"]: Creation complete after 0s [id=campus-booking-service]
 aws_ecs_cluster.main: Still creating... [10s elapsed]
-aws_ecs_cluster.main: Creation complete after 12s [id=arn:aws:ecs:us-east-1:750623320562:cluster/campus-prod]
+aws_ecs_cluster.main: Creation complete after 12s [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/campus-prod]
 aws_cloudwatch_dashboard.main: Creating...
 aws_ecs_service.svc["notification-service"]: Creating...
 aws_ecs_service.svc["user-service"]: Creating...
 aws_ecs_service.svc["booking-service"]: Creating...
 aws_ecs_service.svc["frontend"]: Creating...
 aws_cloudwatch_dashboard.main: Creation complete after 0s [id=campus-prod]
-aws_ecs_service.svc["user-service"]: Creation complete after 1s [id=arn:aws:ecs:us-east-1:750623320562:service/campus-prod/user-service]
-aws_ecs_service.svc["notification-service"]: Creation complete after 1s [id=arn:aws:ecs:us-east-1:750623320562:service/campus-prod/notification-service]
-aws_ecs_service.svc["frontend"]: Creation complete after 1s [id=arn:aws:ecs:us-east-1:750623320562:service/campus-prod/frontend]
-aws_ecs_service.svc["booking-service"]: Creation complete after 1s [id=arn:aws:ecs:us-east-1:750623320562:service/campus-prod/booking-service]
+aws_ecs_service.svc["user-service"]: Creation complete after 1s [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/user-service]
+aws_ecs_service.svc["notification-service"]: Creation complete after 1s [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/notification-service]
+aws_ecs_service.svc["frontend"]: Creation complete after 1s [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/frontend]
+aws_ecs_service.svc["booking-service"]: Creation complete after 1s [id=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:service/campus-prod/booking-service]
 
 Apply complete! Resources: 7 added, 0 changed, 1 destroyed.
 
@@ -516,10 +516,10 @@ Outputs:
 alb_url = "http://campus-prod-1795750650.us-east-1.elb.amazonaws.com"
 dashboard_url = "https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=campus-prod"
 ecr_repositories = {
-  "booking-service" = "750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service"
-  "frontend" = "750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/frontend"
-  "notification-service" = "750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service"
-  "user-service" = "750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/user-service"
+  "booking-service" = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service"
+  "frontend" = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/frontend"
+  "notification-service" = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service"
+  "user-service" = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/user-service"
 }
 ecs_cluster_name = "campus-prod"
 private_subnet_ids = [

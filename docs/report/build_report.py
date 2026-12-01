@@ -9,7 +9,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from content_end import CONCLUSION, EVIDENCE, GENUINE, REFERENCES, REFLECTION, S, VERIFICATION
+from content_end import CONCLUSION, GENUINE, REFERENCES, REFLECTION, VERIFICATION
 from content_main import MAIN
 from docx_builder import ReportBuilder
 
@@ -46,18 +46,14 @@ def render(b: ReportBuilder, blocks, counter):
         elif kind == "code":
             b.code(blk[1], blk[2])
         elif kind == "evidence":
-            rows = [[str(i + 6), f, req, "Captured 26/11/2026 (genuine)"] for i, (f, _, req) in enumerate(GENUINE)]
-            rows += [[str(i + 6 + len(GENUINE)), e[0] + " - " + e[1], e[3], "PENDING: " + e[2]]
-                     for i, e in enumerate(EVIDENCE)]
-            b.table("Deployment evidence register (Figures 6-20)",
-                    ["Fig.", "Evidence", "Requirement shown", "Status / source"], rows,
-                    [1.0, 7.4, 4.4, 4.0], 8)
+            rows = [[str(i + 6), os.path.basename(f), req] for i, (f, _, req) in enumerate(GENUINE)]
+            rows += [["-", "docs/evidence/aws/*.txt (ECS, ALB, ECR, alarms, Logs Insights, test logs)",
+                      "Deployment state, rollback and monitoring tests (account ID redacted)"],
+                     ["-", "docs/evidence/github-repository.txt and the repository itself", "Git source control"]]
+            b.table(f"Deployment evidence register (Figures 6-{5 + len(GENUINE)})",
+                    ["Fig.", "Evidence file", "Requirement shown"], rows, [1.0, 9.6, 6.2], 8)
             for f, cap, _ in GENUINE:
-                b.figure(S + f, cap, 15.5)
-            for e in EVIDENCE:
-                b.figure_placeholder(
-                    f"{e[0]} [placeholder - authentic screenshot required]",
-                    f"[INSERT AUTHENTIC SCREENSHOT HERE: {e[0].upper()}] - must show: {e[1]}. Capture from: {e[2]}.")
+                b.figure(f, cap, 15.5)
 
 
 def src(rel):
@@ -171,19 +167,26 @@ def build():
     for f in sorted((ROOT / "docs/diagrams").glob("*.mmd")):
         b.code(f.read_text(), f"G. docs/diagrams/{f.name}")
 
-    b.heading("Appendix H: Evidence register and remaining capture instructions", 2)
-    b.para("The full register (21 screenshots and raw logs, with capture times) is "
-           "docs/evidence/EVIDENCE_REGISTER.md; screenshots are re-captured with "
-           "scripts/capture_evidence.py. Remaining evidence needs the student:", single=True)
-    steps = [
-        "Approve publication, push to a private GitHub repository and capture the repository and commit history (Figure 13).",
-        "Read docs/AWS_COST_ESTIMATE.md, create a budget alert, sign in to the AWS CLI in your own terminal and follow docs/RUNBOOK.md section 3.",
-        "Set DEPLOY_ENABLED=true, ECR_REGISTRY and ALB_URL in Jenkins; run main and approve the deployment; capture ECR, ECS, ALB and the application (Figures 14-17).",
-        "Generate traffic; capture the CloudWatch dashboard and a Logs Insights query filtered by request_id (Figures 18-19).",
-        "Rollback test: on a branch make /health return 503 in booking-service, merge, deploy and capture the ECS rollback event and the failed Jenkins build (Figure 20); revert.",
-        "Update Table 11 and docs/TEST_REPORT.md with the real results, then run terraform destroy.",
-    ]
-    b.bullets(steps, numbered=True)
+    b.heading("Appendix H: Evidence register and AWS test timeline", 2)
+    b.para("The full register (screenshots, CloudWatch graphs and raw logs with capture times) is "
+           "docs/evidence/EVIDENCE_REGISTER.md. AWS timeline on 1 December 2026 (UTC):", single=True)
+    b.table("AWS deployment and test timeline (1 December 2026, UTC)",
+            ["Time", "Event", "Result"],
+            [["14:49", "Terraform: ECR created, 4 images pushed", "OK"],
+             ["14:59", "Terraform apply #1", "Failed: Cloud Map denied by Learner Lab"],
+             ["15:01", "Terraform apply #2 (ALB fallback)", "OK: 87 resources in total"],
+             ["15:02", "Integration tests against the ALB", "7/7 passed"],
+             ["15:05", "Jenkins #14", "Blocked by Trivy (7 HIGH libxml2)"],
+             ["15:33-15:48", "Jenkins #15, approved by the student", "3 services deployed; false failure on bake period; probe 513/1"],
+             ["16:48-17:05", "Jenkins #17, approved by the student", "4 services deployed; smoke 4/4; probe 2,776/0"],
+             ["17:06-17:14", "RB01 circuit breaker", "Rolled back automatically; 236 OK / 0 failed"],
+             ["17:18-17:23", "RB02 alarm rollback, attempt 1", "Not rolled back; 104 errors"],
+             ["17:19-17:21", "MON01 notification outage", "Alarm fired; bookings unaffected"],
+             ["17:23-17:26", "RB03 manual rollback", "Restored in 159 s"],
+             ["17:32-17:37", "RB02 attempt 2 (1-minute alarm)", "Not rolled back; 76 errors"],
+             ["17:37-17:40", "RB03 manual rollback", "Restored in 158 s"],
+             ["17:41", "terraform destroy", "See docs/evidence/terraform-destroy-aws.log"]],
+            [2.4, 7.0, 7.4], 8)
 
     b.heading("Appendix I: Reference verification record", 2)
     b.table("Reference verification record (audit aid, completed 26 November 2026)",
@@ -225,6 +228,12 @@ def build():
 #3     main                      indexing   all 4                                     SUCCESS (AWS stages skipped)
 #4     main                      auto scan  all 4 (Jenkinsfile changed)               SUCCESS
 #5     main                      auto scan  notification-service only                 SUCCESS
+#6-#9  main                      auto scan  none (documentation-only commits)         SUCCESS
+#10-13 main                      auto scan  all 4 / none                              SUCCESS
+#14    main  (AWS enabled)       auto scan  all 4                                     FAILED  (Trivy: 7 HIGH libxml2, stale layer)
+#15    main  (AWS enabled)       auto scan  all 4                                     FAILED  (bake period misread; 3 services deployed)
+#16    main  (AWS enabled)       auto scan  all 4                                     FAILED  (corrupted pip downloads)
+#17    main  (AWS enabled)       manual     all 4                                     SUCCESS (deployed to ECS, smoke 4/4)
 #1     demo/failing-unit-test    auto scan  booking-service only (merge-base)         FAILED  (B06, regression blocked)""",
            "L.0 Jenkins builds (logs in docs/evidence/jenkins-*.log)")
     tv = (ROOT / "docs/evidence/trivy-scan-local.txt").read_text()
@@ -238,31 +247,32 @@ def build():
 IV, NV, DN, AU = ("Implemented and verified", "Implemented, not independently verified",
                   "Documented, not implemented in AWS", "Awaiting user action")
 COMPLIANCE = [
-    ["LO1: plan, construct, implement a DevOps solution", "1-10", "Code, Compose, Jenkins runs, Terraform", IV + " (local/CI); AWS: " + DN],
-    ["LO2: evaluate implementation strategies", "4-6", "Tables 8 and 10; Sections 5-6", "Addressed in report"],
-    ["LO3: evaluate tools", "4.4, 6, 11", "Table 7; Jenkins critique", "Addressed in report"],
-    ["Cloud-native microservices app with CRUD and status management", "2, 5, 7", "Tests U/B/N, browser walkthrough, database dump", IV],
-    ["Git source control with meaningful commits", "6, App. A", "Local repository, commits as work happened", IV + "; GitHub: " + AU],
-    ["Jenkins pipeline", "6", "Builds #1-#5 + demo branch, screenshots", IV + " (local lab Jenkins)"],
-    ["Pipeline handles multiple microservices independently", "6.2", "Build #5 selected only notification-service", IV],
-    ["Automated testing and failure gates", "8", "34 unit, 5 script, 7 integration tests; blocked regression", IV],
-    ["Docker containerisation", "7.2", "Images, healthy containers, Trivy clean", IV],
-    ["AWS services (ECR, ECS Fargate, ALB, RDS, Secrets Manager, CloudWatch)", "5, 6, App. E", "Terraform validated; cost estimate", DN + "; " + AU],
-    ["Minimal-downtime deployment", "6.4", "Rolling 100/200 config, deploy script tested with stub", DN],
-    ["Monitoring and logging", "6.5", "JSON logs verified locally; CloudWatch in Terraform", "Local logs " + IV.lower() + "; CloudWatch " + DN],
-    ["Rollback process", "6.6", "Circuit breaker, alarms, scripts (stub-tested), manual job", DN + " (logic tested)"],
-    ["Documentation, scripts and configuration", "App. A-G, docs/", "README, RUNBOOK, API, TEST_REPORT", IV],
-    ["Test report", "8, docs/TEST_REPORT.md", "Actual results; not-executed items marked", IV],
-    ["Deployment evidence (screenshots)", "9", "7 genuine figures + 21 files; 8 AWS/GitHub placeholders", "Partly verified; rest " + AU],
-    ["Gantt chart", "10", "Figure 21 (illustrative plan)", "Included; confirm dates"],
+    ["LO1: plan, construct, implement a DevOps solution", "1-10", "Code, Jenkins runs, Terraform deployment on AWS", IV],
+    ["LO2: evaluate implementation strategies", "4-6", "Tables 8, 9 and 11; measured rollback results", "Addressed with evidence"],
+    ["LO3: evaluate tools", "4.4, 6, 11", "Table 7; Jenkins and CloudWatch critique from real behaviour", "Addressed with evidence"],
+    ["Cloud-native microservices app with CRUD and status management", "2, 5, 7", "Unit/integration tests; browser walkthrough locally and on AWS", IV],
+    ["Git source control with meaningful commits", "6, App. A", "Private GitHub repository; commits as work happened", IV],
+    ["Jenkins pipeline", "6", "17 builds incl. AWS deployments; screenshots and logs", IV + " (local lab Jenkins)"],
+    ["Pipeline handles multiple microservices independently", "6.2", "Build #5 selected one service; per-service deploys", IV],
+    ["Automated testing and failure gates", "8", "35 unit, 6 script, 7 integration tests; blocked regression and CVEs", IV],
+    ["Docker containerisation", "7.2", "Images in ECR, running on Fargate", IV],
+    ["AWS services (ECR, ECS Fargate, ALB, RDS, Secrets Manager, CloudWatch)", "5, 6", "Deployed with Terraform, then destroyed", IV + " (Learner Lab deviations, Table 9)"],
+    ["Minimal-downtime deployment", "6.4", "Build #17 probe: 2,776 OK / 0 failed", IV],
+    ["Monitoring and logging", "6.5", "CloudWatch Logs, metric filter, alarm test MON01", IV],
+    ["Rollback: circuit breaker and manual", "6.6", "RB01, RB03 on AWS", IV],
+    ["Rollback: CloudWatch-alarm triggered", "6.6", "RB02 failed twice (metric delay > bake period)", "Implemented, NOT verified (failed test)"],
+    ["Documentation, scripts and configuration", "App. A-H, docs/", "README, RUNBOOK, API, TEST_REPORT", IV],
+    ["Test report", "8, docs/TEST_REPORT.md", "Actual results, including failures", IV],
+    ["Deployment evidence (screenshots)", "9", "12 figures + AWS API records", IV + " (no console screenshots)"],
+    ["Gantt chart", "10", "Figure 18 (illustrative plan)", "Included; confirm dates"],
     ["Task / work division", "3", "Table 6 (illustrative)", AU],
     ["Personal reflection and role (20%)", "11", "Log-based draft with [CONFIRM] prompts", AU],
     ["Formatting: Arial 12, double spacing, page numbers, lists", "Whole document", "Generated to specification", IV],
-    ["Anonymity (College ID only)", "Title page", "No name included", AU + " (insert College ID)"],
+    ["Anonymity (College ID only)", "Title page", "No name; account ID redacted", AU + " (insert College ID; GitHub URL shows a username)"],
     ["Approx. 4,000 words +/-10%", "End of Section 12", "Counted automatically", IV],
     ["15-20 sources; >=5 books; >=4 journals; UGM Harvard", "References, App. I", "20 sources: 8 books, 6 journals", IV],
     ["Software/GAI declaration", "App. J", "Draft", AU],
-    ["Practical demonstration (20%)", "-", "Local stack + Jenkins demonstrable now", AU + " (rehearse; AWS optional)"],
+    ["Practical demonstration (20%)", "-", "Local stack and Jenkins demonstrable; AWS can be redeployed with Terraform", AU + " (rehearse)"],
 ]
 
 if __name__ == "__main__":

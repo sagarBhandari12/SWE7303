@@ -1,0 +1,7 @@
+# RB03 (second use): manual rollback after RB02 attempt 2 (2026-12-01T17:37:21Z)
+before: taskDef=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:7  served={"detail":"fault injected: errors"}
+Rolling back booking-service to campus-booking-service:4
+Rollback of booking-service complete.
+after:  taskDef=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:4  served={"status":"ok","service":"booking-service","version":"d393847644b1"}
+time to restore: 158 s
+alarm now: ALARM	2026-12-01T17:37:45.719000+00:00

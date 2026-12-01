@@ -1,0 +1,6 @@
+# RB03: manual rollback after a bad release was found in production (2026-12-01T17:23:26Z)
+before: taskDef=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:6  served={"detail":"fault injected: errors"}
+Rolling back booking-service to campus-booking-service:4
+Rollback of booking-service complete.
+after:  taskDef=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:4  served={"status":"ok","service":"booking-service","version":"d393847644b1"}
+time to restore: 159 s

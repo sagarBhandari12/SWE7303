@@ -1,6 +1,6 @@
 # Test report – Campus Appointments
 
-Generated from actual executions on 26 Nov 2026. The **Actor** column shows who ran each test: AI = the Claude agent on the student's workstation, Jenkins = the
+Generated from actual executions on 26 Nov 2026 (local, Jenkins) and 1 Dec 2026 (AWS Academy Learner Lab, us-east-1). The **Actor** column shows who ran each test: AI = the Claude agent on the student's workstation, Jenkins = the
 local lab Jenkins pipeline. No result here has been typed in by hand without an execution behind it. Tests that could not run are
 marked **Not executed**, with the reason.
 
@@ -8,11 +8,11 @@ marked **Not executed**, with the reason.
 
 | Suite | Count | Result | Where executed | Evidence |
 |---|---|---|---|---|
-| user-service unit/API | 9 | 9 passed, coverage 94% | Local + Jenkins #3–#4 | `evidence/unit-tests-and-static-analysis-local.txt`, `jenkins-build-3-SUCCESS.log` |
-| booking-service unit/API | 17 | 17 passed, coverage 92% | Local + Jenkins #3–#4 | same |
-| notification-service unit/API | 8 | 8 passed, coverage 92% | Local + Jenkins #5 | `jenkins-build-5-SUCCESS-selective-notification-only.log` |
-| Deploy/rollback script logic (stub AWS CLI) | 5 | 5 passed | Local + Jenkins #4–#5 | `deploy-script-logic-tests-local.txt` |
-| Integration (full stack, PostgreSQL) | 7 | 7 passed | Local + Jenkins #3–#5 | `integration-tests-local.txt`, Jenkins logs |
+| user-service unit/API | 9 | 9 passed, coverage 88% | Local + Jenkins #3–#4 | `evidence/unit-tests-and-static-analysis-local.txt`, `jenkins-build-3-SUCCESS.log` |
+| booking-service unit/API | 18 | 18 passed, coverage 88% | Local + Jenkins #3–#4 | same |
+| notification-service unit/API | 8 | 8 passed, coverage 85% | Local + Jenkins #5 | `jenkins-build-5-SUCCESS-selective-notification-only.log` |
+| Deploy/rollback script logic (stub AWS CLI) | 6 | 6 passed | Local + Jenkins #4–#5 | `deploy-script-logic-tests-local.txt` |
+| Integration (full stack, PostgreSQL) | 7 | 7 passed | Local, Jenkins and **against AWS** (RDS) | `integration-tests-local.txt`, Jenkins logs |
 | Static analysis (ruff, Bandit) | – | 0 findings | Local + Jenkins | unit-tests file |
 | Dependency audit (pip-audit) | 3 files | initial **FAIL** → 0 known vulnerabilities | Local + Jenkins | `pip-audit-initial-failure.txt` |
 | Image scan (Trivy HIGH/CRITICAL, fixable) | 4 images | initial **FAIL** → 0 | Local + Jenkins | `trivy-scan-initial-failure.txt`, `trivy-scan-local.txt` |
@@ -43,15 +43,16 @@ marked **Not executed**, with the reason.
 | P04 | Failing test blocks the pipeline | `demo/failing-unit-test` branch removes the double-booking check | Stops at unit tests; no image built | B06 failed (201 ≠ 409); 7 later stages skipped; nothing built | Pass | EV-J10, branch log |
 | P05 | Lint/config regression caught | Jenkins #1 | Build fails | FAILED (ruff I001) → fixed | Pass (defect found) | build-1 log |
 | P06 | Start-up race caught | Jenkins #2 | Build fails | FAILED (UniqueViolation) → fixed | Pass (defect found) | build-2 logs |
-| DEP01 | ECR push and rolling deployment on ECS | Jenkins `main` with `DEPLOY_ENABLED=true` | 100% capacity kept | – | **Not executed**: no AWS access authorised | – |
-| DEP02 | Smoke tests against the ALB | pytest -m smoke | Pass | – | **Not executed**: as above | – |
-| RB01 | Circuit-breaker rollback | Deploy an image whose health check fails | ECS rolls back | – | **Not executed**: as above | – |
-| RB02 | Alarm-based rollback | Deploy a version returning 5xx | Alarm → rollback | – | **Not executed**: as above | – |
-| RB03 | Manual rollback job | `Jenkinsfile.rollback` | Previous revision serving | – | **Not executed**: as above | – |
-| MON01 | CloudWatch alarm on notification failures | Stop notification-service in AWS | Alarm + SNS e-mail | – | **Not executed**: as above | – |
+| DEP01 | ECR push and rolling deployment on ECS | Jenkins #17 on `main` (DEPLOY_ENABLED), approved by the student | 4 services, capacity kept | SUCCESS; availability probe 2,776 OK / 0 failed (#15: 513 OK / 1 timeout) | Pass | `jenkins-build-17-deploy-to-aws.log`, `zero-downtime-probe-build-17.txt` |
+| DEP02 | Smoke tests against the ALB | pytest -m smoke | Pass | 4/4 passed | Pass | build #17 log |
+| AWS-I | Integration suite against the ALB | pytest tests/integration | 7/7 | 7/7 passed | Pass | `integration-tests-aws.txt` |
+| RB01 | Circuit-breaker rollback | Release with FAULT_INJECTION=unhealthy | ECS rolls back by itself | Rolled back after 3 failed tasks (17:14:00); users 236 OK / 0 failed | Pass | `aws/rollback-test-unhealthy-*.txt` |
+| RB02 | Alarm-based rollback | Release with FAULT_INJECTION=errors (health OK, users get 500) | 5xx alarm rolls back | **Not rolled back** in either attempt (2-period and 1-period alarm): ECS completed after its bake period before the alarm fired; 104 and 76 user errors | **Fail** | `aws/rollback-test-errors-*-FAILED-*.txt` |
+| RB03 | Manual rollback | `scripts/rollback_service.sh booking-service <previous>` | Previous revision serving | Restored in 159 s and 158 s | Pass | `aws/rollback-test-manual*.txt` |
+| MON01 | Notification-failure alarm | Scale notification-service to 0, create bookings | Bookings succeed, alarm fires | Attempt 1 invalid (task still draining); attempt 2: 6 × 201, 6 warnings, ALARM at 17:20:26 | Pass | `aws/monitoring-test-*.txt` |
 
 ## Known limitations of the test suite
 
 * Unit tests use SQLite. PostgreSQL behaviour (locking, the advisory lock) is exercised only by the integration and start-up tests.
 * No load, performance or penetration testing has been done. No figures for latency or availability are claimed.
-* The rollback *logic* is tested against a stub. Real ECS rollback has not been observed.
+* The AWS environment ran with 1 task per service in a Learner Lab account (see the report, Table 9); results may differ with more traffic. In particular, alarm-based rollback might work with higher traffic, but this was not tested.

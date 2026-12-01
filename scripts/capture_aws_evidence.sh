@@ -39,7 +39,7 @@ TS=$(date -u +%Y%m%d-%H%M)
   done
   echo; echo "# Listener rules"
   L=$(aws elbv2 describe-listeners --load-balancer-arn "$LB" --query 'Listeners[0].ListenerArn' --output text)
-  aws elbv2 describe-rules --listener-arn "$L" --query 'Rules[].[Priority,Conditions[0].Values|join(`,`,@)]' --output text
+  aws elbv2 describe-rules --listener-arn "$L" --query 'Rules[].[Priority,to_string(Conditions[0].Values)]' --output text
   echo; echo "# ECR images"
   for s in $SVCS; do aws ecr describe-images --repository-name campus/$s --query 'imageDetails[].[repositoryName,imageTags[0],imagePushedAt,imageScanStatus.status]' --output text; done
   echo; echo "# CloudWatch alarms"

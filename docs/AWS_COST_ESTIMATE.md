@@ -48,3 +48,10 @@ switched off first: set `deletion_protection = false` and apply.
 - An AWS Budget alert at $20 with e-mail notification. The student must create it, because it is an account setting.
 - Every resource carries the tags `Project=campus-appointments` and `ManagedBy=terraform`, so all of them can be found and destroyed.
 - Terraform state stays local and git-ignored. No resources are created outside Terraform except the ECR images pushed by Jenkins.
+
+## Actual usage (1 Dec 2026)
+
+Deployed to an **AWS Academy Learner Lab** account (us-east-1, lab credit, demo profile) from about 14:49 to 17:45 UTC, then destroyed.
+The Learner Lab panel showed **"Used $1.8 of $50"** at 17:41. That panel updates with a delay, so the final charge for the session
+may be somewhat higher. The estimate above (≈$0.17/h for the London demo profile) predicts roughly $0.5–0.6 for this run.
+No real money was spent.

@@ -6,7 +6,7 @@ aws_ecr_repository.svc["frontend"]: Refreshing state... [id=campus/frontend]
 aws_ecr_repository.svc["booking-service"]: Refreshing state... [id=campus/booking-service]
 aws_ecr_repository.svc["user-service"]: Refreshing state... [id=campus/user-service]
 aws_ecr_repository.svc["notification-service"]: Refreshing state... [id=campus/notification-service]
-data.aws_caller_identity.current: Read complete after 0s [id=750623320562]
+data.aws_caller_identity.current: Read complete after 0s [id=<ACCOUNT_ID>]
 data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
 aws_ecr_lifecycle_policy.svc["notification-service"]: Refreshing state... [id=campus/notification-service]
 aws_ecr_lifecycle_policy.svc["user-service"]: Refreshing state... [id=campus/user-service]
@@ -696,7 +696,7 @@ Terraform will perform the following actions:
       + container_definitions    = (known after apply)
       + cpu                      = "256"
       + enable_fault_injection   = (known after apply)
-      + execution_role_arn       = "arn:aws:iam::750623320562:role/LabRole"
+      + execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole"
       + family                   = "campus-booking-service"
       + id                       = (known after apply)
       + memory                   = "512"
@@ -711,7 +711,7 @@ Terraform will perform the following actions:
           + "ManagedBy"   = "terraform"
           + "Project"     = "campus-appointments"
         }
-      + task_role_arn            = "arn:aws:iam::750623320562:role/LabRole"
+      + task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole"
       + track_latest             = false
 
       + runtime_platform {
@@ -744,7 +744,7 @@ Terraform will perform the following actions:
                       + startPeriod = 20
                       + timeout     = 5
                     }
-                  + image                  = "750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/frontend:683e0fa3cff2"
+                  + image                  = "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/frontend:683e0fa3cff2"
                   + logConfiguration       = {
                       + logDriver = "awslogs"
                       + options   = {
@@ -769,7 +769,7 @@ Terraform will perform the following actions:
         )
       + cpu                      = "256"
       + enable_fault_injection   = (known after apply)
-      + execution_role_arn       = "arn:aws:iam::750623320562:role/LabRole"
+      + execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole"
       + family                   = "campus-frontend"
       + id                       = (known after apply)
       + memory                   = "512"
@@ -784,7 +784,7 @@ Terraform will perform the following actions:
           + "ManagedBy"   = "terraform"
           + "Project"     = "campus-appointments"
         }
-      + task_role_arn            = "arn:aws:iam::750623320562:role/LabRole"
+      + task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole"
       + track_latest             = false
 
       + runtime_platform {
@@ -800,7 +800,7 @@ Terraform will perform the following actions:
       + container_definitions    = (known after apply)
       + cpu                      = "256"
       + enable_fault_injection   = (known after apply)
-      + execution_role_arn       = "arn:aws:iam::750623320562:role/LabRole"
+      + execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole"
       + family                   = "campus-notification-service"
       + id                       = (known after apply)
       + memory                   = "512"
@@ -815,7 +815,7 @@ Terraform will perform the following actions:
           + "ManagedBy"   = "terraform"
           + "Project"     = "campus-appointments"
         }
-      + task_role_arn            = "arn:aws:iam::750623320562:role/LabRole"
+      + task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole"
       + track_latest             = false
 
       + runtime_platform {
@@ -831,7 +831,7 @@ Terraform will perform the following actions:
       + container_definitions    = (known after apply)
       + cpu                      = "256"
       + enable_fault_injection   = (known after apply)
-      + execution_role_arn       = "arn:aws:iam::750623320562:role/LabRole"
+      + execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole"
       + family                   = "campus-user-service"
       + id                       = (known after apply)
       + memory                   = "512"
@@ -846,7 +846,7 @@ Terraform will perform the following actions:
           + "ManagedBy"   = "terraform"
           + "Project"     = "campus-appointments"
         }
-      + task_role_arn            = "arn:aws:iam::750623320562:role/LabRole"
+      + task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/LabRole"
       + track_latest             = false
 
       + runtime_platform {
@@ -2025,28 +2025,28 @@ aws_secretsmanager_secret.db_url["user-service"]: Creating...
 aws_secretsmanager_secret.db_url["notification-service"]: Creating...
 aws_secretsmanager_secret.internal: Creating...
 aws_secretsmanager_secret.db_url["booking-service"]: Creating...
-aws_secretsmanager_secret.db_url["notification-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/notification-service/database-url-mLAdJb]
-aws_secretsmanager_secret.db_url["user-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/user-service/database-url-pEVJJ8]
+aws_secretsmanager_secret.db_url["notification-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb]
+aws_secretsmanager_secret.db_url["user-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8]
 module.vpc.aws_vpc.this[0]: Creating...
 aws_cloudwatch_log_group.svc["booking-service"]: Creation complete after 1s [id=/ecs/campus-prod/booking-service]
-aws_secretsmanager_secret.jwt: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/jwt-secret-aLDZac]
-aws_secretsmanager_secret.internal: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/internal-api-key-qNT3Xb]
+aws_secretsmanager_secret.jwt: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac]
+aws_secretsmanager_secret.internal: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb]
 aws_cloudwatch_log_group.svc["notification-service"]: Creation complete after 1s [id=/ecs/campus-prod/notification-service]
 aws_cloudwatch_log_group.svc["frontend"]: Creation complete after 1s [id=/ecs/campus-prod/frontend]
 aws_secretsmanager_secret_version.jwt: Creating...
 aws_cloudwatch_log_metric_filter.notification_failures: Creating...
 aws_cloudwatch_log_group.svc["user-service"]: Creation complete after 1s [id=/ecs/campus-prod/user-service]
 aws_secretsmanager_secret_version.internal: Creating...
-aws_secretsmanager_secret.db_url["booking-service"]: Creation complete after 0s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/booking-service/database-url-teL4Fp]
+aws_secretsmanager_secret.db_url["booking-service"]: Creation complete after 0s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp]
 aws_ecs_task_definition.svc["frontend"]: Creating...
 aws_ecs_task_definition.svc["booking-service"]: Creating...
 aws_ecs_task_definition.svc["user-service"]: Creating...
 aws_ecs_task_definition.svc["notification-service"]: Creating...
 aws_cloudwatch_log_metric_filter.notification_failures: Creation complete after 1s [id=notification-failures]
-aws_sns_topic.alarms: Creation complete after 2s [id=arn:aws:sns:us-east-1:750623320562:campus-prod-alarms]
+aws_sns_topic.alarms: Creation complete after 2s [id=arn:aws:sns:us-east-1:<ACCOUNT_ID>:campus-prod-alarms]
 aws_cloudwatch_metric_alarm.notification_failures: Creating...
-aws_secretsmanager_secret_version.jwt: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/jwt-secret-aLDZac|terraform-20261201145016267200000007]
-aws_secretsmanager_secret_version.internal: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/internal-api-key-qNT3Xb|terraform-20261201145016271200000008]
+aws_secretsmanager_secret_version.jwt: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/jwt-secret-aLDZac|terraform-20261201145016267200000007]
+aws_secretsmanager_secret_version.internal: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/internal-api-key-qNT3Xb|terraform-20261201145016271200000008]
 aws_ecs_task_definition.svc["frontend"]: Creation complete after 1s [id=campus-frontend]
 aws_ecs_task_definition.svc["booking-service"]: Creation complete after 1s [id=campus-booking-service]
 aws_ecs_task_definition.svc["notification-service"]: Creation complete after 1s [id=campus-notification-service]
@@ -2070,15 +2070,15 @@ module.vpc.aws_internet_gateway.this[0]: Creation complete after 1s [id=igw-09e8
 module.vpc.aws_subnet.public[1]: Creating...
 module.vpc.aws_route_table.public[0]: Creation complete after 2s [id=rtb-0ab058c36aacd7ad5]
 module.vpc.aws_subnet.public[0]: Creating...
-aws_lb_target_group.svc["frontend"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-frontend/26c2a588975a32bd]
-aws_lb_target_group.svc["notification-service"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-notification-service/4a30a9969f0e1703]
-aws_lb_target_group.svc["booking-service"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-booking-service/67093396c5910401]
+aws_lb_target_group.svc["frontend"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-frontend/26c2a588975a32bd]
+aws_lb_target_group.svc["notification-service"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-notification-service/4a30a9969f0e1703]
+aws_lb_target_group.svc["booking-service"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401]
 module.vpc.aws_subnet.private[0]: Creating...
 module.vpc.aws_subnet.private[1]: Creating...
 module.vpc.aws_eip.nat[0]: Creating...
 module.vpc.aws_route_table.private[0]: Creation complete after 1s [id=rtb-0921fb7a12959ce50]
 module.vpc.aws_route.public_internet_gateway[0]: Creating...
-aws_lb_target_group.svc["user-service"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f]
+aws_lb_target_group.svc["user-service"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f]
 module.vpc.aws_subnet.public[1]: Creation complete after 2s [id=subnet-0211bd05c1de30df8]
 module.vpc.aws_default_network_acl.this[0]: Creation complete after 3s [id=acl-0d348c9d18393553f]
 module.vpc.aws_subnet.private[1]: Creation complete after 1s [id=subnet-04eb3810e7dd2bdb4]
@@ -2144,7 +2144,7 @@ aws_db_instance.main: Still creating... [2m0s elapsed]
 aws_lb.main: Still creating... [2m10s elapsed]
 aws_db_instance.main: Still creating... [2m10s elapsed]
 aws_lb.main: Still creating... [2m20s elapsed]
-aws_lb.main: Creation complete after 2m23s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:loadbalancer/app/campus-prod/11f945b66d0da2ae]
+aws_lb.main: Creation complete after 2m23s [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/campus-prod/11f945b66d0da2ae]
 aws_cloudwatch_metric_alarm.latency: Creating...
 aws_cloudwatch_metric_alarm.target_5xx["booking-service"]: Creating...
 aws_cloudwatch_metric_alarm.unhealthy_hosts["user-service"]: Creating...
@@ -2154,7 +2154,7 @@ aws_cloudwatch_metric_alarm.target_5xx["notification-service"]: Creating...
 aws_lb_listener.http: Creating...
 aws_cloudwatch_metric_alarm.unhealthy_hosts["booking-service"]: Creating...
 aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"]: Creating...
-aws_lb_listener.http: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490]
+aws_lb_listener.http: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490]
 aws_lb_listener_rule.api["booking-service"]: Creating...
 aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"]: Creation complete after 1s [id=campus-prod-frontend-unhealthy]
 aws_cloudwatch_metric_alarm.unhealthy_hosts["user-service"]: Creation complete after 1s [id=campus-prod-user-service-unhealthy]
@@ -2166,9 +2166,9 @@ aws_lb_listener_rule.api["notification-service"]: Creating...
 aws_cloudwatch_metric_alarm.unhealthy_hosts["notification-service"]: Creation complete after 1s [id=campus-prod-notification-service-unhealthy]
 aws_cloudwatch_metric_alarm.latency: Creation complete after 1s [id=campus-prod-alb-p95-latency]
 aws_cloudwatch_metric_alarm.target_5xx["user-service"]: Creation complete after 1s [id=campus-prod-user-service-5xx]
-aws_lb_listener_rule.api["user-service"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/775e1251e650b9be]
-aws_lb_listener_rule.api["booking-service"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/efda6cbddd2a6de6]
-aws_lb_listener_rule.api["notification-service"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/dfaf0575b3d5351e]
+aws_lb_listener_rule.api["user-service"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/775e1251e650b9be]
+aws_lb_listener_rule.api["booking-service"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/efda6cbddd2a6de6]
+aws_lb_listener_rule.api["notification-service"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/dfaf0575b3d5351e]
 aws_db_instance.main: Still creating... [2m20s elapsed]
 aws_db_instance.main: Still creating... [2m30s elapsed]
 aws_db_instance.main: Still creating... [2m40s elapsed]
@@ -2213,11 +2213,11 @@ aws_db_instance.main: Creation complete after 8m55s [id=db-WTKGO23TX627G4Q7K4B43
 aws_secretsmanager_secret_version.db_url["booking-service"]: Creating...
 aws_secretsmanager_secret_version.db_url["notification-service"]: Creating...
 aws_secretsmanager_secret_version.db_url["user-service"]: Creating...
-aws_secretsmanager_secret_version.db_url["booking-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/booking-service/database-url-teL4Fp|terraform-2026120114593513300000000c]
-aws_secretsmanager_secret_version.db_url["user-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/user-service/database-url-pEVJJ8|terraform-2026120114593513430000000d]
-aws_secretsmanager_secret_version.db_url["notification-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/notification-service/database-url-mLAdJb|terraform-2026120114593513450000000e]
+aws_secretsmanager_secret_version.db_url["booking-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/booking-service/database-url-teL4Fp|terraform-2026120114593513300000000c]
+aws_secretsmanager_secret_version.db_url["user-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/user-service/database-url-pEVJJ8|terraform-2026120114593513430000000d]
+aws_secretsmanager_secret_version.db_url["notification-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:campus-prod/notification-service/database-url-mLAdJb|terraform-2026120114593513450000000e]
 
-Error: creating Service Discovery HTTP Namespace (campus.internal): operation error ServiceDiscovery: CreateHttpNamespace, https response error StatusCode: 400, RequestID: 1152d4cf-aee9-4b8a-a9a0-fab0681efb0a, api error AccessDeniedException: User: arn:aws:sts::750623320562:assumed-role/voclabs/user5512125=Sagar_Bhandari is not authorized to perform: servicediscovery:CreateHttpNamespace on resource: arn:aws:servicediscovery:us-east-1:750623320562:*/* because no identity-based policy allows the servicediscovery:CreateHttpNamespace action
+Error: creating Service Discovery HTTP Namespace (campus.internal): operation error ServiceDiscovery: CreateHttpNamespace, https response error StatusCode: 400, RequestID: 1152d4cf-aee9-4b8a-a9a0-fab0681efb0a, api error AccessDeniedException: User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/voclabs/user5512125=Sagar_Bhandari is not authorized to perform: servicediscovery:CreateHttpNamespace on resource: arn:aws:servicediscovery:us-east-1:<ACCOUNT_ID>:*/* because no identity-based policy allows the servicediscovery:CreateHttpNamespace action
 
   with aws_service_discovery_http_namespace.main,
   on ecs.tf line 13, in resource "aws_service_discovery_http_namespace" "main":

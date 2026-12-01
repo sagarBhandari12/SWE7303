@@ -1,8 +1,8 @@
 # Operations runbook: deploy, roll back, monitor
 
-> **Status (26 Nov 2026):** sections 1–2 have been executed. Sections 3–6 are implemented as code
-> (Terraform, scripts, Jenkinsfile) but have **not been run against AWS**, because no AWS account access has been authorised yet.
-> See `PENDING_EVIDENCE.md`.
+> **Status (1 Dec 2026):** every section has been executed. AWS work ran on an AWS Academy Learner Lab account (us-east-1)
+> using `demo.tfvars` (LabRole, no Service Connect, 1 task per service), and was then destroyed. Measured results are in `docs/TEST_REPORT.md`.
+> **Known gap:** CloudWatch-alarm rollback did not trigger in time (RB02). Use the manual rollback below.
 
 ## 1. Run the system locally (verified)
 

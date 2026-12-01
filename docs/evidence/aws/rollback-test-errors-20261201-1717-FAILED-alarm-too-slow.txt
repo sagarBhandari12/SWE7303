@@ -1,0 +1,29 @@
+17:17:56 # Rollback test (errors) on booking-service
+17:17:56 version served before: {"status":"ok","service":"booking-service","version":"d393847644b1"}
+17:18:00 good: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:4
+17:18:00 bad:  arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:6 (errors)
+17:18:01 Bad release started at 2026-12-01T17:18:01Z; watch: aws ecs describe-services ... deployments[].rolloutState
+17:18:03 deployments: PRIMARY IN_PROGRESS arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:6 0 0|ACTIVE COMPLETED arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:4 1 0|  (user requests so far: 4 ok, 0 non-200)
+17:19:00 deployments: PRIMARY IN_PROGRESS arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:6 1 0|ACTIVE COMPLETED arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:4 1 0|  (user requests so far: 32 ok, 0 non-200)
+17:19:34 deployments: PRIMARY IN_PROGRESS arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:6 1 0|ACTIVE COMPLETED arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:4 0 0|  (user requests so far: 44 ok, 4 non-200)
+17:22:47 deployments: PRIMARY IN_PROGRESS arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:6 1 0|DRAINING COMPLETED arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:4 0 0|  (user requests so far: 44 ok, 96 non-200)
+17:22:55 deployments: PRIMARY IN_PROGRESS arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:6 1 0|  (user requests so far: 44 ok, 100 non-200)
+17:23:04 deployments: PRIMARY COMPLETED arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:6 1 0|  (user requests so far: 44 ok, 104 non-200)
+17:23:07 final task definition: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:6
+17:23:08 version served after: {"detail":"fault injected: errors"}
+17:23:08 user requests during test: 44 ok, 104 non-200; elapsed 307 s
+17:23:08 ## ECS service events
+2026-12-01T17:22:59.996000+00:00	(service booking-service) has reached a steady state.
+2026-12-01T17:22:59.995000+00:00	(service booking-service) (deployment ecs-svc/5339087765023387741) deployment completed.
+2026-12-01T17:19:37.322000+00:00	(service booking-service, taskSet ecs-svc/6857063994533425225) has begun draining connections on 1 tasks.
+2026-12-01T17:19:37.317000+00:00	(service booking-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401)
+2026-12-01T17:19:27.391000+00:00	(service booking-service) has stopped 1 running tasks: (task 2d8853877d4c457db88c7fab9d56e63e).
+2026-12-01T17:18:47.026000+00:00	(service booking-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/campus-prod-booking-service/67093396c5910401)
+2026-12-01T17:18:16.625000+00:00	(service booking-service) has started 1 tasks: (task 8a59da5a663646629b336886f26ac66a).
+2026-12-01T17:14:32.720000+00:00	(service booking-service) has reached a steady state.
+2026-12-01T17:14:32.719000+00:00	(service booking-service) (deployment ecs-svc/6857063994533425225) deployment completed.
+2026-12-01T17:14:00.272000+00:00	(service booking-service) rolling back to deployment ecs-svc/6857063994533425225.
+2026-12-01T17:14:00.271000+00:00	(service booking-service) (deployment ecs-svc/6384569921770039024) deployment failed: tasks failed to start.
+2026-12-01T17:13:20.811000+00:00	(service booking-service, taskSet ecs-svc/6384569921770039024) has begun draining connections on 1 tasks.
+17:23:09 ## alarm state
+OK	Threshold Crossed: no datapoints were received for 2 periods and 2 missing datapoints were treated as [NonBreaching].

@@ -961,7 +961,7 @@ Post stage
 [Pipeline] { (Push to Amazon ECR)
 [Pipeline] sh
 [2026-12-01T15:07:34.426Z] + + dockeraws ecr login --username get-login-password --region AWS --password-stdin us-east-1
-[2026-12-01T15:07:34.426Z]  750623320562.dkr.ecr.us-east-1.amazonaws.com
+[2026-12-01T15:07:34.426Z]  <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com
 [2026-12-01T15:07:35.799Z] 
 [2026-12-01T15:07:35.799Z] WARNING! Your credentials are stored unencrypted in '/root/.docker/config.json'.
 [2026-12-01T15:07:35.799Z] Configure a credential helper to remove this warning. See
@@ -971,10 +971,10 @@ Post stage
 [Pipeline] script
 [Pipeline] {
 [Pipeline] sh
-[2026-12-01T15:07:36.196Z] + docker tag campus/user-service:80cc16ffb7a3 750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/user-service:80cc16ffb7a3
+[2026-12-01T15:07:36.196Z] + docker tag campus/user-service:80cc16ffb7a3 <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/user-service:80cc16ffb7a3
 [Pipeline] sh
-[2026-12-01T15:07:36.532Z] + docker push 750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/user-service:80cc16ffb7a3
-[2026-12-01T15:07:36.532Z] The push refers to repository [750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/user-service]
+[2026-12-01T15:07:36.532Z] + docker push <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/user-service:80cc16ffb7a3
+[2026-12-01T15:07:36.532Z] The push refers to repository [<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/user-service]
 [2026-12-01T15:07:36.790Z] bb6b88352bad: Preparing
 [2026-12-01T15:07:36.790Z] b8f0841df355: Preparing
 [2026-12-01T15:07:36.790Z] 7704e2c85915: Preparing
@@ -993,10 +993,10 @@ Post stage
 [2026-12-01T15:08:46.840Z] b8f0841df355: Pushed
 [2026-12-01T15:08:49.373Z] 80cc16ffb7a3: digest: sha256:7770d46198900eb2416b8d0bdb2f89c1b9a976b486c3d801b54d249696fe79fe size: 1792
 [Pipeline] sh
-[2026-12-01T15:08:49.705Z] + docker tag campus/booking-service:80cc16ffb7a3 750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service:80cc16ffb7a3
+[2026-12-01T15:08:49.705Z] + docker tag campus/booking-service:80cc16ffb7a3 <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service:80cc16ffb7a3
 [Pipeline] sh
-[2026-12-01T15:08:50.036Z] + docker push 750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service:80cc16ffb7a3
-[2026-12-01T15:08:50.037Z] The push refers to repository [750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service]
+[2026-12-01T15:08:50.036Z] + docker push <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service:80cc16ffb7a3
+[2026-12-01T15:08:50.037Z] The push refers to repository [<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/booking-service]
 [2026-12-01T15:08:50.294Z] 1c0da6f8f632: Preparing
 [2026-12-01T15:08:50.294Z] f758b8e5369b: Preparing
 [2026-12-01T15:08:50.294Z] 2547e094f93b: Preparing
@@ -1015,10 +1015,10 @@ Post stage
 [2026-12-01T15:09:34.117Z] f758b8e5369b: Pushed
 [2026-12-01T15:09:38.282Z] 80cc16ffb7a3: digest: sha256:e45bc6365a9a6a6578343ead45a5dc7ec1ed24b265a4f74d460d2c29a0b501b6 size: 1792
 [Pipeline] sh
-[2026-12-01T15:09:38.604Z] + docker tag campus/notification-service:80cc16ffb7a3 750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service:80cc16ffb7a3
+[2026-12-01T15:09:38.604Z] + docker tag campus/notification-service:80cc16ffb7a3 <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service:80cc16ffb7a3
 [Pipeline] sh
-[2026-12-01T15:09:38.932Z] + docker push 750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service:80cc16ffb7a3
-[2026-12-01T15:09:38.933Z] The push refers to repository [750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service]
+[2026-12-01T15:09:38.932Z] + docker push <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service:80cc16ffb7a3
+[2026-12-01T15:09:38.933Z] The push refers to repository [<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/notification-service]
 [2026-12-01T15:09:39.194Z] 7d4f5248f9a9: Preparing
 [2026-12-01T15:09:39.194Z] 4e9b1688024a: Preparing
 [2026-12-01T15:09:39.194Z] 87860e03a2fd: Preparing
@@ -1037,10 +1037,10 @@ Post stage
 [2026-12-01T15:10:28.496Z] 4e9b1688024a: Pushed
 [2026-12-01T15:10:31.028Z] 80cc16ffb7a3: digest: sha256:4ae1072778ebc7e0e9ad37b227739a80269bc56029b6b5660d91ea09a53ac19e size: 1792
 [Pipeline] sh
-[2026-12-01T15:10:31.366Z] + docker tag campus/frontend:80cc16ffb7a3 750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/frontend:80cc16ffb7a3
+[2026-12-01T15:10:31.366Z] + docker tag campus/frontend:80cc16ffb7a3 <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/frontend:80cc16ffb7a3
 [Pipeline] sh
-[2026-12-01T15:10:31.685Z] + docker push 750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/frontend:80cc16ffb7a3
-[2026-12-01T15:10:31.685Z] The push refers to repository [750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/frontend]
+[2026-12-01T15:10:31.685Z] + docker push <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/frontend:80cc16ffb7a3
+[2026-12-01T15:10:31.685Z] The push refers to repository [<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/campus/frontend]
 [2026-12-01T15:10:31.938Z] 3cf91141236c: Preparing
 [2026-12-01T15:10:31.938Z] 3ceb8ced4c88: Preparing
 [2026-12-01T15:10:31.938Z] da680fc88d20: Preparing
@@ -1095,22 +1095,22 @@ Post stage
 [Pipeline] {
 [Pipeline] sh
 [2026-12-01T15:32:59.293Z] + scripts/deploy_service.sh user-service 80cc16ffb7a3
-[2026-12-01T15:33:00.215Z] Current task definition: arn:aws:ecs:us-east-1:750623320562:task-definition/campus-user-service:1
-[2026-12-01T15:33:02.090Z] Registered arn:aws:ecs:us-east-1:750623320562:task-definition/campus-user-service:2
+[2026-12-01T15:33:00.215Z] Current task definition: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-user-service:1
+[2026-12-01T15:33:02.090Z] Registered arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-user-service:2
 [2026-12-01T15:33:03.446Z] Waiting for user-service to become stable...
 [2026-12-01T15:37:54.857Z] Deployed user-service 80cc16ffb7a3 successfully.
 [Pipeline] sh
 [2026-12-01T15:37:55.192Z] + scripts/deploy_service.sh booking-service 80cc16ffb7a3
-[2026-12-01T15:37:56.119Z] Current task definition: arn:aws:ecs:us-east-1:750623320562:task-definition/campus-booking-service:2
-[2026-12-01T15:37:57.993Z] Registered arn:aws:ecs:us-east-1:750623320562:task-definition/campus-booking-service:3
+[2026-12-01T15:37:56.119Z] Current task definition: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:2
+[2026-12-01T15:37:57.993Z] Registered arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:3
 [2026-12-01T15:37:58.910Z] Waiting for booking-service to become stable...
 [2026-12-01T15:43:05.379Z] Deployed booking-service 80cc16ffb7a3 successfully.
 [Pipeline] sh
 [2026-12-01T15:43:05.703Z] + scripts/deploy_service.sh notification-service 80cc16ffb7a3
-[2026-12-01T15:43:06.628Z] Current task definition: arn:aws:ecs:us-east-1:750623320562:task-definition/campus-notification-service:1
-[2026-12-01T15:43:08.508Z] Registered arn:aws:ecs:us-east-1:750623320562:task-definition/campus-notification-service:2
+[2026-12-01T15:43:06.628Z] Current task definition: arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-notification-service:1
+[2026-12-01T15:43:08.508Z] Registered arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-notification-service:2
 [2026-12-01T15:43:09.861Z] Waiting for notification-service to become stable...
-[2026-12-01T15:48:16.306Z] Deployment of notification-service failed (rolloutState=IN_PROGRESS, primary=arn:aws:ecs:us-east-1:750623320562:task-definition/campus-notification-service:2); ECS rolled back.
+[2026-12-01T15:48:16.306Z] Deployment of notification-service failed (rolloutState=IN_PROGRESS, primary=arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-notification-service:2); ECS rolled back.
 [Pipeline] }
 [Pipeline] // script
 [Pipeline] }
@@ -1132,11 +1132,11 @@ Stage "Post-deployment smoke tests" skipped due to earlier failure(s)
 [Pipeline] script
 [Pipeline] {
 [Pipeline] sh
-[2026-12-01T15:48:17.621Z] + scripts/rollback_service.sh user-service arn:aws:ecs:us-east-1:750623320562:task-definition/campus-user-service:1
+[2026-12-01T15:48:17.621Z] + scripts/rollback_service.sh user-service arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-user-service:1
 [2026-12-01T15:48:17.621Z] /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace@tmp/durable-9e0f6ae3/script.sh.copy: 1: scripts/rollback_service.sh: not found
 [2026-12-01T15:48:17.621Z] + true
 [Pipeline] sh
-[2026-12-01T15:48:17.939Z] + scripts/rollback_service.sh booking-service arn:aws:ecs:us-east-1:750623320562:task-definition/campus-booking-service:2
+[2026-12-01T15:48:17.939Z] + scripts/rollback_service.sh booking-service arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/campus-booking-service:2
 [2026-12-01T15:48:17.940Z] /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace@tmp/durable-825e25a4/script.sh.copy: 1: scripts/rollback_service.sh: not found
 [2026-12-01T15:48:17.940Z] + true
 [Pipeline] }

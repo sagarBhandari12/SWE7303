@@ -20,8 +20,7 @@ MAIN = [
       "cultural change with automation of the delivery lifecycle so that small, frequent changes reach users "
       "quickly while stability is preserved (Kim et al., 2021). Forsgren et al. (2018) report that high "
       "delivery performance, measured through deployment frequency, lead time, change failure rate and time "
-      "to restore service, is associated with better organisational outcomes, and that speed and stability "
-      "are not a trade-off. Leite et al. (2019) caution, however, that DevOps is frequently reduced to "
+      "to restore service, is associated with better organisational outcomes. Leite et al. (2019) caution, however, that DevOps is frequently reduced to "
       "tooling; the evaluation in this report therefore considers practices and trade-offs as well as tools."),
 ("h2", "1.2 Aim and objectives"),
 ("p", "The aim is to design, build and evaluate a cloud-native Campus Appointment Scheduling Platform, "
@@ -40,15 +39,15 @@ MAIN = [
   ["O7", "Critically evaluate the chosen strategies and tools against credible alternatives", "LO2, LO3"]],
  [1.2, 12.3, 2.3]),
 ("h2", "1.3 Evidence status and report structure"),
-("p", "To keep claims honest, the report distinguishes three levels of evidence. **Implemented and "
-      "verified** means the code exists in the repository and was executed, either on the development "
-      "workstation or by a Jenkins server running locally in Docker, with logs and screenshots in "
-      "`docs/evidence/`. **Implemented, not yet run in AWS** applies to the Terraform, deployment and "
-      "rollback stages: they are validated and their decision logic is tested against a stub, but no AWS "
-      "account had been authorised at the time of writing. **Proposed** means design only. Sections 2 and 3 "
-      "describe the application and team, Sections 4 to 7 the methodology, architecture, pipeline and "
-      "implementation, Sections 8 to 10 testing, evidence and scheduling, and Sections 11 and 12 the "
-      "reflection and conclusions."),
+("p", "To keep claims honest, every result is classed as **verified**, meaning executed with logs or "
+      "screenshots in `docs/evidence/`, or **not verified**, meaning designed or configured only. The "
+      "application, tests, security gates and seventeen Jenkins builds were executed locally; the "
+      "infrastructure was then deployed with Terraform to an AWS Academy Learner Lab account on 1 "
+      "December 2026, where Jenkins performed real rolling deployments and rollback and monitoring "
+      "behaviour was tested before the environment was destroyed. Sections 2 and 3 describe the "
+      "application and team, Sections 4 to 7 the methodology, architecture, pipeline and implementation, "
+      "Sections 8 to 10 testing, evidence and scheduling, and Sections 11 and 12 the reflection and "
+      "conclusions."),
 
 # ======================================================= 2 PROJECT OVERVIEW
 ("h1", "2. Project Overview"),
@@ -194,7 +193,7 @@ MAIN = [
       "`/api/auth*` go to the user-service target group, `/api/slots*` and `/api/bookings*` to the "
       "booking-service, `/api/notifications*` to the notification-service and everything else to the "
       "frontend. Each service runs as an ECS service of at least two Fargate tasks."),
-("fig", D + "01-system-architecture.png", "System architecture of the Campus Appointment Scheduling Platform on AWS", 16.5),
+("fig", D + "01-system-architecture.png", "Designed system architecture (deployed deviations in Table 9)", 16.5),
 ("h2", "5.2 Service communication"),
 ("p", "Figure 2 traces a booking. The user-service issues a signed JSON Web Token (JWT); the other "
       "services verify the signature locally, so authentication does not create a runtime dependency on "
@@ -223,12 +222,10 @@ MAIN = [
       "highlighted in NIST SP 800-190 (Souppaya et al., 2017). Two weaknesses are accepted "
       "and recorded: the ALB listens on HTTP only because no domain or certificate is available, and a "
       "shared HS256 signing key means any service holding it could mint tokens."),
-("p", "Scalability is provided by target-tracking autoscaling between two and six tasks per service at "
-      "60% average CPU. Resilience comes from spreading tasks across two Availability Zones, ALB health "
-      "checks that remove failing tasks and health checks that test the database, not just the process. "
-      "Two cost-driven single points of failure remain: one NAT gateway and a single-AZ database by "
-      "default, with Multi-AZ available through a Terraform variable. No availability percentage is "
-      "claimed because none has been measured. Maintainability benefits from independent deployability "
+("p", "The design scales through target-tracking autoscaling (two to six tasks per service) and resists "
+      "failure through two Availability Zones and health checks that test the database, not just the "
+      "process; one NAT gateway and a single-AZ database remain cost-driven single points of failure, and "
+      "no availability percentage is claimed. Maintainability benefits from independent deployability "
       "(Newman, 2021), but Waseem et al. (2020) show that microservices shift complexity into "
       "testing, monitoring and operations; for a three-service domain a modular monolith would be "
       "simpler to run, and the microservice design is justified mainly by the brief and by the need to "
@@ -251,10 +248,24 @@ MAIN = [
   ["Notification dependency failure", "M", "L", "Timeout, graceful degradation, failure metric and alarm", "L (no retry yet)"]],
  [4.0, 0.7, 0.7, 8.4, 3.0]),
 
+("h2", "5.6 Deployed environment and its constraints"),
+("p", "The design was deployed on 1 December 2026 to an AWS Academy Learner Lab account, whose restrictions "
+      "forced four documented deviations (Table 9). Each is controlled by a Terraform variable, so the same "
+      "code still provisions the full design in an unrestricted account; the deviations weaken resilience "
+      "and least privilege, not the delivery mechanism being evaluated."),
+("table", "Designed versus deployed configuration",
+ ["Aspect", "Design", "Deployed (Learner Lab)", "Reason and consequence"],
+ [["Region", "eu-west-2 (London)", "us-east-1", "Lab regions are restricted; UK data residency not demonstrated"],
+  ["IAM roles", "Least-privilege execution, task and deployer roles", "Provided LabRole for all tasks", "Lab cannot create roles; broader permissions than designed"],
+  ["Service-to-service call", "ECS Service Connect (Cloud Map)", "Through the ALB path rule with the internal key", "Cloud Map denied (first apply failed); extra hop via NAT"],
+  ["Capacity", "2 tasks per service, autoscaling 2-6", "1 task per service, no autoscaling", "Lab cost and service-linked-role limits; no AZ redundancy for tasks"],
+  ["Database", "db.t4g.micro, optional Multi-AZ", "db.t3.micro, Single-AZ", "Lab instance-class limits"]],
+ [2.6, 4.0, 4.0, 6.2]),
+
 # ======================================================= 6 PIPELINE
 ("h1", "6. DevOps Pipeline"),
 ("h2", "6.1 Stages and triggers"),
-("p", "Figure 3 and Table 9 describe the Jenkins pipeline. In production a GitHub webhook triggers it; "
+("p", "Figure 3 and Table 10 describe the Jenkins pipeline. In production a GitHub webhook triggers it; "
       "the local Jenkins instead scans the repository every minute, which started builds #4 and #5 without "
       "manual action. Every branch runs the CI stages; only `main` continues to ECR, approval, deployment "
       "and smoke tests, and only when the global `DEPLOY_ENABLED` flag is set, so the AWS stages are "
@@ -294,13 +305,16 @@ MAIN = [
       "come from an instance role limited to ECR pushes, task-definition registration, service updates and "
       "passing the two ECS roles."),
 ("h2", "6.4 Low-downtime deployment strategy"),
-("p", "Table 10 compares the three common strategies. Rolling updates were selected and configured with "
+("p", "Table 11 compares the three common strategies. Rolling updates were selected and configured with "
       "a minimum healthy percent of 100 and a maximum percent of 200, so ECS starts replacement tasks before "
       "stopping any existing ones (AWS, n.d.a). New tasks receive traffic only after two consecutive "
       "health-check passes, and old tasks are drained for 30 seconds to finish in-flight requests "
       "(Figure 4). ECS now also supports native blue/green deployments, but rolling updates were preferred "
       "because CloudWatch-alarm-based failure detection, used here for rollback, is documented only for "
-      "the rolling deployment controller (AWS, n.d.c), and because blue/green doubles capacity for longer."),
+      "the rolling deployment controller (AWS, n.d.c), and because blue/green doubles capacity for longer. "
+      "Measured on AWS, a probe sending requests every half-second recorded 2,776 successes and no "
+      "failures while build #17 replaced all four services, although during build #15 one request in "
+      "514 timed out, so the update is near, not provably, zero-downtime."),
 ("table", "Comparison of deployment strategies",
  ["Strategy", "How it works", "Strengths", "Weaknesses", "Decision"],
  [["Rolling update", "Replace tasks gradually behind the load balancer", "No extra environment, simple, native circuit breaker and alarm rollback", "Old and new versions serve traffic together; rollback is another rollout", "Selected"],
@@ -320,7 +334,11 @@ MAIN = [
       "30-day retention. Container Insights provides per-task CPU and memory metrics. Alarms cover target "
       "5xx errors, unhealthy hosts, 95th-percentile latency and failed notifications, and notify the team "
       "through SNS. These map to the golden signals (Beyer et al., 2016), although distributed tracing is "
-      "absent, which limits diagnosis of latency that crosses services."),
+      "absent, which limits diagnosis of latency that crosses services. In a live test, stopping the "
+      "notification-service left bookings succeeding while six warnings reached CloudWatch Logs and the "
+      "failure alarm fired within a minute (Figure 15). The first attempt was invalid: tasks that ECS "
+      "reported as stopped were still draining and answering, a reminder that orchestration state and "
+      "user-visible state differ."),
 ("h2", "6.6 Rollback"),
 ("p", "Rollback operates at three layers (Figure 5). First, the ECS deployment circuit breaker fails a "
       "deployment whose tasks cannot start or pass health checks and returns the service to the last "
@@ -330,6 +348,16 @@ MAIN = [
       "while a parameterised job supports manual rollback for defects found later. Rollback restores code, "
       "not data: a destructive migration or corrupted records cannot be undone by reverting a task "
       "definition, which is why backward-compatible migrations and database backups remain essential."),
+("p", "The layers were tested on AWS by deploying releases with a fault-injection switch enabled "
+      "(Figure 16). A release whose health checks failed was rolled back automatically by the circuit "
+      "breaker after three failed tasks, while users received 236 successful responses and no errors. A "
+      "release that passed health checks but returned HTTP 500 was not rolled back: ECS completed it after "
+      "a bake period of about two and a half minutes, whereas the alarm reached its threshold roughly "
+      "three minutes after errors began, even when shortened to a one-minute evaluation. Load-balancer "
+      "metrics arrive too late for the rolling bake window at this traffic level, so alarm-based rollback "
+      "is not a dependable safety net here. Manual rollback restored service in 159 and 158 seconds. "
+      "Faults that health checks cannot see therefore need smoke tests on user-facing paths and blue/green "
+      "or canary releases with a configurable bake time."),
 ("fig", D + "05-rollback-process.png", "Layered rollback decision process", 14),
 
 # ===================================================== 7 IMPLEMENTATION
@@ -390,26 +418,35 @@ alarms {                                   # roll back on application errors (5x
 lifecycle { ignore_changes = [task_definition, desired_count] }''',
  "Listing 3: Zero-downtime and rollback settings of each ECS service (infra/terraform/ecs.tf, abridged)"),
 ("h2", "7.4 Defects found by the gates"),
-("p", "Five real defects were caught by automated gates, each recorded in `docs/evidence/`. pip-audit "
-      "rejected the initial dependency pins because of published advisories affecting Starlette and PyJWT. "
-      "Trivy rejected the images for fixable HIGH and CRITICAL vulnerabilities, mainly in an outdated NGINX "
-      "base image. Integration tests returned HTTP 404 because the gateway had cached the addresses of "
-      "recreated containers. Jenkins build #1 failed because the linter classified imports differently "
-      "when run from a service directory, a classic case of a check that passed only on the developer's "
-      "machine. Build #2 exposed a race: two server processes created tables simultaneously on an empty "
-      "database, so one crashed; schema creation is now serialised with a PostgreSQL advisory lock, which "
-      "also protects concurrently starting ECS tasks. Each failure supports the argument of Forsgren et "
-      "al. (2018) that automated gates move discovery earlier, when defects are cheap to fix."),
+("p", "Table 12 lists every defect that an automated gate or a real deployment exposed. Several could not "
+      "have been found on a workstation: the start-up race needed an empty database, the stale security "
+      "layer needed time to pass, and the bake-period and clean-up-ordering faults appeared only on the "
+      "first live deployment. Each supports the argument of Forsgren et al. (2018) that automation moves "
+      "discovery earlier, and also shows that a pipeline is itself software that needs testing."),
+("table", "Defects exposed by gates and deployments, with fixes",
+ ["#", "Found by", "Defect", "Fix"],
+ [["1", "pip-audit (local)", "Published advisories in pinned Starlette and PyJWT", "Upgraded pins"],
+  ["2", "Trivy (local)", "Fixable HIGH/CRITICAL OS packages in old NGINX base", "Newer base, apk/apt upgrade"],
+  ["3", "Integration tests (local)", "Gateway cached addresses of recreated containers (HTTP 404)", "Docker DNS re-resolution"],
+  ["4", "Jenkins #1", "Lint import order differed by working directory", "Explicit first-party packages"],
+  ["5", "Jenkins #2", "Two workers created tables at once on an empty database", "PostgreSQL advisory lock"],
+  ["6", "gitleaks (history)", "Test tokens printed in a captured failure log", "Redacted; reviewed findings recorded"],
+  ["7", "Terraform apply #1", "Learner Lab denies Cloud Map, so Service Connect fails", "Configurable ALB fallback"],
+  ["8", "Jenkins #14 (Trivy)", "Seven new HIGH libxml2 CVEs: cached upgrade layer was a week old", "Daily cache-buster and --pull"],
+  ["9", "Jenkins #15 (AWS)", "Alarm bake period (IN_PROGRESS) misread as a rollback", "Wait for COMPLETED/FAILED (test S06)"],
+  ["10", "Jenkins #15 (AWS)", "Workspace deleted before the failure handler, so rollback scripts were missing", "cleanWs() moved to post/cleanup"],
+  ["11", "Jenkins #16", "Corrupted package downloads (network)", "Environmental; re-run as #17"]],
+ [0.7, 3.0, 7.4, 5.7], 8),
 
 # ======================================================== 8 TESTING
 ("h1", "8. Testing and Test Report"),
-("p", "Table 11 summarises the test report; the full matrix is in `docs/TEST_REPORT.md`. Every result "
-      "marked as passed comes from an actual execution, locally or in Jenkins builds #3 to #5, on 26 "
-      "November 2026. Thirty-four unit tests passed with statement coverage of 94% (user-service), 92% "
-      "(booking-service) and 92% (notification-service); five tests verified the deployment and rollback "
-      "scripts against a stub AWS CLI; and seven integration tests passed against the PostgreSQL-backed "
-      "stack. A browser walkthrough exercised every CRUD and status operation, and the resulting database "
-      "rows were recorded. Tests that need AWS are marked not executed, with the reason."),
+("p", "Table 13 summarises the test report; the full matrix is in `docs/TEST_REPORT.md`. Every result "
+      "comes from an actual execution. Thirty-five unit tests passed with statement coverage of 88% "
+      "(user-service), 88% (booking-service) and 85% (notification-service), all above the 80% gate; six tests verified the "
+      "deployment scripts against a stub; and seven integration tests passed both locally and against "
+      "the AWS deployment, where the database is RDS PostgreSQL. A browser walkthrough exercised every "
+      "CRUD and status operation locally and on AWS. On AWS, deployment, circuit-breaker rollback, manual "
+      "rollback and the notification-failure alarm passed; alarm-based rollback failed twice."),
 ("p", "Coverage figures overstate assurance in some respects. Unit tests use SQLite, whose locking "
       "differs from PostgreSQL, so the concurrency guarantee in Listing 1 is only argued, not proven "
       "under parallel load; the integration tests mitigate but do not close this gap. There are no "
@@ -420,32 +457,36 @@ lifecycle { ignore_changes = [task_definition, desired_count] }''',
 ("table", "Test matrix and results (summary of docs/TEST_REPORT.md)",
  ["Test ID", "Category", "Test action", "Expected result", "Actual result / evidence", "Status"],
  [["U01-U09", "Unit / API, authentication", "user-service: registration, validation, login, token checks, profile CRUD and ownership", "Correct 2xx/4xx; hash never returned", "9/9 passed (local, Jenkins #3-#4)", "Passed"],
-  ["B01-B17", "Unit / API, CRUD, status", "booking-service: slot CRUD, roles, double-booking, reschedule, cancel, completed/no-show rules", "Business rules enforced", "17/17 passed (local, Jenkins #3-#4)", "Passed"],
+  ["B01-B18", "Unit / API, CRUD, status", "booking-service: slot CRUD, roles, double-booking, reschedule, cancel, completed/no-show rules, fault-injection switch", "Business rules enforced", "18/18 passed (local, Jenkins #17)", "Passed"],
   ["B10", "Service failure", "Book while notification-service is unreachable", "201; WARNING logged", "Passed", "Passed"],
   ["N01-N08", "Unit / API, authorisation", "notification-service: internal key, ownership, read/delete, unread filter", "401/404/422 as designed", "8/8 passed (local, Jenkins #5)", "Passed"],
-  ["S01-S05", "Pipeline scripts", "Deploy/rollback/change-detection scripts with a stub AWS CLI", "Correct decisions and exit codes", "5/5 passed (logic only, not real AWS)", "Passed"],
+  ["S01-S06", "Pipeline scripts", "Deploy/rollback/change-detection scripts with a stub AWS CLI, incl. bake period", "Correct decisions and exit codes", "6/6 passed (logic only)", "Passed"],
   ["SEC01-SEC04", "Security", "ruff + Bandit; pip-audit; Trivy HIGH/CRITICAL; gitleaks", "No findings", "pip-audit and Trivy failed first, then 0 after fixes; gitleaks clean", "Passed"],
-  ["I01-I04", "Integration", "Health, cross-service booking journey, external notification POST, version check", "As designed", "7/7 passed (local, Jenkins #3-#5)", "Passed"],
-  ["UI01", "End-to-end (browser)", "Publish slots, book, reschedule, cancel, mark completed", "UI and database agree", "Passed; Figures 11-12, database dump", "Passed"],
+  ["I01-I04", "Integration", "Health, cross-service booking journey, external notification POST, version check", "As designed", "7/7 passed locally, in Jenkins and against AWS", "Passed"],
+  ["UI01", "End-to-end (browser)", "Publish slots, book, reschedule, cancel, mark completed (local and AWS)", "UI and database agree", "Passed; Figures 12-13", "Passed"],
   ["D01-D02", "Containers", "Compose up; three starts on an empty database", "All healthy", "Passed after advisory-lock fix", "Passed"],
   ["P01-P04", "Pipeline", "Green build; automatic trigger; selective build; failing test blocks build", "As designed", "Builds #3, #4/#5, #5, demo branch (Figures 6-10)", "Passed"],
-  ["DEP01-DEP02", "Deployment", "ECR push, rolling ECS update, smoke tests via ALB", "100% capacity kept; smoke tests pass", "No AWS access authorised", "Not executed"],
-  ["RB01-RB03", "Rollback", "Circuit breaker, alarm rollback, manual job in AWS", "Previous version restored", "No AWS access authorised", "Not executed"],
-  ["MON01", "Monitoring", "Notification-failure alarm and SNS e-mail", "Alarm fires", "No AWS access authorised", "Not executed"]],
+  ["DEP01", "Deployment (AWS)", "Jenkins #17: ECR push, approval, rolling update of 4 services", "Capacity kept, no failed requests", "SUCCESS; probe 2,776 OK / 0 failed (#15: 513 / 1)", "Passed"],
+  ["DEP02", "Smoke tests (AWS)", "pytest -m smoke against the ALB after deployment", "All pass", "4/4 passed", "Passed"],
+  ["RB01", "Rollback: circuit breaker", "Release with failing health checks", "ECS rolls back by itself", "Rolled back after 3 failed tasks; 236 OK / 0 failed", "Passed"],
+  ["RB02", "Rollback: CloudWatch alarm", "Release returning HTTP 500 with healthy health checks (2 attempts)", "Alarm triggers rollback", "Not rolled back; alarm fired after the bake period (104 and 76 errors)", "Failed"],
+  ["RB03", "Rollback: manual", "rollback_service.sh to the previous revision", "Previous version serving", "Restored in 159 s and 158 s", "Passed"],
+  ["MON01", "Monitoring", "Stop notification-service, create bookings", "Bookings succeed; alarm fires", "6 bookings 201; 6 warnings logged; ALARM within a minute", "Passed (2nd attempt)"]],
  [1.8, 2.3, 4.4, 2.8, 3.6, 1.9], 7.5),
 
 # ============================================== 9 DEPLOYMENT EVIDENCE
 ("h1", "9. Deployment Evidence"),
-("p", "Figures 6 to 12 are unedited captures of the running system, taken by a script that drives "
-      "Google Chrome; Table 12 maps all evidence to requirements, and `docs/evidence/EVIDENCE_REGISTER.md` "
-      "lists every file. Figures 13 to 20 remain placeholders because they require GitHub publication or "
-      "AWS access; no screenshot or cloud log has been fabricated."),
+("p", "Figures 6 to 17 are unedited evidence: captures of Jenkins and of the application on AWS taken "
+      "by a script that drives Google Chrome, and graphs rendered by CloudWatch itself through its API. "
+      "Console screenshots were replaced by API records of ECS, ALB, ECR and alarm state, with the "
+      "account identifier redacted, because the Learner Lab environment was destroyed after testing. "
+      "Table 14 maps the evidence to requirements; `docs/evidence/EVIDENCE_REGISTER.md` lists every file."),
 ("ph", "**GitHub repository (private; access granted to the marker on request):** https://github.com/sp-santosh/campus-appointments"),
 ("evidence", None),
 
 # ===================================================== 10 GANTT
 ("h1", "10. Gantt Chart"),
-("p", "Figure 21 is an illustrative fifteen-week schedule aligned with the Week 7 group proposal and the "
+("p", "Figure 18 is an illustrative fifteen-week schedule aligned with the Week 7 group proposal and the "
       "Week 15 submission on 11 December 2026; it is a plan, not a record of historical activity, and "
       "should be updated with the group's actual dates. Dependencies follow the delivery chain: "
       "architecture design precedes implementation, the pipeline depends on containerised services, AWS "

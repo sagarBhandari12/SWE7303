@@ -1,0 +1,373 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/caches/git-6530f9eb448d96e7552a3c3a29b6cd2b/.git # timeout=10
+Setting origin to /repo
+ > git config remote.origin.url /repo # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/demo/failing-unit-test
+Seen branch in repository origin/main
+Seen 2 remote branches
+Obtained Jenkinsfile from d393847644b139b9224976b6e1dbdb46bdb6d800
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository /repo
+ > git init /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace # timeout=10
+Fetching upstream changes from /repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url /repo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision d393847644b139b9224976b6e1dbdb46bdb6d800 (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f d393847644b139b9224976b6e1dbdb46bdb6d800 # timeout=10
+Commit message: "Fix two defects found by the first AWS deployment (Jenkins build #15)"
+ > git rev-list --no-walk 80cc16ffb7a359a2fff4933c3a73841f759444ed # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-01T15:50:20.969Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout & version)
+[Pipeline] checkout
+[2026-12-01T15:50:21.074Z] The recommended git tool is: git
+[2026-12-01T15:50:21.074Z] No credentials specified
+[2026-12-01T15:50:21.074Z]  > git rev-parse --resolve-git-dir /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace/.git # timeout=10
+[2026-12-01T15:50:21.076Z] Fetching changes from the remote Git repository
+[2026-12-01T15:50:21.079Z]  > git config remote.origin.url /repo # timeout=10
+[2026-12-01T15:50:21.083Z] Fetching without tags
+[2026-12-01T15:50:21.083Z] Fetching upstream changes from /repo
+[2026-12-01T15:50:21.083Z]  > git --version # timeout=10
+[2026-12-01T15:50:21.085Z]  > git --version # 'git version 2.47.3'
+[2026-12-01T15:50:21.085Z]  > git fetch --no-tags --force --progress -- /repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-01T15:50:21.105Z] Checking out Revision d393847644b139b9224976b6e1dbdb46bdb6d800 (main)
+[2026-12-01T15:50:21.105Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-01T15:50:21.107Z]  > git checkout -f d393847644b139b9224976b6e1dbdb46bdb6d800 # timeout=10
+[2026-12-01T15:50:21.227Z] Commit message: "Fix two defects found by the first AWS deployment (Jenkins build #15)"
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-01T15:50:21.547Z] + git rev-parse --short=12 HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Detect changed services)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-01T15:50:22.164Z] + scripts/changed_services.sh cd57decb272df7733cc4629f93c9a9b2062d3e8d
+[Pipeline] echo
+[2026-12-01T15:50:22.233Z] Services selected for this build: [user-service, booking-service, notification-service, frontend]
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Lint, SAST & unit tests)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] parallel
+[Pipeline] { (Branch: user-service)
+[Pipeline] { (Branch: booking-service)
+[Pipeline] { (Branch: notification-service)
+[Pipeline] { (Branch: frontend)
+[Pipeline] { (Branch: deploy-scripts)
+[Pipeline] sh
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[Pipeline] sh
+[Pipeline] sh
+[2026-12-01T15:50:22.910Z] + docker run --rm -v /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro nginxinc/nginx-unprivileged:1.29-alpine nginx -t
+[2026-12-01T15:50:22.911Z] /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+[2026-12-01T15:50:22.911Z] /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+[2026-12-01T15:50:22.911Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+[2026-12-01T15:50:22.911Z] 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+[2026-12-01T15:50:22.911Z] /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+[2026-12-01T15:50:22.911Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+[2026-12-01T15:50:22.911Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+[2026-12-01T15:50:22.911Z] /docker-entrypoint.sh: Configuration complete; ready for start up
+[2026-12-01T15:50:22.911Z] nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+[2026-12-01T15:50:22.911Z] nginx: configuration file /etc/nginx/nginx.conf test is successful
+[2026-12-01T15:50:23.043Z] + docker inspect -f . python:3.12-slim
+[2026-12-01T15:50:23.043Z] .
+[2026-12-01T15:50:23.057Z] + docker inspect -f . python:3.12-slim
+[2026-12-01T15:50:23.057Z] .
+[2026-12-01T15:50:23.085Z] + docker inspect -f . python:3.12-slim
+[2026-12-01T15:50:23.085Z] .
+[2026-12-01T15:50:23.099Z] + docker inspect -f . python:3.12-slim
+[2026-12-01T15:50:23.099Z] .
+[Pipeline] }
+[Pipeline] }
+[Pipeline] }
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] withDockerContainer
+[2026-12-01T15:50:23.574Z] Jenkins seems to be running inside container f5e60d5c28022e2c323909d253b67ba84fe5b0448ec123ef4bfecbbdb0ccb623
+[2026-12-01T15:50:23.596Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace --volumes-from f5e60d5c28022e2c323909d253b67ba84fe5b0448ec123ef4bfecbbdb0ccb623 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-12-01T15:50:23.743Z] $ docker top 23434f482c38b1306e2458db2430bd53709497039f84ed71599eaab2da30f632 -eo pid,comm
+[Pipeline] {
+[Pipeline] withDockerContainer
+[2026-12-01T15:50:23.794Z] Jenkins seems to be running inside container f5e60d5c28022e2c323909d253b67ba84fe5b0448ec123ef4bfecbbdb0ccb623
+[2026-12-01T15:50:23.820Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace --volumes-from f5e60d5c28022e2c323909d253b67ba84fe5b0448ec123ef4bfecbbdb0ccb623 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-12-01T15:50:23.969Z] $ docker top 2ea1d682131da8301a76bbd6920cfe5f592b83f1549db58f907d3615984307e7 -eo pid,comm
+[Pipeline] {
+[Pipeline] withDockerContainer
+[2026-12-01T15:50:24.022Z] Jenkins seems to be running inside container f5e60d5c28022e2c323909d253b67ba84fe5b0448ec123ef4bfecbbdb0ccb623
+[2026-12-01T15:50:24.044Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace --volumes-from f5e60d5c28022e2c323909d253b67ba84fe5b0448ec123ef4bfecbbdb0ccb623 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-12-01T15:50:24.171Z] $ docker top 78fb69edb286f640c63e52165e35a5015f8712650cd792a79210b4ce383721ba -eo pid,comm
+[Pipeline] {
+[Pipeline] withDockerContainer
+[2026-12-01T15:50:24.222Z] Jenkins seems to be running inside container f5e60d5c28022e2c323909d253b67ba84fe5b0448ec123ef4bfecbbdb0ccb623
+[2026-12-01T15:50:24.244Z] $ docker run -t -d -u 0:0 -u root -w /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace --volumes-from f5e60d5c28022e2c323909d253b67ba84fe5b0448ec123ef4bfecbbdb0ccb623 -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** python:3.12-slim cat
+[2026-12-01T15:50:24.367Z] $ docker top 8eef4ee261df377e3c1231ae98e4d39ce8695ea35de5990645d33c208b897084 -eo pid,comm
+[Pipeline] {
+[Pipeline] dir
+[2026-12-01T15:50:24.516Z] Running in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace/services/user-service
+[Pipeline] {
+[Pipeline] dir
+[2026-12-01T15:50:24.522Z] Running in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace/services/booking-service
+[Pipeline] {
+[Pipeline] dir
+[2026-12-01T15:50:24.527Z] Running in /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace/services/notification-service
+[Pipeline] {
+[Pipeline] sh
+[Pipeline] sh
+[Pipeline] sh
+[Pipeline] sh
+[2026-12-01T15:50:24.786Z] + apt-get update -qq
+[2026-12-01T15:50:24.869Z] + pip install --quiet --no-cache-dir --root-user-action=ignore -r requirements-dev.txt pip-audit
+[2026-12-01T15:50:24.877Z] + pip install --quiet --no-cache-dir --root-user-action=ignore -r requirements-dev.txt pip-audit
+[2026-12-01T15:50:24.888Z] + pip install --quiet --no-cache-dir --root-user-action=ignore -r requirements-dev.txt pip-audit
+[2026-12-01T15:50:29.997Z] + apt-get install -y -qq jq git
+[2026-12-01T15:50:38.054Z] debconf: unable to initialize frontend: Dialog
+[2026-12-01T15:50:38.054Z] debconf: (TERM is not set, so the dialog frontend is not usable.)
+[2026-12-01T15:50:38.054Z] debconf: falling back to frontend: Readline
+[2026-12-01T15:50:38.054Z] debconf: unable to initialize frontend: Readline
+[2026-12-01T15:50:38.054Z] debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 52.)
+[2026-12-01T15:50:38.054Z] debconf: falling back to frontend: Teletype
+[2026-12-01T15:50:38.054Z] debconf: unable to initialize frontend: Teletype
+[2026-12-01T15:50:38.054Z] debconf: (This frontend requires a controlling tty.)
+[2026-12-01T15:50:38.054Z] debconf: falling back to frontend: Noninteractive
+[2026-12-01T15:50:41.287Z] + pip install --quiet --root-user-action=ignore pytest
+[2026-12-01T15:50:53.953Z] 
+[2026-12-01T15:50:53.953Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-12-01T15:50:53.953Z] [notice] To update, run: pip install --upgrade pip
+[2026-12-01T15:50:54.205Z] + git config --global --add safe.directory *
+[2026-12-01T15:50:54.205Z] + python -m pytest -p no:cacheprovider tests/scripts --junitxml=tests/scripts-junit.xml
+[2026-12-01T15:50:54.457Z] ============================= test session starts ==============================
+[2026-12-01T15:50:54.457Z] platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+[2026-12-01T15:50:54.457Z] rootdir: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace
+[2026-12-01T15:50:54.457Z] configfile: pytest.ini
+[2026-12-01T15:50:54.457Z] collected 6 items
+[2026-12-01T15:50:54.457Z] 
+[2026-12-01T15:50:54.974Z] tests/scripts/test_deploy_scripts.py ......                              [100%]
+[2026-12-01T15:50:54.974Z] 
+[2026-12-01T15:50:54.974Z] - generated xml file: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace/tests/scripts-junit.xml -
+[2026-12-01T15:50:54.974Z] ============================== 6 passed in 0.71s ===============================
+[Pipeline] }
+[2026-12-01T15:50:55.040Z] $ docker stop --time=1 8eef4ee261df377e3c1231ae98e4d39ce8695ea35de5990645d33c208b897084
+[2026-12-01T15:50:56.395Z] $ docker rm -f --volumes 8eef4ee261df377e3c1231ae98e4d39ce8695ea35de5990645d33c208b897084
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[2026-12-01T15:51:09.640Z] 
+[2026-12-01T15:51:09.640Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-12-01T15:51:09.640Z] [notice] To update, run: pip install --upgrade pip
+[2026-12-01T15:51:09.640Z] ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.
+[2026-12-01T15:51:09.640Z]     unknown package:
+[2026-12-01T15:51:09.640Z]         Expected sha256 435241c61af5909a022f76219d3d1bf24730dc1bf0acabb5ddf4b569ab3cbb30
+[2026-12-01T15:51:09.640Z]              Got        5414cdd738f72ba52af538a7c23db0f50cf1a11f4992ec89c289a839d41e586b
+[2026-12-01T15:51:09.640Z] 
+[2026-12-01T15:51:09.653Z] 
+[2026-12-01T15:51:09.653Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-12-01T15:51:09.653Z] [notice] To update, run: pip install --upgrade pip
+[2026-12-01T15:51:09.653Z] ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.
+[2026-12-01T15:51:09.653Z]     unknown package:
+[2026-12-01T15:51:09.653Z]         Expected sha256 435241c61af5909a022f76219d3d1bf24730dc1bf0acabb5ddf4b569ab3cbb30
+[2026-12-01T15:51:09.653Z]              Got        b08b16d3e12a9a1dc27db79c9f25111ac7f0c35d432944c5f296aec9da3ce28d
+[2026-12-01T15:51:09.653Z] 
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] // dir
+[Pipeline] }
+[2026-12-01T15:51:10.313Z] $ docker stop --time=1 23434f482c38b1306e2458db2430bd53709497039f84ed71599eaab2da30f632
+[2026-12-01T15:51:12.172Z] $ docker rm -f --volumes 23434f482c38b1306e2458db2430bd53709497039f84ed71599eaab2da30f632
+[Pipeline] }
+[2026-12-01T15:51:12.356Z] $ docker stop --time=1 78fb69edb286f640c63e52165e35a5015f8712650cd792a79210b4ce383721ba
+[2026-12-01T15:51:13.792Z] $ docker rm -f --volumes 78fb69edb286f640c63e52165e35a5015f8712650cd792a79210b4ce383721ba
+[Pipeline] // withDockerContainer
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[2026-12-01T15:51:14.721Z] Failed in branch user-service
+[Pipeline] }
+[2026-12-01T15:51:14.749Z] Failed in branch notification-service
+[2026-12-01T15:51:17.597Z] 
+[2026-12-01T15:51:17.597Z] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-12-01T15:51:17.597Z] [notice] To update, run: pip install --upgrade pip
+[2026-12-01T15:51:17.597Z] + ruff check --config ../../ruff.toml .
+[2026-12-01T15:51:17.597Z] All checks passed!
+[2026-12-01T15:51:17.597Z] + bandit -q -r app -ll
+[2026-12-01T15:51:17.852Z] + pip-audit -r requirements.txt
+[2026-12-01T16:14:10.016Z] No known vulnerabilities found
+[2026-12-01T16:14:10.016Z] + python -m pytest -p no:cacheprovider --junitxml=reports/junit.xml --cov=app --cov-report=term --cov-report=xml:reports/coverage.xml --cov-fail-under=80
+[2026-12-01T16:14:10.569Z] ============================= test session starts ==============================
+[2026-12-01T16:14:10.569Z] platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+[2026-12-01T16:14:10.569Z] rootdir: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace
+[2026-12-01T16:14:10.569Z] configfile: pytest.ini
+[2026-12-01T16:14:10.569Z] plugins: anyio-4.16.0, platformdirs-4.14.9, cov-7.1.0
+[2026-12-01T16:14:10.569Z] collected 18 items
+[2026-12-01T16:14:10.569Z] 
+[2026-12-01T16:14:11.326Z] tests/test_bookings.py ..................                                [100%]
+[2026-12-01T16:14:11.326Z] 
+[2026-12-01T16:14:11.326Z] =============================== warnings summary ===============================
+[2026-12-01T16:14:11.326Z] ../../../../../../../../../../../../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+[2026-12-01T16:14:11.326Z]   /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+[2026-12-01T16:14:11.326Z]     from starlette.testclient import TestClient as TestClient  # noqa
+[2026-12-01T16:14:11.326Z] 
+[2026-12-01T16:14:11.326Z] -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[2026-12-01T16:14:11.326Z] - generated xml file: /private/tmp/claude-501/-Users-sp-Documents-Assignments-Sagar-SWE7303---sag/c88701fa-a819-4bf4-9db3-f116d96e727f/scratchpad/jenkins_home/jobs/campus-appointments/branches/main/workspace/services/booking-service/reports/junit.xml -
+[2026-12-01T16:14:11.326Z] ================================ tests coverage ================================
+[2026-12-01T16:14:11.326Z] _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+[2026-12-01T16:14:11.326Z] 
+[2026-12-01T16:14:11.326Z] Name                    Stmts   Miss  Cover
+[2026-12-01T16:14:11.326Z] -------------------------------------------
+[2026-12-01T16:14:11.326Z] app/__init__.py             0      0   100%
+[2026-12-01T16:14:11.326Z] app/config.py              10      0   100%
+[2026-12-01T16:14:11.326Z] app/db.py                  40     19    52%
+[2026-12-01T16:14:11.326Z] app/logging_config.py      20      0   100%
+[2026-12-01T16:14:11.326Z] app/main.py               147     15    90%
+[2026-12-01T16:14:11.326Z] app/models.py              23      0   100%
+[2026-12-01T16:14:11.326Z] app/notifier.py            12      2    83%
+[2026-12-01T16:14:11.326Z] app/schemas.py             37      0   100%
+[2026-12-01T16:14:11.326Z] app/security.py            18      2    89%
+[2026-12-01T16:14:11.326Z] -------------------------------------------
+[2026-12-01T16:14:11.326Z] TOTAL                     307     38    88%
+[2026-12-01T16:14:11.326Z] Coverage XML written to file reports/coverage.xml
+[2026-12-01T16:14:11.326Z] Required test coverage of 80% reached. Total coverage: 87.62%
+[2026-12-01T16:14:11.326Z] ======================== 18 passed, 1 warning in 0.94s =========================
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[2026-12-01T16:14:11.711Z] $ docker stop --time=1 2ea1d682131da8301a76bbd6920cfe5f592b83f1549db58f907d3615984307e7
+[2026-12-01T16:14:12.911Z] $ docker rm -f --volumes 2ea1d682131da8301a76bbd6920cfe5f592b83f1549db58f907d3615984307e7
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // script
+Post stage
+[Pipeline] junit
+[2026-12-01T16:14:13.391Z] Recording test results
+[2026-12-01T16:14:13.405Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build images)
+Stage "Build images" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image vulnerability scan)
+Stage "Image vulnerability scan" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Integration tests)
+Stage "Integration tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to Amazon ECR)
+Stage "Push to Amazon ECR" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approve production deployment)
+Stage "Approve production deployment" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to ECS (rolling))
+Stage "Deploy to ECS (rolling)" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Post-deployment smoke tests)
+Stage "Post-deployment smoke tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-12-01T16:14:15.408Z] + docker compose down -v --remove-orphans
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-01T16:14:15.875Z] Build failed - see stage logs.
+[Pipeline] cleanWs
+[2026-12-01T16:14:15.911Z] [WS-CLEANUP] Deleting project workspace...
+[2026-12-01T16:14:15.912Z] [WS-CLEANUP] Deferred wipeout is used...
+[2026-12-01T16:14:15.919Z] [WS-CLEANUP] done
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

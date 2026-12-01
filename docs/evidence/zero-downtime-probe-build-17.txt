@@ -1,0 +1,2 @@
+# Availability probe during Jenkins build #17 rolling deployment of all 4 services. Each round: GET / , /api/users/health, /api/bookings/health, /api/notifications/health, then 0.5 s pause. Started 2026-12-01T16:48:57Z
+Finished 2026-12-01T17:05:50Z: 2776 OK, 0 non-200

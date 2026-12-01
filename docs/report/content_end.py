@@ -3,33 +3,36 @@
 S = "../evidence/screenshots/"
 
 # Genuine captures shown as Figures 6-12: (file, caption, register row)
+A = "../evidence/aws/"
+
+# Genuine evidence shown as Figures 6-17: (path, caption, requirement)
 GENUINE = [
-    ("EV-J09-jenkins-stage-view-builds-1-to-5.png", "Jenkins stage view of builds #1 to #5 (genuine capture)",
-     "Pipeline stages, failure gates, automatic triggers"),
-    ("EV-J04-jenkins-build-3-pipeline-graph.png", "Pipeline graph of build #3 with parallel per-service branches (genuine capture)",
+    (S + "EV-J12-jenkins-stage-view-aws-deployments.png", "Jenkins stage view including the AWS deployment builds (genuine capture)",
+     "Pipeline stages, gates, deployments"),
+    (S + "EV-J04-jenkins-build-3-pipeline-graph.png", "Parallel per-service branches in the pipeline (genuine capture)",
      "Multiple microservices in one pipeline"),
-    ("EV-J05-jenkins-build-3-test-results.png", "JUnit test results of build #3 (genuine capture)", "Automated testing"),
-    ("EV-J10-jenkins-regression-blocked-test-report.png", "Deliberate regression blocked on a feature branch (genuine capture)",
+    (S + "EV-J05-jenkins-build-3-test-results.png", "JUnit test results in Jenkins (genuine capture)", "Automated testing"),
+    (S + "EV-J10-jenkins-regression-blocked-test-report.png", "Deliberate regression blocked on a feature branch (genuine capture)",
      "Failed test prevents unsafe deployment"),
-    ("EV-J11-jenkins-build-5-selective-notification-only.png", "Build #5 selecting only the changed service (genuine capture)",
+    (S + "EV-J11-jenkins-build-5-selective-notification-only.png", "Build selecting only the changed service (genuine capture)",
      "Independent service builds"),
-    ("EV-A04-student-booked-with-notification.png", "Student booking with notification from a second service (genuine capture)",
-     "CRUD, service-to-service communication"),
-    ("EV-A07-staff-marked-appointment-completed.png", "Staff view after rescheduling, cancellation and completion (genuine capture)",
-     "CRUD, status management, role-based access"),
+    (S + "EV-J14-jenkins-build-17-deployed-and-smoke-tested.png", "Build #17 deployed to AWS and smoke-tested (genuine capture)",
+     "Continuous delivery to AWS"),
+    (S + "AWS-EV-A04-student-booked-with-notification.png", "Booking with notification on the AWS deployment (genuine capture)",
+     "Deployed application, CRUD, service communication"),
+    (S + "AWS-EV-A07-staff-marked-appointment-completed.png", "Staff view after reschedule, cancel and completion on AWS (genuine capture)",
+     "CRUD, status management on AWS"),
+    (A + "cw-requests-5xx-final-20261201-1740.png", "ALB requests and target 5xx rendered by CloudWatch (genuine)",
+     "Monitoring; deployment traffic"),
+    (A + "cw-notification-failures-final-20261201-1740.png", "NotificationFailures log metric during the outage test (CloudWatch)",
+     "Logging-based monitoring (MON01)"),
+    (A + "cw-booking-rollback-tests-20261201-1740.png", "booking-service 5xx and target health during rollback tests (CloudWatch)",
+     "Rollback behaviour (RB01-RB03)"),
+    (A + "cw-ecs-cpu-final-20261201-1740.png", "ECS CPU utilisation per service (CloudWatch)", "Infrastructure metrics"),
 ]
 
-# Still to be captured: (title, what it must show, where, requirement)
-EVIDENCE = [
-    ("GitHub repository", "Repository page and commit history (repo is private: capture while signed in)", "https://github.com/sp-santosh/campus-appointments", "Git source control"),
-    ("Amazon ECR", "Four repositories with Git-SHA tags and scan results", "AWS console > ECR", "Container registry"),
-    ("ECS service and tasks", "campus-prod services with running tasks and deployment events", "AWS console > ECS", "Cloud deployment"),
-    ("ALB target health", "Healthy targets per target group and path rules", "AWS console > EC2 > Target groups", "Load balancing, health checks"),
-    ("Application on the ALB URL", "The same UI served from AWS", "Browser: http://<alb-dns-name>", "Deployed application"),
-    ("CloudWatch dashboard", "Requests, 5xx, p95 latency, CPU, notification failures", "AWS console > CloudWatch > Dashboards", "Monitoring"),
-    ("CloudWatch Logs Insights", "Query across services filtered by request_id", "AWS console > CloudWatch > Logs Insights", "Logging"),
-    ("Rollback in AWS", "ECS event showing a failed deployment rolled back, plus Jenkins log", "AWS console > ECS > Events; Jenkins", "Rollback"),
-]
+# No remaining placeholders: console views replaced by API records in docs/evidence/aws/
+EVIDENCE = []
 
 REFLECTION = [
 ("h1", "11. Personal Reflection and Individual Role"),
@@ -47,9 +50,10 @@ REFLECTION = [
       "constraints, commissioned the implementation through an AI engineering agent, and kept the "
       "decisions that carry risk: publishing the repository, spending money on AWS and approving "
       "deployments. The execution log separates the agent's work, which included writing the code, running "
-      "the Jenkins builds and diagnosing defects, from mine, which included authorising local commits and "
-      "[CONFIRM: GitHub publication and the AWS budget decision]. [CONFIRM: list what you personally "
-      "reviewed, re-ran or changed.]"),
+      "the Jenkins builds and diagnosing defects, from mine: authorising commits and the private GitHub "
+      "repository, approving the AWS plan after reviewing its cost, configuring the Learner Lab "
+      "credentials myself, and approving the production deployments at the Jenkins gate (builds #15 "
+      "and #17). [CONFIRM: add anything else you personally reviewed, re-ran or changed.]"),
 ("h2", "11.2 Feelings"),
 ("p", "[CONFIRM: describe honestly how you felt about delegating implementation, about builds #1 and #2 "
       "failing after local tests had passed, and about the cost exposure of AWS.]"),
@@ -59,8 +63,10 @@ REFLECTION = [
       "broken branch show the gates operating rather than merely configured. It worked less well for "
       "accountability. When implementation is delegated, understanding must be demonstrated through "
       "review and explanation rather than authorship, and the practical demonstration will test exactly "
-      "that. The AWS stages also remained unexecuted because cloud access and budget were not arranged "
-      "when the pipeline was ready; settling them in the first sprint would have removed the bottleneck."),
+      "that. Cloud access was also arranged late: the Learner Lab's session limit, restricted region and "
+      "denied services were discovered only on deployment day, and the session timer, rather than "
+      "engineering judgement, ended up dictating how much rollback testing was possible. Settling "
+      "access and constraints in the first sprint would have removed that pressure."),
 ("h2", "11.4 Analysis"),
 ("p", "The defects were the richest source of learning. Build #1 failed on a lint rule that had passed "
       "locally, because the tool behaved differently in a different directory: a small instance of the "
@@ -72,8 +78,11 @@ REFLECTION = [
       "idle components such as the NAT gateway, load balancer and database, not compute, dominate the "
       "bill, so cost is an architectural property rather than an afterthought. Finally, the AI agent's "
       "code failed the same gates that human code would; automated agents need the same review, testing "
-      "and declaration as any other contributor. [CONFIRM: add what you concluded from reviewing these "
-      "failures.]"),
+      "and declaration as any other contributor. The first live deployment taught the sharpest lesson: "
+      "two pipeline faults, a misread ECS bake period and a clean-up step that deleted the rollback "
+      "scripts, had passed every local test, because the rollback path had only been exercised against a "
+      "stub. A safety mechanism that has never run for real should be treated as untested. [CONFIRM: add "
+      "what you concluded from reviewing these failures.]"),
 ("h2", "11.5 Conclusion and limitations"),
 ("p", "The main limitation of my approach is depth of hands-on practice. I can explain why each gate "
       "exists, but the commands were mostly executed on my behalf. Before the demonstration I must be able "
@@ -95,19 +104,16 @@ CONCLUSION = [
       "CloudWatch monitoring. Against LO1, the solution is planned, constructed and implemented as code; "
       "against LO2, deployment, data, rollback and security strategies were compared and their residual "
       "risks stated; against LO3, each tool was evaluated against credible alternatives."),
-("p", "The evidence must be read precisely. Implemented and verified: the application, containers, unit, "
-      "script and integration tests, static, dependency, image and secret scanning, Terraform validation, "
-      "and five Jenkins runs demonstrating automatic triggering, selective building and a blocked "
-      "regression. Implemented but not yet run in AWS: ECR publication, ECS deployment, load-balancer "
-      "health checks, CloudWatch alarms and rollback. The pipeline is proven up to the cloud boundary, "
-      "not beyond it."),
-("p", "Future work, in priority order, is to: execute and evidence the cloud tests; add HTTPS with an AWS "
-      "Certificate Manager certificate; replace the shared JWT key with asymmetric keys or Amazon Cognito; "
-      "introduce versioned migrations; add an SQS queue between booking and notification; enable RDS "
-      "Multi-AZ and per-AZ NAT gateways for production; add load tests and AWS X-Ray tracing; and "
-      "evaluate blue/green or canary releases once traffic and metrics justify them. Additional services, "
-      "such as calendar integration and e-mail delivery through Amazon SES, would test whether the "
-      "selective pipeline scales as intended."),
+("p", "The evidence must be read precisely. Verified: the application, containers and test suites; "
+      "static, dependency, image and secret scanning; Terraform provisioning on AWS; and continuous "
+      "delivery from Jenkins to ECS with no failed requests in the final rollout, circuit-breaker and "
+      "manual rollback, and alarm-based monitoring. Not verified: alarm-triggered rollback, which failed "
+      "because metrics lagged the bake period, and the designed region, IAM roles, Service Connect and "
+      "two-task redundancy, which the lab account could not provide."),
+("p", "Future work, in priority order, is to replace alarm-based rollback with blue/green or canary "
+      "releases that have a configurable bake time; add HTTPS and asymmetric token signing; introduce "
+      "versioned migrations; place an SQS queue between booking and notification; restore Multi-AZ "
+      "redundancy; and add load testing and distributed tracing."),
 ]
 
 REFERENCES = [

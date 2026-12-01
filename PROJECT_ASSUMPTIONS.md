@@ -24,6 +24,7 @@ These are inventions used to make the scenario concrete. They are labelled as su
 | Schema created at start-up (no migrations) | Prototype simplification; recorded as a limitation | Report 6.4 |
 | Region eu-west-2 | UK data residency | `variables.tf` |
 | Fargate ARM64 (Graviton) | The build host is Apple Silicon (arm64); ARM64 Fargate is also cheaper than x86 | `ecs.tf` (changed in session 2) |
+| AWS Academy Learner Lab deployment | us-east-1, LabRole, no Service Connect (Cloud Map denied), 1 task per service, no autoscaling, db.t3.micro. Design keeps the full configuration behind Terraform variables | report Table 9 |
 | Local Jenkins in Docker | No Jenkins server available; local Jenkins costs nothing | `jenkins/` |
 
 ## C. Unresolved and awaiting decision

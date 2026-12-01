@@ -1,0 +1,39 @@
+# ALB target health - 2026-12-01T17:40:22Z
+## campus-prod-booking-service/67093396c5910401
+10.20.10.88	healthy
+## campus-prod-frontend/26c2a588975a32bd
+10.20.10.254	healthy
+## campus-prod-notification-service/4a30a9969f0e1703
+10.20.11.222	healthy
+## campus-prod-user-service/4a7b1b81b93d8b6f
+10.20.11.183	healthy
+
+# Listener rules
+10	["/api/users*","/api/auth*"]
+20	["/api/slots*","/api/bookings*"]
+30	["/api/notifications*"]
+default	null
+
+# ECR images
+campus/user-service	d393847644b1	2026-12-01T16:40:39.906000+00:00	None
+campus/user-service	683e0fa3cff2	2026-12-01T14:46:32.041000+00:00	None
+campus/user-service	80cc16ffb7a3	2026-12-01T15:08:49.079000+00:00	None
+campus/booking-service	683e0fa3cff2	2026-12-01T14:47:54.557000+00:00	None
+campus/booking-service	d393847644b1	2026-12-01T16:42:11.405000+00:00	None
+campus/booking-service	80cc16ffb7a3	2026-12-01T15:09:37.388000+00:00	None
+campus/notification-service	80cc16ffb7a3	2026-12-01T15:10:30.265000+00:00	None
+campus/notification-service	683e0fa3cff2	2026-12-01T14:49:13.406000+00:00	None
+campus/notification-service	d393847644b1	2026-12-01T16:43:52.302000+00:00	None
+campus/frontend	80cc16ffb7a3	2026-12-01T15:11:04.867000+00:00	None
+campus/frontend	683e0fa3cff2	2026-12-01T14:49:58.804000+00:00	None
+
+# CloudWatch alarms
+campus-prod-alb-p95-latency	OK	2026-12-01T14:54:12.688000+00:00
+campus-prod-booking-service-5xx	ALARM	2026-12-01T17:37:45.719000+00:00
+campus-prod-booking-service-unhealthy	OK	2026-12-01T15:04:38.515000+00:00
+campus-prod-frontend-unhealthy	OK	2026-12-01T15:04:19.616000+00:00
+campus-prod-notification-failures	OK	2026-12-01T17:35:24.382000+00:00
+campus-prod-notification-service-5xx	OK	2026-12-01T14:53:54.832000+00:00
+campus-prod-notification-service-unhealthy	OK	2026-12-01T17:21:42.100000+00:00
+campus-prod-user-service-5xx	OK	2026-12-01T14:53:49.923000+00:00
+campus-prod-user-service-unhealthy	OK	2026-12-01T15:04:27.135000+00:00

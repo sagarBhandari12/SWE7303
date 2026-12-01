@@ -1,0 +1,10 @@
+# MON01: notification-service outage -> NotificationFailures alarm (2026-12-01T17:06:57Z)
+alarm before: OK
+notification-service desiredCount -> 0
+17:07:15 notification-service has 0 running tasks
+17:07:18 bookings created while notification-service was down: HTTP [201, 201, 201, 201, 201]  (graceful degradation: bookings still succeed)
+17:17:49 alarm state: OK
+Threshold Crossed: no datapoints were received for 1 period and 1 missing datapoint was treated as [NonBreaching].
+## booking-service WARNING log lines (CloudWatch Logs)
+notification-service desiredCount -> 1
+17:18:39 notification-service restored: {"status":"ok","service":"notification-service","version":"d393847644b1"}
