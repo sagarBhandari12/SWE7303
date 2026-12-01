@@ -54,7 +54,32 @@ variable "jenkins_role_name" {
   default     = ""
 }
 
+variable "lab_role_arn" {
+  description = <<-EOT
+    AWS Academy Learner Lab cannot create IAM roles. Set this to the provided
+    LabRole ARN to use it as the ECS execution and task role; leave empty in a
+    normal account, where least-privilege roles are created (iam.tf).
+  EOT
+  type        = string
+  default     = ""
+}
+
+variable "enable_autoscaling" {
+  description = "Target-tracking autoscaling (needs the Application Auto Scaling service-linked role)."
+  type        = bool
+  default     = true
+}
+
+variable "db_instance_class" {
+  type    = string
+  default = "db.t4g.micro"
+}
+
 locals {
+  use_lab_role       = var.lab_role_arn != ""
+  execution_role_arn = local.use_lab_role ? var.lab_role_arn : aws_iam_role.execution[0].arn
+  task_role_arn      = local.use_lab_role ? var.lab_role_arn : aws_iam_role.task[0].arn
+
   name = "campus-${var.environment}"
 
   # Single source of truth for every service: port, health check, ALB paths,

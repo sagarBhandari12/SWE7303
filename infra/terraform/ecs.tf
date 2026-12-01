@@ -39,8 +39,8 @@ resource "aws_ecs_task_definition" "svc" {
   network_mode             = "awsvpc"
   cpu                      = 256 # 0.25 vCPU
   memory                   = 512 # MiB
-  execution_role_arn       = aws_iam_role.execution.arn
-  task_role_arn            = aws_iam_role.task.arn
+  execution_role_arn       = local.execution_role_arn
+  task_role_arn            = local.task_role_arn
   runtime_platform {
     operating_system_family = "LINUX"
     cpu_architecture        = "ARM64" # Graviton: matches the arm64 build host and costs less than x86
@@ -139,7 +139,7 @@ resource "aws_ecs_service" "svc" {
 
 # Target-tracking autoscaling: keep average CPU near 60 %, between 2 and 6 tasks.
 resource "aws_appautoscaling_target" "svc" {
-  for_each           = local.services
+  for_each           = var.enable_autoscaling ? local.services : {}
   service_namespace  = "ecs"
   resource_id        = "service/${aws_ecs_cluster.main.name}/${aws_ecs_service.svc[each.key].name}"
   scalable_dimension = "ecs:service:DesiredCount"
@@ -148,7 +148,7 @@ resource "aws_appautoscaling_target" "svc" {
 }
 
 resource "aws_appautoscaling_policy" "cpu" {
-  for_each           = local.services
+  for_each           = var.enable_autoscaling ? local.services : {}
   name               = "${each.key}-cpu60"
   policy_type        = "TargetTrackingScaling"
   service_namespace  = aws_appautoscaling_target.svc[each.key].service_namespace

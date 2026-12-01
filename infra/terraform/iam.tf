@@ -11,18 +11,21 @@ data "aws_iam_policy_document" "ecs_assume" {
 }
 
 resource "aws_iam_role" "execution" {
+  count              = local.use_lab_role ? 0 : 1
   name               = "${local.name}-ecs-execution"
   assume_role_policy = data.aws_iam_policy_document.ecs_assume.json
 }
 
 resource "aws_iam_role_policy_attachment" "execution_managed" {
-  role       = aws_iam_role.execution.name
+  count      = local.use_lab_role ? 0 : 1
+  role       = aws_iam_role.execution[0].name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
 }
 
 resource "aws_iam_role_policy" "execution_secrets" {
-  name = "read-project-secrets"
-  role = aws_iam_role.execution.id
+  count = local.use_lab_role ? 0 : 1
+  name  = "read-project-secrets"
+  role  = aws_iam_role.execution[0].id
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
@@ -37,6 +40,7 @@ resource "aws_iam_role_policy" "execution_secrets" {
 # --- Task role: the identity of the application code itself. The services
 #     call no AWS APIs today, so it has no permissions (least privilege).
 resource "aws_iam_role" "task" {
+  count              = local.use_lab_role ? 0 : 1
   name               = "${local.name}-ecs-task"
   assume_role_policy = data.aws_iam_policy_document.ecs_assume.json
 }
@@ -45,7 +49,8 @@ resource "aws_iam_role" "task" {
 data "aws_caller_identity" "current" {}
 
 resource "aws_iam_policy" "jenkins_deployer" {
-  name = "${local.name}-jenkins-deployer"
+  count = local.use_lab_role ? 0 : 1
+  name  = "${local.name}-jenkins-deployer"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -59,13 +64,13 @@ resource "aws_iam_policy" "jenkins_deployer" {
         "ecs:RegisterTaskDefinition"],
       Resource = "*" },
       { Effect = "Allow", Action = ["iam:PassRole"],
-      Resource = [aws_iam_role.execution.arn, aws_iam_role.task.arn] }
+      Resource = [local.execution_role_arn, local.task_role_arn] }
     ]
   })
 }
 
 resource "aws_iam_role_policy_attachment" "jenkins" {
-  count      = var.jenkins_role_name == "" ? 0 : 1
+  count      = var.jenkins_role_name == "" || local.use_lab_role ? 0 : 1
   role       = var.jenkins_role_name
-  policy_arn = aws_iam_policy.jenkins_deployer.arn
+  policy_arn = aws_iam_policy.jenkins_deployer[0].arn
 }

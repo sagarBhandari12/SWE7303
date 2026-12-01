@@ -13,7 +13,7 @@ jenkins:
     - envVars:
         env:
           - key: "AWS_REGION"
-            value: "eu-west-2"
+            value: "${AWS_REGION:-eu-west-2}"
           # Set to "true" only after AWS credentials, ECR_REGISTRY and
           # ALB_URL are configured; until then the ECR/deploy stages are skipped.
           - key: "DEPLOY_ENABLED"
