@@ -26,8 +26,9 @@ variable "db_multi_az" {
 }
 
 variable "alarm_email" {
-  description = "Address subscribed to the alarm SNS topic (confirm the subscription e-mail)."
+  description = "Address subscribed to the alarm SNS topic (confirm the subscription e-mail); empty = no e-mail, alarms still visible in CloudWatch."
   type        = string
+  default     = ""
 }
 
 variable "db_deletion_protection" {
