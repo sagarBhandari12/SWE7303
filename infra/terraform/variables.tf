@@ -71,12 +71,23 @@ variable "enable_autoscaling" {
   default     = true
 }
 
+variable "use_service_connect" {
+  description = <<-EOT
+    true: booking-service calls notification-service via ECS Service Connect
+    (Cloud Map). AWS Academy Learner Lab denies Cloud Map, so false routes the
+    call through the ALB path rule instead (still protected by the internal key).
+  EOT
+  type        = bool
+  default     = true
+}
+
 variable "db_instance_class" {
   type    = string
   default = "db.t4g.micro"
 }
 
 locals {
+  notification_url   = var.use_service_connect ? "http://notification-service:8000" : "http://${aws_lb.main.dns_name}"
   use_lab_role       = var.lab_role_arn != ""
   execution_role_arn = local.use_lab_role ? var.lab_role_arn : aws_iam_role.execution[0].arn
   task_role_arn      = local.use_lab_role ? var.lab_role_arn : aws_iam_role.task[0].arn

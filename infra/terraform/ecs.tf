@@ -5,12 +5,18 @@ resource "aws_ecs_cluster" "main" {
     name  = "containerInsights" # per-task CPU/memory metrics in CloudWatch
     value = "enabled"
   }
-  service_connect_defaults { namespace = aws_service_discovery_http_namespace.main.arn }
+  dynamic "service_connect_defaults" {
+    for_each = var.use_service_connect ? [1] : []
+    content { namespace = aws_service_discovery_http_namespace.main[0].arn }
+  }
 }
 
 # Cloud Map namespace used by ECS Service Connect, so booking-service can call
 # http://notification-service:8000 by name, as it does in Docker Compose.
-resource "aws_service_discovery_http_namespace" "main" { name = "campus.internal" }
+resource "aws_service_discovery_http_namespace" "main" {
+  count = var.use_service_connect ? 1 : 0
+  name  = "campus.internal"
+}
 
 resource "aws_cloudwatch_log_group" "svc" {
   for_each          = local.services
@@ -53,7 +59,7 @@ resource "aws_ecs_task_definition" "svc" {
     portMappings = [{ name = "http", containerPort = each.value.port, protocol = "tcp", appProtocol = "http" }]
     environment = concat(
       [{ name = "APP_VERSION", value = var.image_tag }],
-      each.key == "booking-service" ? [{ name = "NOTIFICATION_URL", value = "http://notification-service:8000" }] : []
+      each.key == "booking-service" ? [{ name = "NOTIFICATION_URL", value = local.notification_url }] : []
     )
     secrets = lookup(local.backend_secrets, each.key, [])
     healthCheck = {
@@ -116,16 +122,19 @@ resource "aws_ecs_service" "svc" {
     container_port   = each.value.port
   }
 
-  service_connect_configuration {
-    enabled = true
-    dynamic "service" {
-      for_each = contains(keys(local.backend_services), each.key) ? [1] : []
-      content {
-        port_name      = "http"
-        discovery_name = each.key
-        client_alias {
-          port     = 8000
-          dns_name = each.key
+  dynamic "service_connect_configuration" {
+    for_each = var.use_service_connect ? [1] : []
+    content {
+      enabled = true
+      dynamic "service" {
+        for_each = contains(keys(local.backend_services), each.key) ? [1] : []
+        content {
+          port_name      = "http"
+          discovery_name = each.key
+          client_alias {
+            port     = 8000
+            dns_name = each.key
+          }
         }
       }
     }

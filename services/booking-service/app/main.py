@@ -8,7 +8,7 @@ from sqlalchemy import select, text, update
 from sqlalchemy.orm import Session
 
 from . import models, notifier, schemas
-from .config import SERVICE_NAME, VERSION
+from .config import FAULT_INJECTION, SERVICE_NAME, VERSION
 from .db import get_db, init_schema
 from .logging_config import configure_logging
 from .security import current_claims, require_role
@@ -41,7 +41,11 @@ async def access_log(request: Request, call_next):
 
 @app.get("/health")
 @app.get("/api/bookings/health")
-def health(db: Session = Depends(get_db)):
+def health(request: Request, db: Session = Depends(get_db)):
+    user_facing = request.url.path.startswith("/api/")
+    if FAULT_INJECTION == "unhealthy" or (FAULT_INJECTION == "errors" and user_facing):
+        code = 503 if FAULT_INJECTION == "unhealthy" else 500
+        raise HTTPException(code, f"fault injected: {FAULT_INJECTION}")
     try:
         db.execute(text("SELECT 1"))
     except Exception:

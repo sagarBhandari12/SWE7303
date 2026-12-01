@@ -12,3 +12,4 @@ region             = "us-east-1"   # Learner Lab regions are restricted (eu-west
 lab_role_arn       = "arn:aws:iam::ACCOUNT_ID:role/LabRole"
 enable_autoscaling = false         # Learner Lab cannot create the autoscaling service-linked role
 db_instance_class  = "db.t3.micro"
+use_service_connect = false       # Learner Lab denies Cloud Map (servicediscovery:CreateHttpNamespace)

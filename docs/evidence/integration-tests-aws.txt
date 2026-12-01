@@ -1,0 +1,9 @@
+# Integration tests against the AWS deployment (ALB, us-east-1) - 2026-12-01 15:02 GMT
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/users/health] PASSED [ 14%]
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/bookings/health] PASSED [ 28%]
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/api/notifications/health] PASSED [ 42%]
+tests/integration/test_end_to_end.py::test_i01_every_service_healthy_through_gateway[/] PASSED [ 57%]
+tests/integration/test_end_to_end.py::test_i02_full_booking_journey_across_three_services PASSED [ 71%]
+tests/integration/test_end_to_end.py::test_i03_notification_endpoint_not_writable_from_outside PASSED [ 85%]
+tests/integration/test_end_to_end.py::test_i04_version_reported_by_health_matches_build PASSED [100%]
+============================== 7 passed in 7.14s ===============================

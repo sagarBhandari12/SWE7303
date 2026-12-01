@@ -1,0 +1,2225 @@
+data.aws_caller_identity.current: Reading...
+data.aws_availability_zones.available: Reading...
+data.aws_iam_policy_document.ecs_assume: Reading...
+data.aws_iam_policy_document.ecs_assume: Read complete after 0s [id=1077804475]
+aws_ecr_repository.svc["frontend"]: Refreshing state... [id=campus/frontend]
+aws_ecr_repository.svc["booking-service"]: Refreshing state... [id=campus/booking-service]
+aws_ecr_repository.svc["user-service"]: Refreshing state... [id=campus/user-service]
+aws_ecr_repository.svc["notification-service"]: Refreshing state... [id=campus/notification-service]
+data.aws_caller_identity.current: Read complete after 0s [id=750623320562]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+aws_ecr_lifecycle_policy.svc["notification-service"]: Refreshing state... [id=campus/notification-service]
+aws_ecr_lifecycle_policy.svc["user-service"]: Refreshing state... [id=campus/user-service]
+aws_ecr_lifecycle_policy.svc["booking-service"]: Refreshing state... [id=campus/booking-service]
+aws_ecr_lifecycle_policy.svc["frontend"]: Refreshing state... [id=campus/frontend]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_dashboard.main will be created
+  + resource "aws_cloudwatch_dashboard" "main" {
+      + dashboard_arn  = (known after apply)
+      + dashboard_body = (known after apply)
+      + dashboard_name = "campus-prod"
+      + id             = (known after apply)
+    }
+
+  # aws_cloudwatch_log_group.svc["booking-service"] will be created
+  + resource "aws_cloudwatch_log_group" "svc" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/ecs/campus-prod/booking-service"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 30
+      + skip_destroy      = false
+      + tags_all          = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+    }
+
+  # aws_cloudwatch_log_group.svc["frontend"] will be created
+  + resource "aws_cloudwatch_log_group" "svc" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/ecs/campus-prod/frontend"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 30
+      + skip_destroy      = false
+      + tags_all          = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+    }
+
+  # aws_cloudwatch_log_group.svc["notification-service"] will be created
+  + resource "aws_cloudwatch_log_group" "svc" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/ecs/campus-prod/notification-service"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 30
+      + skip_destroy      = false
+      + tags_all          = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+    }
+
+  # aws_cloudwatch_log_group.svc["user-service"] will be created
+  + resource "aws_cloudwatch_log_group" "svc" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/ecs/campus-prod/user-service"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 30
+      + skip_destroy      = false
+      + tags_all          = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+    }
+
+  # aws_cloudwatch_log_metric_filter.notification_failures will be created
+  + resource "aws_cloudwatch_log_metric_filter" "notification_failures" {
+      + id             = (known after apply)
+      + log_group_name = "/ecs/campus-prod/booking-service"
+      + name           = "notification-failures"
+      + pattern        = "{ $.level = \"WARNING\" && $.message = \"notification failed*\" }"
+
+      + metric_transformation {
+          + name      = "NotificationFailures"
+          + namespace = "CampusAppointments"
+          + unit      = "None"
+          + value     = "1"
+        }
+    }
+
+  # aws_cloudwatch_metric_alarm.latency will be created
+  + resource "aws_cloudwatch_metric_alarm" "latency" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "p95 response time above 1 s for 5 minutes"
+      + alarm_name                            = "campus-prod-alb-p95-latency"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 5
+      + extended_statistic                    = "p95"
+      + id                                    = (known after apply)
+      + metric_name                           = "TargetResponseTime"
+      + namespace                             = "AWS/ApplicationELB"
+      + period                                = 60
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + threshold                             = 1
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.notification_failures will be created
+  + resource "aws_cloudwatch_metric_alarm" "notification_failures" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "campus-prod-notification-failures"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "NotificationFailures"
+      + namespace                             = "CampusAppointments"
+      + period                                = 300
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + threshold                             = 3
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.target_5xx["booking-service"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "target_5xx" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "More than 5 HTTP 5xx responses from booking-service in two consecutive minutes"
+      + alarm_name                            = "campus-prod-booking-service-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_Target_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + threshold                             = 5
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.target_5xx["notification-service"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "target_5xx" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "More than 5 HTTP 5xx responses from notification-service in two consecutive minutes"
+      + alarm_name                            = "campus-prod-notification-service-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_Target_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + threshold                             = 5
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.target_5xx["user-service"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "target_5xx" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "More than 5 HTTP 5xx responses from user-service in two consecutive minutes"
+      + alarm_name                            = "campus-prod-user-service-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_Target_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + threshold                             = 5
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts["booking-service"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "campus-prod-booking-service-unhealthy"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "UnHealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + period                                = 60
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "missing"
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "campus-prod-frontend-unhealthy"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "UnHealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + period                                = 60
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "missing"
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts["notification-service"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "campus-prod-notification-service-unhealthy"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "UnHealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + period                                = 60
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "missing"
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts["user-service"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "campus-prod-user-service-unhealthy"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "UnHealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + period                                = 60
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "missing"
+    }
+
+  # aws_db_instance.main will be created
+  + resource "aws_db_instance" "main" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + apply_immediately                     = false
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = 7
+      + backup_target                         = (known after apply)
+      + backup_window                         = (known after apply)
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = false
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "users_db"
+      + db_subnet_group_name                  = "campus-prod"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + deletion_protection                   = false
+      + domain_fqdn                           = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "postgres"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = "16"
+      + engine_version_actual                 = (known after apply)
+      + final_snapshot_identifier             = "campus-prod-final"
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "campus-prod"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t3.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = (known after apply)
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + max_allocated_storage                 = 100
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = false
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = (known after apply)
+      + password                              = (sensitive value)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + publicly_accessible                   = false
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_encrypted                     = true
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + timezone                              = (known after apply)
+      + username                              = "campus_admin"
+      + vpc_security_group_ids                = (known after apply)
+    }
+
+  # aws_db_subnet_group.main will be created
+  + resource "aws_db_subnet_group" "main" {
+      + arn                     = (known after apply)
+      + description             = "Managed by Terraform"
+      + id                      = (known after apply)
+      + name                    = "campus-prod"
+      + name_prefix             = (known after apply)
+      + subnet_ids              = (known after apply)
+      + supported_network_types = (known after apply)
+      + tags_all                = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # aws_ecs_cluster.main will be created
+  + resource "aws_ecs_cluster" "main" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + name     = "campus-prod"
+      + tags_all = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+
+      + service_connect_defaults {
+          + namespace = (known after apply)
+        }
+
+      + setting {
+          + name  = "containerInsights"
+          + value = "enabled"
+        }
+    }
+
+  # aws_ecs_service.svc["booking-service"] will be created
+  + resource "aws_ecs_service" "svc" {
+      + availability_zone_rebalancing      = "DISABLED"
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = false
+      + enable_execute_command             = false
+      + health_check_grace_period_seconds  = 30
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "booking-service"
+      + platform_version                   = (known after apply)
+      + scheduling_strategy                = "REPLICA"
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = false
+
+      + alarms {
+          + alarm_names = [
+              + "campus-prod-booking-service-5xx",
+            ]
+          + enable      = true
+          + rollback    = true
+        }
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + load_balancer {
+          + container_name   = "booking-service"
+          + container_port   = 8000
+          + target_group_arn = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = (known after apply)
+          + subnets          = (known after apply)
+        }
+
+      + service_connect_configuration {
+          + enabled   = true
+          + namespace = (known after apply)
+
+          + service {
+              + discovery_name = "booking-service"
+              + port_name      = "http"
+
+              + client_alias {
+                  + dns_name = "booking-service"
+                  + port     = 8000
+                }
+            }
+        }
+    }
+
+  # aws_ecs_service.svc["frontend"] will be created
+  + resource "aws_ecs_service" "svc" {
+      + availability_zone_rebalancing      = "DISABLED"
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = false
+      + enable_execute_command             = false
+      + health_check_grace_period_seconds  = 30
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "frontend"
+      + platform_version                   = (known after apply)
+      + scheduling_strategy                = "REPLICA"
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = false
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + load_balancer {
+          + container_name   = "frontend"
+          + container_port   = 8080
+          + target_group_arn = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = (known after apply)
+          + subnets          = (known after apply)
+        }
+
+      + service_connect_configuration {
+          + enabled   = true
+          + namespace = (known after apply)
+        }
+    }
+
+  # aws_ecs_service.svc["notification-service"] will be created
+  + resource "aws_ecs_service" "svc" {
+      + availability_zone_rebalancing      = "DISABLED"
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = false
+      + enable_execute_command             = false
+      + health_check_grace_period_seconds  = 30
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "notification-service"
+      + platform_version                   = (known after apply)
+      + scheduling_strategy                = "REPLICA"
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = false
+
+      + alarms {
+          + alarm_names = [
+              + "campus-prod-notification-service-5xx",
+            ]
+          + enable      = true
+          + rollback    = true
+        }
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + load_balancer {
+          + container_name   = "notification-service"
+          + container_port   = 8000
+          + target_group_arn = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = (known after apply)
+          + subnets          = (known after apply)
+        }
+
+      + service_connect_configuration {
+          + enabled   = true
+          + namespace = (known after apply)
+
+          + service {
+              + discovery_name = "notification-service"
+              + port_name      = "http"
+
+              + client_alias {
+                  + dns_name = "notification-service"
+                  + port     = 8000
+                }
+            }
+        }
+    }
+
+  # aws_ecs_service.svc["user-service"] will be created
+  + resource "aws_ecs_service" "svc" {
+      + availability_zone_rebalancing      = "DISABLED"
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = false
+      + enable_execute_command             = false
+      + health_check_grace_period_seconds  = 30
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "user-service"
+      + platform_version                   = (known after apply)
+      + scheduling_strategy                = "REPLICA"
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = false
+
+      + alarms {
+          + alarm_names = [
+              + "campus-prod-user-service-5xx",
+            ]
+          + enable      = true
+          + rollback    = true
+        }
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + load_balancer {
+          + container_name   = "user-service"
+          + container_port   = 8000
+          + target_group_arn = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = (known after apply)
+          + subnets          = (known after apply)
+        }
+
+      + service_connect_configuration {
+          + enabled   = true
+          + namespace = (known after apply)
+
+          + service {
+              + discovery_name = "user-service"
+              + port_name      = "http"
+
+              + client_alias {
+                  + dns_name = "user-service"
+                  + port     = 8000
+                }
+            }
+        }
+    }
+
+  # aws_ecs_task_definition.svc["booking-service"] will be created
+  + resource "aws_ecs_task_definition" "svc" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::750623320562:role/LabRole"
+      + family                   = "campus-booking-service"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags_all                 = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + task_role_arn            = "arn:aws:iam::750623320562:role/LabRole"
+      + track_latest             = false
+
+      + runtime_platform {
+          + cpu_architecture        = "ARM64"
+          + operating_system_family = "LINUX"
+        }
+    }
+
+  # aws_ecs_task_definition.svc["frontend"] will be created
+  + resource "aws_ecs_task_definition" "svc" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = jsonencode(
+            [
+              + {
+                  + environment            = [
+                      + {
+                          + name  = "APP_VERSION"
+                          + value = "683e0fa3cff2"
+                        },
+                    ]
+                  + essential              = true
+                  + healthCheck            = {
+                      + command     = [
+                          + "CMD-SHELL",
+                          + "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1",
+                        ]
+                      + interval    = 15
+                      + retries     = 3
+                      + startPeriod = 20
+                      + timeout     = 5
+                    }
+                  + image                  = "750623320562.dkr.ecr.us-east-1.amazonaws.com/campus/frontend:683e0fa3cff2"
+                  + logConfiguration       = {
+                      + logDriver = "awslogs"
+                      + options   = {
+                          + awslogs-group         = "/ecs/campus-prod/frontend"
+                          + awslogs-region        = "us-east-1"
+                          + awslogs-stream-prefix = "frontend"
+                        }
+                    }
+                  + name                   = "frontend"
+                  + portMappings           = [
+                      + {
+                          + appProtocol   = "http"
+                          + containerPort = 8080
+                          + name          = "http"
+                          + protocol      = "tcp"
+                        },
+                    ]
+                  + readonlyRootFilesystem = false
+                  + secrets                = []
+                },
+            ]
+        )
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::750623320562:role/LabRole"
+      + family                   = "campus-frontend"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags_all                 = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + task_role_arn            = "arn:aws:iam::750623320562:role/LabRole"
+      + track_latest             = false
+
+      + runtime_platform {
+          + cpu_architecture        = "ARM64"
+          + operating_system_family = "LINUX"
+        }
+    }
+
+  # aws_ecs_task_definition.svc["notification-service"] will be created
+  + resource "aws_ecs_task_definition" "svc" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::750623320562:role/LabRole"
+      + family                   = "campus-notification-service"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags_all                 = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + task_role_arn            = "arn:aws:iam::750623320562:role/LabRole"
+      + track_latest             = false
+
+      + runtime_platform {
+          + cpu_architecture        = "ARM64"
+          + operating_system_family = "LINUX"
+        }
+    }
+
+  # aws_ecs_task_definition.svc["user-service"] will be created
+  + resource "aws_ecs_task_definition" "svc" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::750623320562:role/LabRole"
+      + family                   = "campus-user-service"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags_all                 = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + task_role_arn            = "arn:aws:iam::750623320562:role/LabRole"
+      + track_latest             = false
+
+      + runtime_platform {
+          + cpu_architecture        = "ARM64"
+          + operating_system_family = "LINUX"
+        }
+    }
+
+  # aws_lb.main will be created
+  + resource "aws_lb" "main" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = true
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = (known after apply)
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "campus-prod"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags_all                                                     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # aws_lb_listener.http will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # aws_lb_listener_rule.api["booking-service"] will be created
+  + resource "aws_lb_listener_rule" "api" {
+      + arn          = (known after apply)
+      + id           = (known after apply)
+      + listener_arn = (known after apply)
+      + priority     = 20
+      + tags_all     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+
+      + action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + condition {
+          + path_pattern {
+              + values = [
+                  + "/api/bookings*",
+                  + "/api/slots*",
+                ]
+            }
+        }
+    }
+
+  # aws_lb_listener_rule.api["notification-service"] will be created
+  + resource "aws_lb_listener_rule" "api" {
+      + arn          = (known after apply)
+      + id           = (known after apply)
+      + listener_arn = (known after apply)
+      + priority     = 30
+      + tags_all     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+
+      + action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + condition {
+          + path_pattern {
+              + values = [
+                  + "/api/notifications*",
+                ]
+            }
+        }
+    }
+
+  # aws_lb_listener_rule.api["user-service"] will be created
+  + resource "aws_lb_listener_rule" "api" {
+      + arn          = (known after apply)
+      + id           = (known after apply)
+      + listener_arn = (known after apply)
+      + priority     = 10
+      + tags_all     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+
+      + action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + condition {
+          + path_pattern {
+              + values = [
+                  + "/api/auth*",
+                  + "/api/users*",
+                ]
+            }
+        }
+    }
+
+  # aws_lb_target_group.svc["booking-service"] will be created
+  + resource "aws_lb_target_group" "svc" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "30"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "campus-prod-booking-service"
+      + name_prefix                        = (known after apply)
+      + port                               = 8000
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + slow_start                         = 0
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + target_type                        = "ip"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 15
+          + matcher             = "200"
+          + path                = "/health"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # aws_lb_target_group.svc["frontend"] will be created
+  + resource "aws_lb_target_group" "svc" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "30"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "campus-prod-frontend"
+      + name_prefix                        = (known after apply)
+      + port                               = 8080
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + slow_start                         = 0
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + target_type                        = "ip"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 15
+          + matcher             = "200"
+          + path                = "/healthz"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # aws_lb_target_group.svc["notification-service"] will be created
+  + resource "aws_lb_target_group" "svc" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "30"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "campus-prod-notification-service"
+      + name_prefix                        = (known after apply)
+      + port                               = 8000
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + slow_start                         = 0
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + target_type                        = "ip"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 15
+          + matcher             = "200"
+          + path                = "/health"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # aws_lb_target_group.svc["user-service"] will be created
+  + resource "aws_lb_target_group" "svc" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "30"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "campus-prod-user-service"
+      + name_prefix                        = (known after apply)
+      + port                               = 8000
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + slow_start                         = 0
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + target_type                        = "ip"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 15
+          + matcher             = "200"
+          + path                = "/health"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # aws_secretsmanager_secret.db_url["booking-service"] will be created
+  + resource "aws_secretsmanager_secret" "db_url" {
+      + arn                            = (known after apply)
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + name                           = "campus-prod/booking-service/database-url"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 30
+      + tags_all                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+
+      + replica (known after apply)
+    }
+
+  # aws_secretsmanager_secret.db_url["notification-service"] will be created
+  + resource "aws_secretsmanager_secret" "db_url" {
+      + arn                            = (known after apply)
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + name                           = "campus-prod/notification-service/database-url"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 30
+      + tags_all                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+
+      + replica (known after apply)
+    }
+
+  # aws_secretsmanager_secret.db_url["user-service"] will be created
+  + resource "aws_secretsmanager_secret" "db_url" {
+      + arn                            = (known after apply)
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + name                           = "campus-prod/user-service/database-url"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 30
+      + tags_all                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+
+      + replica (known after apply)
+    }
+
+  # aws_secretsmanager_secret.internal will be created
+  + resource "aws_secretsmanager_secret" "internal" {
+      + arn                            = (known after apply)
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + name                           = "campus-prod/internal-api-key"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 30
+      + tags_all                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+
+      + replica (known after apply)
+    }
+
+  # aws_secretsmanager_secret.jwt will be created
+  + resource "aws_secretsmanager_secret" "jwt" {
+      + arn                            = (known after apply)
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + name                           = "campus-prod/jwt-secret"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 30
+      + tags_all                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+
+      + replica (known after apply)
+    }
+
+  # aws_secretsmanager_secret_version.db_url["booking-service"] will be created
+  + resource "aws_secretsmanager_secret_version" "db_url" {
+      + arn                  = (known after apply)
+      + has_secret_string_wo = (known after apply)
+      + id                   = (known after apply)
+      + secret_id            = (known after apply)
+      + secret_string        = (sensitive value)
+      + version_id           = (known after apply)
+      + version_stages       = (known after apply)
+    }
+
+  # aws_secretsmanager_secret_version.db_url["notification-service"] will be created
+  + resource "aws_secretsmanager_secret_version" "db_url" {
+      + arn                  = (known after apply)
+      + has_secret_string_wo = (known after apply)
+      + id                   = (known after apply)
+      + secret_id            = (known after apply)
+      + secret_string        = (sensitive value)
+      + version_id           = (known after apply)
+      + version_stages       = (known after apply)
+    }
+
+  # aws_secretsmanager_secret_version.db_url["user-service"] will be created
+  + resource "aws_secretsmanager_secret_version" "db_url" {
+      + arn                  = (known after apply)
+      + has_secret_string_wo = (known after apply)
+      + id                   = (known after apply)
+      + secret_id            = (known after apply)
+      + secret_string        = (sensitive value)
+      + version_id           = (known after apply)
+      + version_stages       = (known after apply)
+    }
+
+  # aws_secretsmanager_secret_version.internal will be created
+  + resource "aws_secretsmanager_secret_version" "internal" {
+      + arn                  = (known after apply)
+      + has_secret_string_wo = (known after apply)
+      + id                   = (known after apply)
+      + secret_id            = (known after apply)
+      + secret_string        = (sensitive value)
+      + version_id           = (known after apply)
+      + version_stages       = (known after apply)
+    }
+
+  # aws_secretsmanager_secret_version.jwt will be created
+  + resource "aws_secretsmanager_secret_version" "jwt" {
+      + arn                  = (known after apply)
+      + has_secret_string_wo = (known after apply)
+      + id                   = (known after apply)
+      + secret_id            = (known after apply)
+      + secret_string        = (sensitive value)
+      + version_id           = (known after apply)
+      + version_stages       = (known after apply)
+    }
+
+  # aws_security_group.alb will be created
+  + resource "aws_security_group" "alb" {
+      + arn                    = (known after apply)
+      + description            = "Managed by Terraform"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "10.20.0.0/16",
+                ]
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 80
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + name                   = "campus-prod-alb"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.rds will be created
+  + resource "aws_security_group" "rds" {
+      + arn                    = (known after apply)
+      + description            = "Managed by Terraform"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = []
+              + from_port        = 5432
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 5432
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + name                   = "campus-prod-rds"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.tasks will be created
+  + resource "aws_security_group" "tasks" {
+      + arn                    = (known after apply)
+      + description            = "Managed by Terraform"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = []
+              + description      = "From the load balancer only"
+              + from_port        = 8000
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 8080
+            },
+          + {
+              + cidr_blocks      = []
+              + description      = "Service-to-service traffic via ECS Service Connect"
+              + from_port        = 8000
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = true
+              + to_port          = 8000
+            },
+        ]
+      + name                   = "campus-prod-tasks"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_service_discovery_http_namespace.main will be created
+  + resource "aws_service_discovery_http_namespace" "main" {
+      + arn       = (known after apply)
+      + http_name = (known after apply)
+      + id        = (known after apply)
+      + name      = "campus.internal"
+      + tags_all  = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+    }
+
+  # aws_sns_topic.alarms will be created
+  + resource "aws_sns_topic" "alarms" {
+      + arn                         = (known after apply)
+      + beginning_archive_time      = (known after apply)
+      + content_based_deduplication = false
+      + fifo_throughput_scope       = (known after apply)
+      + fifo_topic                  = false
+      + id                          = (known after apply)
+      + name                        = "campus-prod-alarms"
+      + name_prefix                 = (known after apply)
+      + owner                       = (known after apply)
+      + policy                      = (known after apply)
+      + signature_version           = (known after apply)
+      + tags_all                    = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "campus-appointments"
+        }
+      + tracing_config              = (known after apply)
+    }
+
+  # random_password.db will be created
+  + resource "random_password" "db" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 32
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.internal will be created
+  + resource "random_password" "internal" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.jwt will be created
+  + resource "random_password" "jwt" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 48
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = true
+      + upper       = true
+    }
+
+  # module.vpc.aws_default_network_acl.this[0] will be created
+  + resource "aws_default_network_acl" "this" {
+      + arn                    = (known after apply)
+      + default_network_acl_id = (known after apply)
+      + id                     = (known after apply)
+      + owner_id               = (known after apply)
+      + tags                   = {
+          + "Name" = "campus-prod-default"
+        }
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-default"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                 = (known after apply)
+
+      + egress {
+          + action          = "allow"
+          + from_port       = 0
+          + ipv6_cidr_block = "::/0"
+          + protocol        = "-1"
+          + rule_no         = 101
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+      + egress {
+          + action          = "allow"
+          + cidr_block      = "0.0.0.0/0"
+          + from_port       = 0
+          + protocol        = "-1"
+          + rule_no         = 100
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+
+      + ingress {
+          + action          = "allow"
+          + from_port       = 0
+          + ipv6_cidr_block = "::/0"
+          + protocol        = "-1"
+          + rule_no         = 101
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+      + ingress {
+          + action          = "allow"
+          + cidr_block      = "0.0.0.0/0"
+          + from_port       = 0
+          + protocol        = "-1"
+          + rule_no         = 100
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_default_route_table.default[0] will be created
+  + resource "aws_default_route_table" "default" {
+      + arn                    = (known after apply)
+      + default_route_table_id = (known after apply)
+      + id                     = (known after apply)
+      + owner_id               = (known after apply)
+      + route                  = (known after apply)
+      + tags                   = {
+          + "Name" = "campus-prod-default"
+        }
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-default"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                 = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.vpc.aws_default_security_group.this[0] will be created
+  + resource "aws_default_security_group" "this" {
+      + arn                    = (known after apply)
+      + description            = (known after apply)
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "campus-prod-default"
+        }
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-default"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_eip.nat[0] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + tags                 = {
+          + "Name" = "campus-prod-us-east-1a"
+        }
+      + tags_all             = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-us-east-1a"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc                  = (known after apply)
+    }
+
+  # module.vpc.aws_internet_gateway.this[0] will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + tags     = {
+          + "Name" = "campus-prod"
+        }
+      + tags_all = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.vpc.aws_nat_gateway.this[0] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "campus-prod-us-east-1a"
+        }
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-us-east-1a"
+          + "Project"     = "campus-appointments"
+        }
+    }
+
+  # module.vpc.aws_route.private_nat_gateway[0] will be created
+  + resource "aws_route" "private_nat_gateway" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + nat_gateway_id         = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+        }
+    }
+
+  # module.vpc.aws_route.public_internet_gateway[0] will be created
+  + resource "aws_route" "public_internet_gateway" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + gateway_id             = (known after apply)
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+        }
+    }
+
+  # module.vpc.aws_route_table.private[0] will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "campus-prod-private"
+        }
+      + tags_all         = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-private"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.public[0] will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "campus-prod-public"
+        }
+      + tags_all         = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-public"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[0] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[1] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[0] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.10.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name" = "campus-prod-private-us-east-1a"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-private-us-east-1a"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[1] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name" = "campus-prod-private-us-east-1b"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-private-us-east-1b"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.0.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name" = "campus-prod-public-us-east-1a"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-public-us-east-1a"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name" = "campus-prod-public-us-east-1b"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod-public-us-east-1b"
+          + "Project"     = "campus-appointments"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_vpc.this[0] will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.20.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + tags                                 = {
+          + "Name" = "campus-prod"
+        }
+      + tags_all                             = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "campus-prod"
+          + "Project"     = "campus-appointments"
+        }
+    }
+
+Plan: 72 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + alb_url                 = (known after apply)
+  + dashboard_url           = "https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=campus-prod"
+  + ecs_cluster_name        = "campus-prod"
+  + private_subnet_ids      = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + tasks_security_group_id = (known after apply)
+random_password.jwt: Creating...
+random_password.internal: Creating...
+random_password.db: Creating...
+random_password.jwt: Creation complete after 0s [id=none]
+random_password.internal: Creation complete after 0s [id=none]
+random_password.db: Creation complete after 0s [id=none]
+aws_cloudwatch_log_group.svc["booking-service"]: Creating...
+aws_cloudwatch_log_group.svc["user-service"]: Creating...
+aws_cloudwatch_log_group.svc["notification-service"]: Creating...
+aws_cloudwatch_log_group.svc["frontend"]: Creating...
+aws_sns_topic.alarms: Creating...
+aws_service_discovery_http_namespace.main: Creating...
+aws_secretsmanager_secret.jwt: Creating...
+aws_secretsmanager_secret.db_url["user-service"]: Creating...
+aws_secretsmanager_secret.db_url["notification-service"]: Creating...
+aws_secretsmanager_secret.internal: Creating...
+aws_secretsmanager_secret.db_url["booking-service"]: Creating...
+aws_secretsmanager_secret.db_url["notification-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/notification-service/database-url-mLAdJb]
+aws_secretsmanager_secret.db_url["user-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/user-service/database-url-pEVJJ8]
+module.vpc.aws_vpc.this[0]: Creating...
+aws_cloudwatch_log_group.svc["booking-service"]: Creation complete after 1s [id=/ecs/campus-prod/booking-service]
+aws_secretsmanager_secret.jwt: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/jwt-secret-aLDZac]
+aws_secretsmanager_secret.internal: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/internal-api-key-qNT3Xb]
+aws_cloudwatch_log_group.svc["notification-service"]: Creation complete after 1s [id=/ecs/campus-prod/notification-service]
+aws_cloudwatch_log_group.svc["frontend"]: Creation complete after 1s [id=/ecs/campus-prod/frontend]
+aws_secretsmanager_secret_version.jwt: Creating...
+aws_cloudwatch_log_metric_filter.notification_failures: Creating...
+aws_cloudwatch_log_group.svc["user-service"]: Creation complete after 1s [id=/ecs/campus-prod/user-service]
+aws_secretsmanager_secret_version.internal: Creating...
+aws_secretsmanager_secret.db_url["booking-service"]: Creation complete after 0s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/booking-service/database-url-teL4Fp]
+aws_ecs_task_definition.svc["frontend"]: Creating...
+aws_ecs_task_definition.svc["booking-service"]: Creating...
+aws_ecs_task_definition.svc["user-service"]: Creating...
+aws_ecs_task_definition.svc["notification-service"]: Creating...
+aws_cloudwatch_log_metric_filter.notification_failures: Creation complete after 1s [id=notification-failures]
+aws_sns_topic.alarms: Creation complete after 2s [id=arn:aws:sns:us-east-1:750623320562:campus-prod-alarms]
+aws_cloudwatch_metric_alarm.notification_failures: Creating...
+aws_secretsmanager_secret_version.jwt: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/jwt-secret-aLDZac|terraform-20261201145016267200000007]
+aws_secretsmanager_secret_version.internal: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/internal-api-key-qNT3Xb|terraform-20261201145016271200000008]
+aws_ecs_task_definition.svc["frontend"]: Creation complete after 1s [id=campus-frontend]
+aws_ecs_task_definition.svc["booking-service"]: Creation complete after 1s [id=campus-booking-service]
+aws_ecs_task_definition.svc["notification-service"]: Creation complete after 1s [id=campus-notification-service]
+aws_ecs_task_definition.svc["user-service"]: Creation complete after 1s [id=campus-user-service]
+aws_cloudwatch_metric_alarm.notification_failures: Creation complete after 1s [id=campus-prod-notification-failures]
+module.vpc.aws_vpc.this[0]: Still creating... [10s elapsed]
+module.vpc.aws_vpc.this[0]: Creation complete after 13s [id=vpc-0c8551e71a9079489]
+module.vpc.aws_default_route_table.default[0]: Creating...
+module.vpc.aws_route_table.public[0]: Creating...
+module.vpc.aws_internet_gateway.this[0]: Creating...
+aws_lb_target_group.svc["user-service"]: Creating...
+aws_lb_target_group.svc["booking-service"]: Creating...
+module.vpc.aws_default_security_group.this[0]: Creating...
+module.vpc.aws_default_network_acl.this[0]: Creating...
+aws_lb_target_group.svc["notification-service"]: Creating...
+aws_lb_target_group.svc["frontend"]: Creating...
+aws_security_group.alb: Creating...
+module.vpc.aws_default_route_table.default[0]: Creation complete after 1s [id=rtb-0fd7e201683f5af6d]
+module.vpc.aws_route_table.private[0]: Creating...
+module.vpc.aws_internet_gateway.this[0]: Creation complete after 1s [id=igw-09e86a5fbd5b32f8e]
+module.vpc.aws_subnet.public[1]: Creating...
+module.vpc.aws_route_table.public[0]: Creation complete after 2s [id=rtb-0ab058c36aacd7ad5]
+module.vpc.aws_subnet.public[0]: Creating...
+aws_lb_target_group.svc["frontend"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-frontend/26c2a588975a32bd]
+aws_lb_target_group.svc["notification-service"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-notification-service/4a30a9969f0e1703]
+aws_lb_target_group.svc["booking-service"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-booking-service/67093396c5910401]
+module.vpc.aws_subnet.private[0]: Creating...
+module.vpc.aws_subnet.private[1]: Creating...
+module.vpc.aws_eip.nat[0]: Creating...
+module.vpc.aws_route_table.private[0]: Creation complete after 1s [id=rtb-0921fb7a12959ce50]
+module.vpc.aws_route.public_internet_gateway[0]: Creating...
+aws_lb_target_group.svc["user-service"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:targetgroup/campus-prod-user-service/4a7b1b81b93d8b6f]
+module.vpc.aws_subnet.public[1]: Creation complete after 2s [id=subnet-0211bd05c1de30df8]
+module.vpc.aws_default_network_acl.this[0]: Creation complete after 3s [id=acl-0d348c9d18393553f]
+module.vpc.aws_subnet.private[1]: Creation complete after 1s [id=subnet-04eb3810e7dd2bdb4]
+module.vpc.aws_default_security_group.this[0]: Creation complete after 3s [id=sg-015f57fd559318f68]
+module.vpc.aws_subnet.public[0]: Creation complete after 1s [id=subnet-0dc37733a72ddd8d5]
+module.vpc.aws_route_table_association.public[0]: Creating...
+module.vpc.aws_route_table_association.public[1]: Creating...
+module.vpc.aws_subnet.private[0]: Creation complete after 1s [id=subnet-0f03a0b1de22baa3b]
+module.vpc.aws_route_table_association.private[1]: Creating...
+module.vpc.aws_route_table_association.private[0]: Creating...
+aws_db_subnet_group.main: Creating...
+module.vpc.aws_route.public_internet_gateway[0]: Creation complete after 2s [id=r-rtb-0ab058c36aacd7ad51080289494]
+module.vpc.aws_route_table_association.public[0]: Creation complete after 1s [id=rtbassoc-0321cb65a9590bd54]
+module.vpc.aws_route_table_association.private[1]: Creation complete after 1s [id=rtbassoc-0df8411cd44f01394]
+module.vpc.aws_route_table_association.public[1]: Creation complete after 1s [id=rtbassoc-04e268e8129ea6b5c]
+module.vpc.aws_route_table_association.private[0]: Creation complete after 1s [id=rtbassoc-06e1ced9eb7597f74]
+aws_security_group.alb: Creation complete after 4s [id=sg-053a4d7016f12a22a]
+aws_lb.main: Creating...
+aws_security_group.tasks: Creating...
+module.vpc.aws_eip.nat[0]: Creation complete after 3s [id=eipalloc-0012588079f5480bc]
+module.vpc.aws_nat_gateway.this[0]: Creating...
+aws_db_subnet_group.main: Creation complete after 2s [id=campus-prod]
+aws_security_group.tasks: Creation complete after 3s [id=sg-0a660369465cf1df1]
+aws_security_group.rds: Creating...
+aws_security_group.rds: Creation complete after 4s [id=sg-0ac54268ecd298c53]
+aws_db_instance.main: Creating...
+aws_lb.main: Still creating... [10s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [10s elapsed]
+aws_db_instance.main: Still creating... [10s elapsed]
+aws_lb.main: Still creating... [20s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [20s elapsed]
+aws_db_instance.main: Still creating... [20s elapsed]
+aws_lb.main: Still creating... [30s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [30s elapsed]
+aws_db_instance.main: Still creating... [30s elapsed]
+aws_lb.main: Still creating... [40s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [40s elapsed]
+aws_db_instance.main: Still creating... [40s elapsed]
+aws_lb.main: Still creating... [50s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [50s elapsed]
+aws_db_instance.main: Still creating... [50s elapsed]
+aws_lb.main: Still creating... [1m0s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [1m0s elapsed]
+aws_db_instance.main: Still creating... [1m0s elapsed]
+aws_lb.main: Still creating... [1m10s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [1m10s elapsed]
+aws_db_instance.main: Still creating... [1m10s elapsed]
+aws_lb.main: Still creating... [1m20s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [1m20s elapsed]
+aws_db_instance.main: Still creating... [1m20s elapsed]
+aws_lb.main: Still creating... [1m30s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [1m30s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Creation complete after 1m35s [id=nat-047b571f9c7760dde]
+module.vpc.aws_route.private_nat_gateway[0]: Creating...
+aws_db_instance.main: Still creating... [1m30s elapsed]
+module.vpc.aws_route.private_nat_gateway[0]: Creation complete after 1s [id=r-rtb-0921fb7a12959ce501080289494]
+aws_lb.main: Still creating... [1m40s elapsed]
+aws_db_instance.main: Still creating... [1m40s elapsed]
+aws_lb.main: Still creating... [1m50s elapsed]
+aws_db_instance.main: Still creating... [1m50s elapsed]
+aws_lb.main: Still creating... [2m0s elapsed]
+aws_db_instance.main: Still creating... [2m0s elapsed]
+aws_lb.main: Still creating... [2m10s elapsed]
+aws_db_instance.main: Still creating... [2m10s elapsed]
+aws_lb.main: Still creating... [2m20s elapsed]
+aws_lb.main: Creation complete after 2m23s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:loadbalancer/app/campus-prod/11f945b66d0da2ae]
+aws_cloudwatch_metric_alarm.latency: Creating...
+aws_cloudwatch_metric_alarm.target_5xx["booking-service"]: Creating...
+aws_cloudwatch_metric_alarm.unhealthy_hosts["user-service"]: Creating...
+aws_cloudwatch_metric_alarm.unhealthy_hosts["notification-service"]: Creating...
+aws_cloudwatch_metric_alarm.target_5xx["user-service"]: Creating...
+aws_cloudwatch_metric_alarm.target_5xx["notification-service"]: Creating...
+aws_lb_listener.http: Creating...
+aws_cloudwatch_metric_alarm.unhealthy_hosts["booking-service"]: Creating...
+aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"]: Creating...
+aws_lb_listener.http: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490]
+aws_lb_listener_rule.api["booking-service"]: Creating...
+aws_cloudwatch_metric_alarm.unhealthy_hosts["frontend"]: Creation complete after 1s [id=campus-prod-frontend-unhealthy]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["user-service"]: Creation complete after 1s [id=campus-prod-user-service-unhealthy]
+aws_cloudwatch_metric_alarm.target_5xx["notification-service"]: Creation complete after 1s [id=campus-prod-notification-service-5xx]
+aws_cloudwatch_metric_alarm.target_5xx["booking-service"]: Creation complete after 1s [id=campus-prod-booking-service-5xx]
+aws_cloudwatch_metric_alarm.unhealthy_hosts["booking-service"]: Creation complete after 1s [id=campus-prod-booking-service-unhealthy]
+aws_lb_listener_rule.api["user-service"]: Creating...
+aws_lb_listener_rule.api["notification-service"]: Creating...
+aws_cloudwatch_metric_alarm.unhealthy_hosts["notification-service"]: Creation complete after 1s [id=campus-prod-notification-service-unhealthy]
+aws_cloudwatch_metric_alarm.latency: Creation complete after 1s [id=campus-prod-alb-p95-latency]
+aws_cloudwatch_metric_alarm.target_5xx["user-service"]: Creation complete after 1s [id=campus-prod-user-service-5xx]
+aws_lb_listener_rule.api["user-service"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/775e1251e650b9be]
+aws_lb_listener_rule.api["booking-service"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/efda6cbddd2a6de6]
+aws_lb_listener_rule.api["notification-service"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:750623320562:listener-rule/app/campus-prod/11f945b66d0da2ae/c6d09f110ac47490/dfaf0575b3d5351e]
+aws_db_instance.main: Still creating... [2m20s elapsed]
+aws_db_instance.main: Still creating... [2m30s elapsed]
+aws_db_instance.main: Still creating... [2m40s elapsed]
+aws_db_instance.main: Still creating... [2m50s elapsed]
+aws_db_instance.main: Still creating... [3m0s elapsed]
+aws_db_instance.main: Still creating... [3m10s elapsed]
+aws_db_instance.main: Still creating... [3m20s elapsed]
+aws_db_instance.main: Still creating... [3m30s elapsed]
+aws_db_instance.main: Still creating... [3m40s elapsed]
+aws_db_instance.main: Still creating... [3m50s elapsed]
+aws_db_instance.main: Still creating... [4m0s elapsed]
+aws_db_instance.main: Still creating... [4m10s elapsed]
+aws_db_instance.main: Still creating... [4m20s elapsed]
+aws_db_instance.main: Still creating... [4m30s elapsed]
+aws_db_instance.main: Still creating... [4m40s elapsed]
+aws_db_instance.main: Still creating... [4m50s elapsed]
+aws_db_instance.main: Still creating... [5m0s elapsed]
+aws_db_instance.main: Still creating... [5m10s elapsed]
+aws_db_instance.main: Still creating... [5m20s elapsed]
+aws_db_instance.main: Still creating... [5m30s elapsed]
+aws_db_instance.main: Still creating... [5m40s elapsed]
+aws_db_instance.main: Still creating... [5m50s elapsed]
+aws_db_instance.main: Still creating... [6m0s elapsed]
+aws_db_instance.main: Still creating... [6m10s elapsed]
+aws_db_instance.main: Still creating... [6m20s elapsed]
+aws_db_instance.main: Still creating... [6m30s elapsed]
+aws_db_instance.main: Still creating... [6m40s elapsed]
+aws_db_instance.main: Still creating... [6m50s elapsed]
+aws_db_instance.main: Still creating... [7m0s elapsed]
+aws_db_instance.main: Still creating... [7m10s elapsed]
+aws_db_instance.main: Still creating... [7m20s elapsed]
+aws_db_instance.main: Still creating... [7m30s elapsed]
+aws_db_instance.main: Still creating... [7m40s elapsed]
+aws_db_instance.main: Still creating... [7m50s elapsed]
+aws_db_instance.main: Still creating... [8m0s elapsed]
+aws_db_instance.main: Still creating... [8m10s elapsed]
+aws_db_instance.main: Still creating... [8m20s elapsed]
+aws_db_instance.main: Still creating... [8m30s elapsed]
+aws_db_instance.main: Still creating... [8m40s elapsed]
+aws_db_instance.main: Still creating... [8m50s elapsed]
+aws_db_instance.main: Creation complete after 8m55s [id=db-WTKGO23TX627G4Q7K4B43GKNMY]
+aws_secretsmanager_secret_version.db_url["booking-service"]: Creating...
+aws_secretsmanager_secret_version.db_url["notification-service"]: Creating...
+aws_secretsmanager_secret_version.db_url["user-service"]: Creating...
+aws_secretsmanager_secret_version.db_url["booking-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/booking-service/database-url-teL4Fp|terraform-2026120114593513300000000c]
+aws_secretsmanager_secret_version.db_url["user-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/user-service/database-url-pEVJJ8|terraform-2026120114593513430000000d]
+aws_secretsmanager_secret_version.db_url["notification-service"]: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:750623320562:secret:campus-prod/notification-service/database-url-mLAdJb|terraform-2026120114593513450000000e]
+
+Error: creating Service Discovery HTTP Namespace (campus.internal): operation error ServiceDiscovery: CreateHttpNamespace, https response error StatusCode: 400, RequestID: 1152d4cf-aee9-4b8a-a9a0-fab0681efb0a, api error AccessDeniedException: User: arn:aws:sts::750623320562:assumed-role/voclabs/user5512125=Sagar_Bhandari is not authorized to perform: servicediscovery:CreateHttpNamespace on resource: arn:aws:servicediscovery:us-east-1:750623320562:*/* because no identity-based policy allows the servicediscovery:CreateHttpNamespace action
+
+  with aws_service_discovery_http_namespace.main,
+  on ecs.tf line 13, in resource "aws_service_discovery_http_namespace" "main":
+  13: resource "aws_service_discovery_http_namespace" "main" { name = "campus.internal" }
+

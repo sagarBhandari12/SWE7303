@@ -12,3 +12,8 @@ JWT_ALGORITHM = "HS256"
 NOTIFICATION_URL = os.getenv("NOTIFICATION_URL", "http://notification-service:8000")
 INTERNAL_API_KEY = os.getenv("INTERNAL_API_KEY", "local-dev-internal-key")
 NOTIFICATION_TIMEOUT_SECONDS = float(os.getenv("NOTIFICATION_TIMEOUT_SECONDS", "2"))
+# Fault injection for controlled rollback tests ONLY (empty in normal releases):
+#   "unhealthy" -> /health returns 503, so ECS/ALB health checks fail (circuit breaker)
+#   "errors"    -> /api/bookings/health returns 500 while /health stays healthy, so
+#                  tasks look fine but users see 5xx (CloudWatch-alarm rollback)
+FAULT_INJECTION = os.getenv("FAULT_INJECTION", "")

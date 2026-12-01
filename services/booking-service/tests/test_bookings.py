@@ -129,3 +129,14 @@ def test_b17_slot_owner_can_read_booking_details(client, sent):
                           json={"slot_id": slot["id"], "notes": "CV review"}).json()
     r = client.get(f"/api/bookings/{booking['id']}", headers=STAFF)
     assert r.status_code == 200 and r.json()["notes"] == "CV review"
+
+
+def test_b18_fault_injection_modes(client, monkeypatch):
+    """Rollback tests switch these on in a task definition; off by default."""
+    from app import main
+    assert client.get("/health").status_code == 200
+    monkeypatch.setattr(main, "FAULT_INJECTION", "unhealthy")
+    assert client.get("/health").status_code == 503
+    monkeypatch.setattr(main, "FAULT_INJECTION", "errors")
+    assert client.get("/health").status_code == 200            # load balancer still sees healthy tasks
+    assert client.get("/api/bookings/health").status_code == 500  # but user-facing calls fail
