@@ -31,7 +31,12 @@ arn = "arn:aws:ecs:eu-west-2:000000000000:task-definition/campus-booking-service
 if cmd == "ecs describe-services":
     query = arg("--query") or ""
     if "deployments" in query:
-        print(f"{state['rollout']}\t{state['primary']}")
+        if state.get("bake_polls", 0) > 0:       # simulate the alarm bake period
+            state["bake_polls"] -= 1
+            save()
+            print(f"IN_PROGRESS\t{state['primary']}")
+        else:
+            print(f"{state['rollout']}\t{state['primary']}")
     else:
         print(state["current"])
 elif cmd == "ecs describe-task-definition":
@@ -51,6 +56,8 @@ elif cmd == "ecs update-service":
         state.update(primary=state["current"], rollout="COMPLETED")   # ECS reverted it
     else:
         state.update(current=target, primary=target, rollout="COMPLETED")
+        if os.environ.get("FAKE_AWS_MODE") == "baking":
+            state["bake_polls"] = 3
     save()
 elif cmd == "ecs wait":
     pass

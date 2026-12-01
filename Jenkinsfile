@@ -230,6 +230,10 @@ pipeline {
         }
         always {
             sh 'docker compose down -v --remove-orphans || true'
+        }
+        cleanup {
+            // cleanup runs AFTER failure{}; in build #15 cleanWs() sat in always{},
+            // which runs first, so the rollback scripts were already deleted.
             cleanWs()
         }
     }

@@ -49,6 +49,14 @@ def test_s02_deploy_fails_when_ecs_rolled_back_automatically(env):
     assert json.loads(Path(env["FAKE_AWS_STATE"]).read_text())["current"] == ARN.format(41)
 
 
+def test_s06_deploy_waits_for_bake_period_instead_of_failing(env):
+    # Regression test for Jenkins build #15: IN_PROGRESS after "stable" is not a failure.
+    r = run("deploy_service.sh", "booking-service", "abc123",
+            env={**env, "FAKE_AWS_MODE": "baking", "BAKE_POLL_SECONDS": "0"})
+    assert r.returncode == 0, r.stderr
+    assert json.loads(Path(env["FAKE_AWS_STATE"]).read_text())["current"] == ARN.format(42)
+
+
 def test_s03_rollback_without_target_goes_to_previous_revision(env):
     run("deploy_service.sh", "booking-service", "abc123", env={**env, "FAKE_AWS_MODE": "healthy"})
     r = run("rollback_service.sh", "booking-service", env=env)

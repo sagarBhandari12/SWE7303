@@ -31,10 +31,17 @@ aws ecs update-service --cluster "$ECS_CLUSTER" --service "$SERVICE" \
 echo "Waiting for $SERVICE to become stable..." >&2
 aws ecs wait services-stable --cluster "$ECS_CLUSTER" --services "$SERVICE"
 
-# If the circuit breaker or a CloudWatch alarm failed the deployment, ECS has
-# already rolled back, so the PRIMARY deployment is the OLD task definition.
-read -r ROLLOUT PRIMARY_TD < <(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$SERVICE" \
-  --query 'services[0].deployments[?status==`PRIMARY`] | [0].[rolloutState,taskDefinition]' --output text)
+# "Stable" is not "finished": with CloudWatch-alarm monitoring ECS keeps the
+# rollout IN_PROGRESS for a bake period after the tasks are healthy (Jenkins
+# build #15 misread that as a failure). Wait for COMPLETED or FAILED.
+for _ in $(seq 1 "${BAKE_POLLS:-90}"); do
+  read -r ROLLOUT PRIMARY_TD < <(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$SERVICE" \
+    --query 'services[0].deployments[?status==`PRIMARY`] | [0].[rolloutState,taskDefinition]' --output text)
+  [[ "$ROLLOUT" == "COMPLETED" || "$ROLLOUT" == "FAILED" || "$PRIMARY_TD" != "$NEW_TD" ]] && break
+  sleep "${BAKE_POLL_SECONDS:-10}"
+done
+# If the circuit breaker or an alarm failed the deployment, ECS has rolled back
+# by itself, so the PRIMARY deployment is the OLD task definition again.
 if [[ "$PRIMARY_TD" != "$NEW_TD" || "$ROLLOUT" != "COMPLETED" ]]; then
   echo "Deployment of $SERVICE failed (rolloutState=$ROLLOUT, primary=$PRIMARY_TD); ECS rolled back." >&2
   exit 1

@@ -15,13 +15,15 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "evidence" / "screenshots"
-APP = "http://localhost:8080"
+import os
+
+APP = os.getenv("APP_URL", "http://localhost:8080")
 JENKINS = "http://localhost:8090"
 
 
 def shot(page, name, full=False):
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"{name}.png"
+    path = OUT / f"{os.getenv('SHOT_PREFIX', '')}{name}.png"   # e.g. SHOT_PREFIX=AWS- for the ALB run
     page.screenshot(path=str(path), full_page=full)
     print("saved", path.name)
 
