@@ -29,8 +29,7 @@ These are inventions used to make the scenario concrete. They are labelled as su
 
 ## C. Unresolved and awaiting decision
 
-- AWS account access, region and budget approval. See `PENDING_EVIDENCE.md`.
-- Approval to create a **private** GitHub repository under the signed-in GitHub account. The repository URL will reveal a GitHub username; check this against the brief's anonymous-marking rule.
+- Resolved: AWS access and budget (AWS Academy, 1 Dec) and the private GitHub repository (26 Nov). Still open: the GitHub URL shows a username; check this against the brief's anonymous-marking rule.
 - Programme name and College ID for the title page.
 - Real group membership and division of work.
 - The student's genuine personal experience for the reflection.
