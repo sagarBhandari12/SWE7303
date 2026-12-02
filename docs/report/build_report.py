@@ -110,7 +110,7 @@ def build():
     render(b, CONCLUSION, count)
     total = sum(count)
     b.para(f"**Word count:** {total:,} words (Sections 1-12, excluding the title page, contents lists, "
-           "references, figures, tables, code listings, evidence placeholders and appendices).")
+           "references, figures, tables, evidence placeholders and appendices).")
     b.page_break()
 
     # ------------------------------------------------------- references
@@ -122,50 +122,66 @@ def build():
 
     # ------------------------------------------------------- appendices
     b.heading("Appendices", 1)
-    b.para("Appendices are excluded from the word count. The complete, commented source code is in the "
-           "GitHub repository; the most important files are reproduced here for the marker's convenience.",
-           single=True)
+    b.para("Appendices are excluded from the word count. Source code is not reproduced in this report; the "
+           "complete, commented code is in the GitHub repository and the submitted source archive. The "
+           "appendices below index the files and state what each one does.", single=True)
+
+    def index(title, rows):
+        b.table(title, ["File", "Purpose"], rows, [6.0, 10.8], 8.5)
 
     b.heading("Appendix A: Repository structure", 2)
     b.code(tree())
 
-    b.heading("Appendix B: Application source code (selected files)", 2)
-    b.code(src("services/booking-service/app/main.py"), "B.1 services/booking-service/app/main.py")
-    b.code(src("services/booking-service/app/notifier.py"), "B.2 services/booking-service/app/notifier.py")
-    b.code(src("services/user-service/app/security.py"), "B.3 services/user-service/app/security.py")
-    b.code(src("services/user-service/app/logging_config.py"), "B.4 services/*/app/logging_config.py")
+    b.heading("Appendix B: Application source files", 2)
+    index("Application source files", [
+        ["services/user-service/app/", "Registration, login (JWT issuing), profile CRUD, PBKDF2 password hashing"],
+        ["services/booking-service/app/main.py", "Slot and booking CRUD, atomic slot reservation, reschedule, cancel, completed/no-show status"],
+        ["services/booking-service/app/notifier.py", "Calls notification-service; a failure is logged and never blocks a booking"],
+        ["services/notification-service/app/", "Stores and serves in-app notifications behind an internal service key"],
+        ["services/*/app/db.py", "Database creation and schema set-up guarded by a PostgreSQL advisory lock"],
+        ["services/*/app/logging_config.py", "Structured JSON logs with a request ID carried across services"],
+        ["frontend/public/", "HTML and JavaScript user interface"]])
 
-    b.heading("Appendix C: Dockerfiles and Docker Compose configuration", 2)
-    b.code(src("services/booking-service/Dockerfile"), "C.1 services/booking-service/Dockerfile (identical pattern for all back-end services)")
-    b.code(src("frontend/Dockerfile"), "C.2 frontend/Dockerfile")
-    b.code(src("docker-compose.yml"), "C.3 docker-compose.yml")
-    b.code(src("gateway/nginx.conf"), "C.4 gateway/nginx.conf (local stand-in for the ALB)")
+    b.heading("Appendix C: Container configuration", 2)
+    index("Dockerfiles and Compose files", [
+        ["services/*/Dockerfile", "Multi-stage, non-root Python image with OS updates and a health check"],
+        ["frontend/Dockerfile", "Unprivileged NGINX image serving the user interface"],
+        ["docker-compose.yml", "PostgreSQL, three services, frontend and gateway for local runs"],
+        ["docker-compose.ci.yml", "CI override that removes host ports so parallel builds do not clash"],
+        ["gateway/nginx.conf", "Local stand-in for the ALB path rules"]])
 
     b.heading("Appendix D: Jenkins pipeline and scripts", 2)
-    b.code(src("Jenkinsfile"), "D.1 Jenkinsfile")
-    b.code(src("jenkins/Jenkinsfile.rollback"), "D.2 jenkins/Jenkinsfile.rollback")
-    b.code(src("jenkins/local/casc.yaml"), "D.2a jenkins/local/casc.yaml (lab Jenkins configuration as code)")
-    b.code(src("scripts/changed_services.sh"), "D.3 scripts/changed_services.sh")
-    b.code(src("scripts/deploy_service.sh"), "D.4 scripts/deploy_service.sh")
-    b.code(src("scripts/rollback_service.sh"), "D.5 scripts/rollback_service.sh")
+    index("Pipeline files and scripts", [
+        ["Jenkinsfile", "Multibranch pipeline: change detection, parallel quality gates, image build and scan, integration tests, approval, deploy, smoke tests"],
+        ["jenkins/Jenkinsfile.rollback", "Parameterised manual rollback job"],
+        ["jenkins/local/", "Lab Jenkins image, plugin list and configuration as code"],
+        ["scripts/changed_services.sh", "Selects only the services touched by a commit"],
+        ["scripts/deploy_service.sh", "Registers a task definition, updates the ECS service and waits for the rollout result"],
+        ["scripts/rollback_service.sh", "Restores the previous or a named task-definition revision"],
+        ["scripts/rollback_test.sh, inject_fault.sh", "Controlled rollback experiments recorded as evidence"]])
 
     b.heading("Appendix E: AWS deployment configuration (Terraform)", 2)
     b.para("All Terraform files are in infra/terraform/ and pass terraform validate and fmt -check "
-           "(docs/evidence/terraform-validate-local.txt). The core files are reproduced below; network.tf, "
-           "security.tf, ecr.tf, rds.tf, secrets.tf and iam.tf are in the repository.", single=True)
-    for f in ("variables.tf", "alb.tf", "ecs.tf", "cloudwatch.tf"):
-        b.code(src(f"infra/terraform/{f}"), f"E. infra/terraform/{f}")
+           "(docs/evidence/terraform-validate-local.txt).", single=True)
+    index("Terraform files", [
+        ["network.tf, security.tf", "VPC across two availability zones, subnets, NAT gateway, security groups"],
+        ["alb.tf", "Application Load Balancer, target groups and path-based routing rules"],
+        ["ecr.tf", "Image repositories with immutable tags and scan on push"],
+        ["ecs.tf", "Fargate cluster, task definitions and services with rolling deployment, circuit breaker and alarm rollback"],
+        ["rds.tf, secrets.tf", "PostgreSQL instance and Secrets Manager entries for credentials and keys"],
+        ["iam.tf", "Task execution and task roles (replaced by LabRole in the Learner Lab)"],
+        ["cloudwatch.tf", "Log groups, metric filter, alarms, dashboard and SNS topic"],
+        ["variables.tf, outputs.tf", "Inputs, including the Learner Lab switches, and outputs such as the ALB URL"]])
 
-    b.heading("Appendix F: Automated testing scripts", 2)
-    b.code(src("services/booking-service/tests/test_bookings.py"), "F.1 services/booking-service/tests/test_bookings.py")
-    b.code(src("tests/integration/test_end_to_end.py"), "F.2 tests/integration/test_end_to_end.py")
-    b.code(src("tests/scripts/test_deploy_scripts.py"), "F.3 tests/scripts/test_deploy_scripts.py (stub AWS CLI)")
+    b.heading("Appendix F: Automated test files", 2)
+    index("Test files", [
+        ["services/*/tests/", "Unit and API tests U01-U09, B01-B18, N01-N08"],
+        ["tests/integration/test_end_to_end.py", "Cross-service tests I01-I04 and smoke tests, run locally and against the ALB"],
+        ["tests/scripts/test_deploy_scripts.py", "Deploy and rollback script logic S01-S06 against a stub AWS CLI"]])
 
-    b.heading("Appendix G: Diagram sources (Mermaid)", 2)
-    b.para("Rendered with mermaid-cli 11.4.2; sources in docs/diagrams/ can be edited and re-rendered.",
+    b.heading("Appendix G: Diagram sources", 2)
+    b.para("The figures were rendered with mermaid-cli 11.4.2 from the sources in docs/diagrams/*.mmd.",
            single=True)
-    for f in sorted((ROOT / "docs/diagrams").glob("*.mmd")):
-        b.code(f.read_text(), f"G. docs/diagrams/{f.name}")
 
     b.heading("Appendix H: Evidence register and AWS test timeline", 2)
     b.para("The full register (screenshots, CloudWatch graphs and raw logs with capture times) is "

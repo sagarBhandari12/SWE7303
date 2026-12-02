@@ -211,7 +211,7 @@ MAIN = [
       "shared failure domain and shared capacity, which is acceptable at this scale but would be revisited "
       "if load grew. Because data is split, there are no cross-service transactions. Consistency between a "
       "booking and its notification is eventual, while the critical invariant, that a slot is never booked "
-      "twice, is enforced inside a single database by an atomic conditional `UPDATE` (Listing 1). This "
+      "twice, is enforced inside a single database by an atomic conditional `UPDATE`. This "
       "avoids the read-then-write race that would otherwise appear when two tasks serve concurrent requests."),
 ("h2", "5.4 Security, scalability, resilience and maintainability"),
 ("p", "Security follows defence in depth. Security groups allow traffic only from the Internet to the "
@@ -367,19 +367,8 @@ MAIN = [
       "and documentation. Each service is a self-contained FastAPI application with its own requirements, "
       "Dockerfile and tests, which keeps it independently buildable at the cost of a small amount of "
       "duplicated logging code. Configuration follows twelve-factor practice: the same image reads its "
-      "database address, keys and version from environment variables in every environment. Listing 1 "
-      "shows the atomic slot reservation discussed in Section 5.3."),
-("code", '''def _claim_slot(db: Session, slot_id: int) -> None:
-    """Atomically mark a slot as booked (single conditional UPDATE)."""
-    result = db.execute(update(models.Slot)
-                        .where(models.Slot.id == slot_id, models.Slot.is_booked.is_(False))
-                        .values(is_booked=True))
-    if result.rowcount != 1:          # someone else got there first, or no such slot
-        db.rollback()
-        if db.get(models.Slot, slot_id) is None:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, "Slot not found")
-        raise HTTPException(status.HTTP_409_CONFLICT, "Slot already booked")''',
- "Listing 1: Double-booking prevention in booking-service (services/booking-service/app/main.py)"),
+      "database address, keys and version from environment variables in every environment. Slot "
+      "reservation is a single conditional update that succeeds only if the slot is still free (Section 5.3)."),
 ("h2", "7.2 Containers and local environment"),
 ("p", "Dockerfiles use multi-stage builds, so compilers and caches never reach the runtime image, apply "
       "operating-system security updates, run as an unprivileged user and declare a health check that "
@@ -389,34 +378,13 @@ MAIN = [
       "rules, so that the integration tests exercise the same URLs locally and in AWS (Appendix C)."),
 ("h2", "7.3 Pipeline and infrastructure code"),
 ("p", "The Jenkinsfile (Appendix D) uses a declarative structure with scripted parallel branches "
-      "generated from the list of changed services (Listing 2). The Terraform configuration (Appendix E) "
+      "generated from the list of changed services, each running lint, security, dependency and test gates. The Terraform configuration (Appendix E) "
       "defines the VPC, security groups, ALB, ECR, RDS, Secrets Manager, IAM roles, ECS services, "
       "autoscaling and CloudWatch resources from one map of services, so adding a service requires one "
-      "entry rather than copied blocks. Listing 3 shows the deployment controls. The `ignore_changes` rule "
+      "entry rather than copied blocks. Each ECS service keeps 100% capacity during a release, starts new tasks "
+      "before stopping old ones, and enables the circuit breaker and alarm rollback. An `ignore_changes` rule "
       "resolves a real ownership conflict: Jenkins registers new task-definition revisions, and without it "
       "the next Terraform apply would silently revert production to the original image."),
-("code", '''def branches = changed.collectEntries { svc -> [(svc): {
-    docker.image('python:3.12-slim').inside('-u root') {
-        dir("services/${svc}") {
-            sh \'\'\'pip install -q -r requirements-dev.txt pip-audit
-                   ruff check --config ../../ruff.toml . && bandit -q -r app -ll
-                   pip-audit -r requirements.txt
-                   python -m pytest --junitxml=reports/junit.xml --cov=app --cov-fail-under=80\'\'\'
-        }
-    }
-}] }
-branches['deploy-scripts'] = { /* stub-AWS tests of deploy/rollback scripts */ }
-parallel branches''', "Listing 2: Parallel per-service quality gates (Jenkinsfile, abridged)"),
-("code", '''deployment_minimum_healthy_percent = 100   # never drop below current capacity
-deployment_maximum_percent         = 200   # start new tasks before stopping old ones
-deployment_circuit_breaker { enable = true, rollback = true }
-alarms {                                   # roll back on application errors (5xx)
-  alarm_names = [aws_cloudwatch_metric_alarm.target_5xx[each.key].alarm_name]
-  enable      = true
-  rollback    = true
-}
-lifecycle { ignore_changes = [task_definition, desired_count] }''',
- "Listing 3: Zero-downtime and rollback settings of each ECS service (infra/terraform/ecs.tf, abridged)"),
 ("h2", "7.4 Defects found by the gates"),
 ("p", "Table 12 lists every defect that an automated gate or a real deployment exposed. Several could not "
       "have been found on a workstation: the start-up race needed an empty database, the stale security "
@@ -448,7 +416,7 @@ lifecycle { ignore_changes = [task_definition, desired_count] }''',
       "CRUD and status operation locally and on AWS. On AWS, deployment, circuit-breaker rollback, manual "
       "rollback and the notification-failure alarm passed; alarm-based rollback failed twice."),
 ("p", "Coverage figures overstate assurance in some respects. Unit tests use SQLite, whose locking "
-      "differs from PostgreSQL, so the concurrency guarantee in Listing 1 is only argued, not proven "
+      "differs from PostgreSQL, so the concurrency guarantee of the slot reservation is only argued, not proven "
       "under parallel load; the integration tests mitigate but do not close this gap. There are no "
       "automated frontend, performance or penetration tests, and the rollback tests can only be executed "
       "against the cloud environment. When a test fails, the pipeline stops, publishes the JUnit report "
