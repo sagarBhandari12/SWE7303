@@ -107,7 +107,7 @@ MAIN = [
 
 # ========================================================= 3 WORK DIVISION
 ("h1", "3. Task and Work Division"),
-("p", "Table 6 records the group's division of work. Names are withheld for anonymous marking. "
+("p", "Table 6 records the group's division of work. "
       "Responsibilities are divided by capability rather than by tool, and every member owns at least one "
       "quality gate, so that delivery is a shared responsibility instead of a hand-off to an operations "
       "specialist (Kim et al., 2021). Integration points are explicit: Member 1's pipeline consumes Member 2's "
@@ -115,9 +115,9 @@ MAIN = [
       "monitoring define the gates and alarms the pipeline enforces."),
 ("table", "Group roles, responsibilities and evidence",
  ["Group role", "Responsibilities", "Deliverables", "Evidence"],
- [["Member 1 - DevOps pipeline and Git (author; see Section 11)", "Jenkins pipeline, Git workflow and branching; project proposal, Gantt chart and final report assembly", "Jenkinsfile, jenkins/, Gantt chart, report", "Jenkins builds #1-#17, approval records in PROJECT_EXECUTION_LOG.md"],
+ [["Member 1 - DevOps pipeline and Git", "Jenkins pipeline, Git workflow and branching; project proposal, Gantt chart and final report assembly", "Jenkinsfile, jenkins/, Gantt chart, report", "Jenkins builds #1-#17, approval records in PROJECT_EXECUTION_LOG.md"],
   ["Member 2 - Application developer", "Microservices, Dockerfiles and code comments", "user-, booking-, notification-service, frontend, Dockerfiles", "Commits in services/ and frontend/"],
-  ["Member 3 - AWS deployment", "AWS deployment, minimal-downtime strategy and rollback", "infra/terraform/, deploy and rollback scripts", "Terraform logs, rollback tests RB01-RB03"],
+  ["Member 3 - Cloud infrastructure and deployment (author; see Section 11)", "AWS infrastructure as code, deployment, minimal-downtime strategy and rollback", "infra/terraform/, deploy and rollback scripts, cost estimate", "Terraform plan/apply/destroy logs, deployment approvals, rollback tests RB01-RB03"],
   ["Member 4 - Testing, monitoring and documentation", "Testing, monitoring and logging, documentation and references", "tests/, CloudWatch configuration, test report, reference list", "Test matrix, MON01, reference verification record"]],
  [4.0, 5.2, 3.8, 3.8]),
 

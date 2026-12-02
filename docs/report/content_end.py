@@ -40,56 +40,50 @@ REFLECTION = [
       "description through analysis to an action plan suits a project in which the most useful learning "
       "came from things that went wrong."),
 ("h2", "11.1 Description: role and contribution"),
-("p", "As Member 1, I was responsible for the DevOps pipeline and Git workflow, and for the proposal, the "
-      "Gantt chart and the assembly of this report. I set the scenario, the quality bar and the technology "
-      "constraints, and used an AI engineering agent (Claude) to implement and run much of the work under "
-      "my direction. PROJECT_EXECUTION_LOG.md records who did what. The agent wrote code, ran builds and "
-      "diagnosed defects. I kept the decisions that carry risk: creating the private GitHub repository, "
-      "approving the Terraform plan after reviewing its cost estimate, configuring the Learner Lab "
-      "credentials myself so that no secret passed through chat, approving the production deployments at "
-      "the Jenkins gate (builds #15 and #17), and extending the lab session so that the rollback and "
-      "monitoring tests could finish."),
+("p", "As Member 3, my role was cloud infrastructure and deployment: the AWS design, the Terraform code, "
+      "the minimal-downtime release strategy and rollback. I used an AI engineering agent (Claude) to "
+      "write and run much of the implementation under my direction, and PROJECT_EXECUTION_LOG.md records "
+      "who did what. I kept the decisions that carry cost and risk. I reviewed the cost estimate and "
+      "approved the Terraform plan, configured the AWS Academy Learner Lab credentials myself so that no "
+      "secret passed through chat, approved the production releases at the Jenkins gate (builds #15 and "
+      "#17), extended the lab session so that the rollback and monitoring tests could finish, and "
+      "confirmed that the environment was destroyed afterwards (79 resources)."),
 ("h2", "11.2 Feelings"),
-("p", "Delegating implementation made me cautious rather than relaxed. Because I had not typed most of "
-      "the code, I relied on evidence instead of trust, which is why I asked for every result to be logged "
-      "and for failures to be reported rather than hidden. The AWS cost exposure had the same effect: I "
-      "chose to deploy only for a single evidence session and to destroy the environment immediately "
-      "afterwards. The failed alarm-rollback test was disappointing, but recording it honestly felt more "
-      "valuable than a report in which everything passed."),
+("p", "Cost was my first concern. Idle resources such as the NAT gateway, load balancer and database "
+      "charge whether or not anyone uses them, so I chose to deploy for a single evidence session and "
+      "destroy everything immediately afterwards. Deployment day was more stressful than expected: the "
+      "first apply failed, the lab timer was running, and the first pipeline release reported a rollback "
+      "that had not actually happened. The failed alarm-rollback test was disappointing, but recording it "
+      "honestly felt more valuable than a report in which everything passed."),
 ("h2", "11.3 Evaluation"),
-("p", "Coordination worked well where requirements were explicit. Insisting on graded evidence meant the "
-      "pipeline was proven rather than merely configured: seventeen Jenkins builds, a deliberately broken "
-      "branch and a zero-failure rolling deployment show the gates operating. It worked less well for "
-      "accountability. When implementation is delegated, understanding must be demonstrated through "
-      "review and explanation rather than authorship, and the practical demonstration will test exactly "
-      "that. Cloud access was also arranged late: the Learner Lab's session limit, restricted region and "
-      "denied services were discovered only on deployment day, and the session timer, rather than "
-      "engineering judgement, limited how much rollback testing was possible."),
+("p", "The infrastructure design held up well. Writing it as Terraform meant that a constrained account "
+      "could be accommodated by switching variables rather than rewriting code, and the same files "
+      "created and then fully removed the environment. The rolling deployment met its goal: 2,776 "
+      "requests during release #17 with none failing. Planning was weaker. The Learner Lab's region "
+      "restriction, fixed IAM role and denied Cloud Map service were discovered only on deployment day, "
+      "and the session timer, rather than engineering judgement, limited how much rollback testing was "
+      "possible. Because the AI agent carried out many commands, my understanding must now be shown "
+      "through explanation in the demonstration rather than through authorship."),
 ("h2", "11.4 Analysis"),
-("p", "The defects were the richest source of learning. Build #1 failed on a lint rule that had passed "
-      "locally, because the tool behaved differently in a different directory: a small instance of the "
-      "'works on my machine' problem that continuous integration exists to expose. Build #2 failed because "
-      "two processes created tables at once on an empty database, a race that never appeared on a "
-      "workstation where tables already existed. This illustrates why Humble and Farley (2010) insist that "
-      "tests run in production-like environments. The first live deployment taught the sharpest lesson: "
-      "two pipeline faults, a misread ECS bake period and a clean-up step that deleted the rollback "
-      "scripts, had passed every local test because the rollback path had only been exercised against a "
-      "stub. A safety mechanism that has never run for real should be treated as untested. The failed "
-      "alarm rollback showed the same principle from the other side: two correctly configured mechanisms "
-      "can still fail together when their timings do not overlap. Finally, the AI agent's code failed the "
-      "same gates that human code would, so automated contributors need the same review, testing and "
-      "declaration as any other."),
+("p", "Three lessons stand out. First, cloud constraints are requirements: the denied Service Connect "
+      "dependency forced a fallback route through the load balancer, which works but adds a network hop. "
+      "Second, a safety mechanism that has never run for real should be treated as untested. The "
+      "rollback path had passed every local test against a stub, yet the first live release exposed a "
+      "misread ECS bake period and a clean-up step that deleted the rollback scripts. Third, two correctly "
+      "configured mechanisms can still fail together when their timings do not overlap. The CloudWatch "
+      "alarm reached ALARM after ECS had finished its bake period, so the faulty release was accepted "
+      "twice while the circuit breaker and manual rollback both worked. This supports Humble and Farley "
+      "(2010): only production-like testing reveals how components interact."),
 ("h2", "11.5 Conclusion and limitations"),
-("p", "The main limitation of my approach is depth of hands-on practice. I can explain why each gate "
-      "exists, but many commands were executed on my behalf. Coordinating a four-person group with an AI "
-      "agent also concentrated integration work in my role, so pipeline changes had to be reflected in the "
-      "Gantt chart and the report at the same time. Before the demonstration I must be able to run the "
-      "pipeline, interpret a failed stage and perform a rollback unaided."),
+("p", "The deployment, rolling update, circuit-breaker rollback and manual rollback were verified on "
+      "real AWS infrastructure, but alarm-based rollback was not, and the environment ran one task per "
+      "service with little traffic. The main limitation of my approach is depth of hands-on practice: "
+      "before the demonstration I must be able to run a deployment and a rollback unaided."),
 ("h2", "11.6 Action plan"),
-("ul", ["Re-run the Jenkins pipeline myself, break and repair a test, and record it as my own action.",
-        "Walk through every Jenkinsfile stage and Terraform file until I can explain them without notes.",
-        "Rehearse a manual rollback with scripts/rollback_service.sh before the demonstration.",
-        "In future projects, agree cloud access and budget in the first sprint, and test alarm timings against deployment bake periods.",
+("ul", ["Redeploy with Terraform myself and perform a manual rollback with scripts/rollback_service.sh before the demonstration.",
+        "Walk through every Terraform file until I can explain each resource without notes.",
+        "Lengthen the ECS bake period, or use a faster metric, so that the error alarm can fire in time, then repeat RB02.",
+        "In future projects, confirm cloud account limits and budget in the first sprint.",
         "Treat AI-generated contributions under the same review and gates as human code, and declare them."]),
 ]
 

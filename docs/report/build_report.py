@@ -88,6 +88,8 @@ def build():
     b.para("*Campus Appointment Scheduling Platform: a cloud-native microservices application with a "
            "Jenkins CI/CD pipeline on AWS*", align="center")
     b.para("", single=True)
+    b.para("Name: **Sagar**", align="center")
+    b.para("Role: Cloud Infrastructure and Deployment (Member 3)", align="center")
     b.para("College ID: **[INSERT COLLEGE ID]**", align="center")
     b.para("Module tutor: Hany Chatha", align="center")
     b.para("Submission date: 11 December 2026", align="center")
@@ -281,7 +283,7 @@ COMPLIANCE = [
     ["Task / work division", "3", "Table 6 (group allocation)", "Completed"],
     ["Personal reflection and role (20%)", "11", "Gibbs cycle, grounded in the execution log", "Completed; student to check"],
     ["Formatting: Arial 12, double spacing, page numbers, lists", "Whole document", "Generated to specification", IV],
-    ["Anonymity (College ID only)", "Title page", "No name; account ID redacted", AU + " (insert College ID; GitHub URL shows a username)"],
+    ["Anonymity (College ID only)", "Title page", "Name included at the student's request; account ID redacted", AU + " (check the anonymous-marking rule; insert College ID)"],
     ["Approx. 4,000 words +/-10%", "End of Section 12", "Counted automatically", IV],
     ["15-20 sources; >=5 books; >=4 journals; UGM Harvard", "References, App. I", "20 sources: 8 books, 6 journals", IV],
     ["Software/GAI declaration", "App. J", "Completed", "Completed"],
