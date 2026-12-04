@@ -40,10 +40,3 @@ BASE_URL=http://localhost:8080 python -m pytest tests/integration
 | Diagrams | `docs/diagrams/*.mmd` (Mermaid sources) and `png/` |
 | Report | `docs/report/SWE7303_Report.docx` (rebuild: `python docs/report/build_report.py`) |
 | Audit trail | `PROJECT_EXECUTION_LOG.md`, `PROJECT_ASSUMPTIONS.md`, `PENDING_EVIDENCE.md` |
-
-## Honest status
-
-Verified: the application, the containers, all tests, the security scans, and 17 Jenkins builds. These include real deployments to AWS
-(ECS Fargate, ALB, RDS) on an AWS Academy Learner Lab account on 1 Dec 2026, a zero-failure rolling update, and
-circuit-breaker and manual rollback. Not verified: CloudWatch-alarm-triggered rollback, which failed in testing. The AWS environment has been
-destroyed; recreate it with `scripts/tf.sh apply -var-file=demo.tfvars` (see `docs/RUNBOOK.md`).
