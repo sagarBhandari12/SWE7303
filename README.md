@@ -26,17 +26,3 @@ cd services/booking-service && pip install -r requirements-dev.txt && python -m 
 python -m pytest tests/scripts                                 # deploy/rollback script logic (needs jq)
 BASE_URL=http://localhost:8080 python -m pytest tests/integration
 ```
-
-## Where things are
-
-| Need | File |
-|---|---|
-| Pipeline | `Jenkinsfile`, `jenkins/` (lab Jenkins as code, rollback job), `scripts/` |
-| Infrastructure | `infra/terraform/` (validated). Not yet applied: see `docs/AWS_COST_ESTIMATE.md` |
-| Operations | `docs/RUNBOOK.md` (run, deploy, roll back, monitor, shut down) |
-| API | `docs/API.md`, `docs/api/*.openapi.json` |
-| Tests | `docs/TEST_REPORT.md` |
-| Evidence | `docs/evidence/EVIDENCE_REGISTER.md`, `docs/evidence/screenshots/` |
-| Diagrams | `docs/diagrams/*.mmd` (Mermaid sources) and `png/` |
-| Report | `docs/report/SWE7303_Report.docx` (rebuild: `python docs/report/build_report.py`) |
-| Audit trail | `PROJECT_EXECUTION_LOG.md`, `PROJECT_ASSUMPTIONS.md`, `PENDING_EVIDENCE.md` |
